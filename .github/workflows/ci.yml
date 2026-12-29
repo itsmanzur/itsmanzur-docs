@@ -69,6 +69,13 @@ jobs:
           coverage: none
       - name: Download WordPress
         run: curl -fsSL https://wordpress.org/latest.tar.gz | tar xz --strip-components=1 -C "$GITHUB_WORKSPACE/site" --skip-old-files
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/wp-content/plugins/itsmanzur-docs/package-lock.json
+      - name: Build the scripts some tests load
+        run: npm ci && npm run build
       - run: composer install --no-interaction --no-progress
       - name: Coding standards
         run: vendor/bin/phpcs -n
