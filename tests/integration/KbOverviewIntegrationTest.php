@@ -181,6 +181,19 @@ final class KbOverviewIntegrationTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Backdate an article's last edit past the review threshold.
+	 *
+	 * @param int $article_id Article ID.
+	 * @return void
+	 */
+	private function age_article( $article_id ) {
+		global $wpdb;
+
+		$wpdb->update( $wpdb->posts, array( 'post_modified_gmt' => '2020-01-01 00:00:00' ), array( 'ID' => $article_id ) );
+		clean_post_cache( $article_id );
+	}
+
+	/**
 	 * Draft, never-reviewed and stale articles are all counted and listed.
 	 *
 	 * @return void
@@ -189,7 +202,7 @@ final class KbOverviewIntegrationTest extends WP_UnitTestCase {
 		$this->make_article( array( 'post_status' => 'draft' ) );
 		$reviewed = $this->make_article();
 		update_post_meta( $reviewed, '_itsdz_last_reviewed', gmdate( 'Y-m-d' ) );
-		$this->make_article(); // Published, never reviewed.
+		$this->age_article( $this->make_article() ); // Published long ago, never reviewed.
 
 		$response = $this->get_overview( $this->kb_id );
 		$data     = $response->get_data();
@@ -294,6 +307,7 @@ final class KbOverviewIntegrationTest extends WP_UnitTestCase {
 	 */
 	public function test_marking_an_article_reviewed_invalidates_the_cache() {
 		$article = $this->make_article();
+		$this->age_article( $article );
 
 		$before = $this->get_overview( $this->kb_id )->get_data();
 		$this->assertSame( 1, $before['counts']['needs_review'] );

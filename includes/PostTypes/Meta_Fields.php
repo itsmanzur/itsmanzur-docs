@@ -9,6 +9,7 @@ namespace ItsDZ\Doczur\PostTypes;
 
 use ItsDZ\Doczur\Core\Service;
 use ItsDZ\Doczur\Security\Capabilities;
+use ItsDZ\Doczur\Security\KB_Access;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -53,6 +54,8 @@ final class Meta_Fields implements Service {
 		$this->register_field( KB_Post_Type::POST_TYPE, '_itsdz_kb_show_feedback', 'string', array( $this, 'sanitize_on_off' ), '1' );
 		$this->register_field( KB_Post_Type::POST_TYPE, '_itsdz_kb_show_related', 'string', array( $this, 'sanitize_on_off' ), '1' );
 		$this->register_field( KB_Post_Type::POST_TYPE, '_itsdz_kb_show_print', 'string', array( $this, 'sanitize_on_off' ), '1' );
+		$this->register_field( KB_Post_Type::POST_TYPE, '_itsdz_kb_show_share', 'string', array( $this, 'sanitize_on_off' ), '1' );
+		$this->register_field( KB_Post_Type::POST_TYPE, KB_Access::META_KEY, 'string', array( KB_Access::class, 'sanitize' ), KB_Access::EVERYONE );
 		$this->register_field( KB_Post_Type::POST_TYPE, '_itsdz_kb_custom_css', 'string', array( $this, 'sanitize_custom_css' ), '' );
 		$this->register_field( KB_Post_Type::POST_TYPE, '_itsdz_kb_header_links', 'string', array( $this, 'sanitize_header_links' ), '[]' );
 		$this->register_field( KB_Post_Type::POST_TYPE, '_itsdz_kb_active_version', 'integer', 'absint', 0 );

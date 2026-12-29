@@ -1,4 +1,7 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
+import { initAsk } from './ask';
+import { requestHeaders } from './request';
+import { report } from './tracking';
 
 interface SearchResult {
 	id: number;
@@ -10,6 +13,8 @@ interface SearchResult {
 interface SearchResponse {
 	count: number;
 	results: SearchResult[];
+	/** Spelling the server used instead, or an empty string. */
+	corrected: string;
 }
 
 export function initSearch( root: HTMLElement ) {
@@ -28,10 +33,50 @@ export function initSearch( root: HTMLElement ) {
 	let trigger: HTMLElement | null = null;
 	let timer = 0;
 	let controller: AbortController | null = null;
+	let settleTimer = 0;
+	let settledQuery = '';
+
+	// Searches run while typing, so only a query the visitor paused at or acted
+	// on is reported, once they move on from it.
+	const reportSearch = ( articleId = 0 ) => {
+		window.clearTimeout( settleTimer );
+		if ( settledQuery ) {
+			report( root, 'search', {
+				kb_id: Number( root.dataset.kbId ),
+				q: settledQuery,
+				version: Number( root.dataset.version ?? 0 ),
+				article_id: articleId,
+			} );
+			settledQuery = '';
+		}
+	};
+	window.addEventListener( 'pagehide', () => reportSearch() );
+
+	const setActive = ( link: HTMLElement | null ) => {
+		if ( ! results ) {
+			return;
+		}
+		results.querySelectorAll( 'a' ).forEach( ( item ) => {
+			item.classList.toggle( 'is-active', item === link );
+			item.setAttribute( 'aria-selected', String( item === link ) );
+		} );
+		if ( link ) {
+			input?.setAttribute( 'aria-activedescendant', link.id );
+			link.scrollIntoView( { block: 'nearest' } );
+		} else {
+			input?.removeAttribute( 'aria-activedescendant' );
+		}
+	};
 
 	if ( ! modal || ! input || ! status || ! results ) {
 		return { open: () => undefined };
 	}
+
+	const ask = initAsk( root, () => {
+		// The question itself is logged by the server.
+		window.clearTimeout( settleTimer );
+		settledQuery = '';
+	} );
 
 	const closeButtons = root.querySelectorAll< HTMLElement >(
 		'[data-itsdz-search-close]'
@@ -43,15 +88,23 @@ export function initSearch( root: HTMLElement ) {
 		trigger?.focus();
 	};
 
-	const renderResults = ( items: SearchResult[], query: string ) => {
+	const renderResults = (
+		items: SearchResult[],
+		query: string,
+		highlight: string
+	) => {
 		results.replaceChildren();
+		setActive( null );
 
 		if ( items.length === 0 ) {
 			const empty = document.createElement( 'p' );
 			empty.className = 'itsdz-search-empty';
 			empty.textContent = sprintf(
 				/* translators: %s: the search query that returned no results. */
-				__( 'No results for "%s". Try different keywords.', 'itsmanzur-docs' ),
+				__(
+					'No results for "%s". Try different keywords.',
+					'itsmanzur-docs'
+				),
 				query
 			);
 			results.appendChild( empty );
@@ -59,11 +112,19 @@ export function initSearch( root: HTMLElement ) {
 			return;
 		}
 
-		items.forEach( ( item ) => {
+		items.forEach( ( item, index ) => {
 			const link = document.createElement( 'a' );
 			const title = document.createElement( 'strong' );
 			const excerpt = document.createElement( 'span' );
-			link.href = item.url;
+			const target = new URL( item.url, window.location.href );
+			target.searchParams.set( 'itsdz_q', highlight );
+			link.href = target.href;
+			link.id = `itsdz-search-result-${ index }`;
+			link.setAttribute( 'role', 'option' );
+			link.addEventListener( 'click', () => {
+				settledQuery = query;
+				reportSearch( item.id );
+			} );
 			title.textContent = item.title;
 			excerpt.textContent = item.excerpt;
 			link.append( title, excerpt );
@@ -73,6 +134,7 @@ export function initSearch( root: HTMLElement ) {
 
 	const search = async () => {
 		const query = input.value.trim();
+		ask?.offer( query );
 		if ( query.length < 2 ) {
 			status.textContent = __(
 				'Type at least two characters to search.',
@@ -88,20 +150,41 @@ export function initSearch( root: HTMLElement ) {
 
 		try {
 			const url = new URL( `${ root.dataset.restUrl }search` );
+			url.searchParams.set( 'version', root.dataset.version ?? '0' );
 			url.searchParams.set( 'kb_id', root.dataset.kbId || '0' );
 			url.searchParams.set( 'q', query );
 			url.searchParams.set( 'limit', '10' );
-			const response = await fetch( url, { signal: controller.signal } );
+			const response = await fetch( url, {
+				headers: requestHeaders( root ),
+				signal: controller.signal,
+			} );
 			if ( ! response.ok ) {
 				throw new Error();
 			}
 			const payload = ( await response.json() ) as SearchResponse;
-			renderResults( payload.results, query );
-			status.textContent = sprintf(
-				/* translators: %d: number of search results. */
-				__( '%d results found.', 'itsmanzur-docs' ),
-				payload.count
-			);
+			renderResults( payload.results, query, payload.corrected || query );
+			if ( query !== settledQuery ) {
+				reportSearch();
+				settleTimer = window.setTimeout( () => {
+					settledQuery = query;
+				}, 1500 );
+			}
+			status.textContent = payload.corrected
+				? sprintf(
+						/* translators: %s: corrected search query. */
+						__( 'Showing results for "%s".', 'itsmanzur-docs' ),
+						payload.corrected
+				  )
+				: sprintf(
+						/* translators: %d: number of search results. */
+						_n(
+							'%d result found.',
+							'%d results found.',
+							payload.count,
+							'itsmanzur-docs'
+						),
+						payload.count
+				  );
 		} catch ( error ) {
 			if (
 				error instanceof DOMException &&
@@ -127,6 +210,33 @@ export function initSearch( root: HTMLElement ) {
 		if ( event.key === 'Escape' ) {
 			close();
 			return;
+		}
+
+		if ( event.target === input ) {
+			const links = Array.from(
+				results.querySelectorAll< HTMLElement >( 'a' )
+			);
+			const current = links.findIndex( ( link ) =>
+				link.classList.contains( 'is-active' )
+			);
+
+			if ( event.key === 'ArrowDown' || event.key === 'ArrowUp' ) {
+				event.preventDefault();
+				const step = event.key === 'ArrowDown' ? 1 : -1;
+				const start = current < 0 && step < 0 ? 0 : current;
+				if ( links.length ) {
+					setActive(
+						links[ ( start + step + links.length ) % links.length ]
+					);
+				}
+				return;
+			}
+
+			if ( event.key === 'Enter' && ! event.isComposing ) {
+				event.preventDefault();
+				( links[ current ] ?? links[ 0 ] )?.click();
+				return;
+			}
 		}
 
 		if ( event.key === 'Tab' ) {

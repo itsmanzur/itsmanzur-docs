@@ -7,8 +7,10 @@
 
 namespace ItsDZ\Doczur\Core;
 
+use ItsDZ\Doczur\Analytics\Search_Log;
 use ItsDZ\Doczur\Analytics\View_Tracker;
 use ItsDZ\Doczur\Core\Migrations\Migrator;
+use ItsDZ\Doczur\Search\Indexer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,19 +24,9 @@ final class Deactivator {
 	 * @return void
 	 */
 	public static function deactivate() {
-		// Unschedule WP-Cron view-flush event.
-		$cron_timestamp = wp_next_scheduled( View_Tracker::CRON_HOOK );
-		if ( $cron_timestamp ) {
-			wp_unschedule_event( $cron_timestamp, View_Tracker::CRON_HOOK );
-		}
-
-		// Unschedule Action Scheduler recurring action when AS is available.
-		if ( function_exists( 'as_unschedule_all_actions' ) ) {
-			as_unschedule_all_actions( View_Tracker::AS_HOOK, array(), 'itsdz' );
-		}
-
-		// Drop the pending view buffer so stale counts are not flushed later.
-		delete_transient( View_Tracker::BUFFER_TRANSIENT );
+		View_Tracker::clear_legacy_schedule();
+		wp_unschedule_hook( Search_Log::PRUNE_HOOK );
+		wp_unschedule_hook( Indexer::REBUILD_HOOK );
 
 		// Allow the migration check to re-run on next activation.
 		delete_transient( Migrator::CHECK_TRANSIENT );

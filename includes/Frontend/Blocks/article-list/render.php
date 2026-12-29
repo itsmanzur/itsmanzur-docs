@@ -15,7 +15,6 @@
  */
 
 use ItsDZ\Doczur\Frontend\Documentation;
-use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,18 +28,14 @@ if ( ! $itsdz_kb_id ) {
 	return;
 }
 
-$itsdz_kb = get_post( $itsdz_kb_id );
+$itsdz_kb = Documentation::get_kb( $itsdz_kb_id );
 
-if (
-	! $itsdz_kb instanceof WP_Post ||
-	KB_Post_Type::POST_TYPE !== $itsdz_kb->post_type ||
-	'publish' !== $itsdz_kb->post_status
-) {
+if ( ! $itsdz_kb ) {
 	echo '<p class="itsdz-block-notice">' . esc_html__( 'Knowledge base not found or not published.', 'itsmanzur-docs' ) . '</p>';
 	return;
 }
 
-$itsdz_all_articles = Documentation::get_articles( $itsdz_kb_id );
+$itsdz_all_articles = Documentation::get_articles( $itsdz_kb->ID );
 $itsdz_articles     = array_slice( $itsdz_all_articles, 0, $itsdz_limit );
 $itsdz_has_more     = count( $itsdz_all_articles ) > $itsdz_limit;
 

@@ -1,114 +1,149 @@
+import { marked } from 'marked';
+
+export interface MarkdownArticle {
+	title: string;
+	content: string;
+	/** Section path from the outermost folder, at most three levels. */
+	sections: string[][];
+	tags: string[];
+	menu_order: number;
+	/** Relative links and images, which cannot be resolved after import. */
+	relativeLinks: number;
+}
+
+interface FrontMatter {
+	title?: string;
+	order?: number;
+	tags: string[];
+	body: string;
+}
+
+const ORDER_KEYS = [ 'order', 'weight', 'position', 'sidebar_position' ];
+
 /**
- * Minimal Markdown → HTML for a single imported article.
+ * Turn "01-getting_started.md" into "Getting started".
  *
- * This is intentionally small: one file becomes one draft. Full importers
- * (BetterDocs, CSV, nested trees) stay in Pro.
- *
- * @param markdown
+ * @param name File or folder name.
  */
-export function markdownToHtml( markdown: string ): string {
-	const lines = markdown.replace( /\r\n/g, '\n' ).split( '\n' );
-	const html: string[] = [];
-	let inCode = false;
-	let code: string[] = [];
-	let list: string[] = [];
+function readableName( name: string ): string {
+	const text = name
+		.replace( /\.(md|markdown|mdx)$/i, '' )
+		.replace( /^\d+[-_. ]+/, '' )
+		.replace( /[-_]+/g, ' ' )
+		.trim();
 
-	const flushList = () => {
-		if ( ! list.length ) {
-			return;
-		}
+	return text.charAt( 0 ).toUpperCase() + text.slice( 1 );
+}
 
-		html.push( `<ul>${ list.join( '' ) }</ul>` );
-		list = [];
+const unquote = ( value: string ) =>
+	value.trim().replace( /^(['"])(.*)\1$/, '$2' );
+
+/**
+ * Read the few front matter fields that matter for an article.
+ *
+ * @param markdown File contents.
+ */
+function parseFrontMatter( markdown: string ): FrontMatter {
+	const match = markdown.match( /^---\n([\s\S]*?)\n---(?:\n|$)/ );
+	const result: FrontMatter = {
+		tags: [],
+		body: match ? markdown.slice( match[ 0 ].length ) : markdown,
 	};
+	let listKey = '';
 
-	const flushCode = () => {
-		if ( ! inCode ) {
+	( match?.[ 1 ] ?? '' ).split( '\n' ).forEach( ( line ) => {
+		const item = line.match( /^\s*-\s+(.+)$/ );
+		if ( item && 'tags' === listKey ) {
+			result.tags.push( unquote( item[ 1 ] ) );
 			return;
 		}
 
-		html.push(
-			`<pre><code>${ escapeHtml( code.join( '\n' ) ) }</code></pre>`
-		);
-		code = [];
-		inCode = false;
-	};
-
-	lines.forEach( ( line ) => {
-		if ( line.startsWith( '```' ) ) {
-			if ( inCode ) {
-				flushCode();
-			} else {
-				flushList();
-				inCode = true;
-			}
+		const field = line.match( /^(\w+):\s*(.*)$/ );
+		if ( ! field ) {
 			return;
 		}
 
-		if ( inCode ) {
-			code.push( line );
-			return;
+		const [ , key, value ] = field;
+		listKey = key;
+
+		if ( 'title' === key ) {
+			result.title = unquote( value );
+		} else if ( ORDER_KEYS.includes( key ) && value && ! isNaN( +value ) ) {
+			result.order = Number( value );
+		} else if ( 'tags' === key && value ) {
+			result.tags = value
+				.replace( /^\[|\]$/g, '' )
+				.split( ',' )
+				.map( unquote )
+				.filter( Boolean );
 		}
-
-		const listMatch = line.match( /^\s*[-*+]\s+(.+)$/ );
-
-		if ( listMatch ) {
-			list.push( `<li>${ inline( listMatch[ 1 ] ) }</li>` );
-			return;
-		}
-
-		flushList();
-
-		if ( ! line.trim() ) {
-			return;
-		}
-
-		const heading = line.match( /^(#{1,4})\s+(.+)$/ );
-
-		if ( heading ) {
-			const level = heading[ 1 ].length;
-			html.push( `<h${ level }>${ inline( heading[ 2 ] ) }</h${ level }>` );
-			return;
-		}
-
-		html.push( `<p>${ inline( line ) }</p>` );
 	} );
 
-	flushList();
-	flushCode();
-
-	return html.join( '\n' );
+	return result;
 }
 
-export function titleFromMarkdown( markdown: string, fallback: string ): string {
-	const heading = markdown.match( /^\s*#\s+(.+)$/m );
+/**
+ * Convert Markdown files to importable articles, in reading order.
+ *
+ * Folders become sections. When a whole folder was chosen, its own name is
+ * left out because every file is inside it.
+ *
+ * @param files Path and contents of each file.
+ */
+export function articlesFromMarkdown(
+	files: { path: string; text: string }[]
+): MarkdownArticle[] {
+	const parsed = files.map( ( { path, text } ) => {
+		const parts = path.split( '/' );
+		const file = parts.pop() as string;
+		const folders = parts.slice( 1 );
+		const meta = parseFrontMatter(
+			text.replace( /^\uFEFF/, '' ).replace( /\r\n?/g, '\n' )
+		);
+		const heading = meta.body.match( /^\s*#\s+(.+?)\s*#*\s*(?:\n|$)/ );
+		const isIndex = /^(index|readme)\./i.test( file );
+		const content = marked.parse(
+			heading ? meta.body.slice( heading[ 0 ].length ) : meta.body,
+			{ async: false }
+		);
 
-	if ( heading ) {
-		return heading[ 1 ].trim();
-	}
+		return {
+			folders,
+			file,
+			order: meta.order ?? ( isIndex ? -1 : Number.MAX_SAFE_INTEGER ),
+			title:
+				meta.title ||
+				heading?.[ 1 ].replace( /[*_`]/g, '' ) ||
+				readableName(
+					isIndex ? parts[ parts.length - 1 ] ?? file : file
+				),
+			tags: meta.tags,
+			content,
+		};
+	} );
 
-	return fallback.replace( /\.md$/i, '' ).replace( /[-_]+/g, ' ' ).trim();
-}
+	const natural = ( left: string, right: string ) =>
+		left.localeCompare( right, undefined, { numeric: true } );
 
-export function bodyFromMarkdown( markdown: string ): string {
-	return markdown.replace( /^\s*#\s+.+\n+/, '' );
-}
+	parsed.sort(
+		( left, right ) =>
+			natural( left.folders.join( '/' ), right.folders.join( '/' ) ) ||
+			left.order - right.order ||
+			natural( left.file, right.file )
+	);
 
-function inline( value: string ): string {
-	return escapeHtml( value )
-		.replace(
-			/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-			'<a href="$2">$1</a>'
-		)
-		.replace( /`([^`]+)`/g, '<code>$1</code>' )
-		.replace( /\*\*([^*]+)\*\*/g, '<strong>$1</strong>' )
-		.replace( /\*([^*]+)\*/g, '<em>$1</em>' );
-}
-
-function escapeHtml( value: string ): string {
-	return value
-		.replace( /&/g, '&amp;' )
-		.replace( /</g, '&lt;' )
-		.replace( />/g, '&gt;' )
-		.replace( /"/g, '&quot;' );
+	return parsed.map( ( item, index ) => ( {
+		title: item.title,
+		content: item.content,
+		sections: item.folders.length
+			? [ item.folders.slice( 0, 3 ).map( readableName ) ]
+			: [],
+		tags: item.tags,
+		menu_order: index,
+		relativeLinks: (
+			item.content.match(
+				/\b(?:href|src)="(?!#|\/|[a-z][a-z\d+.-]*:)/gi
+			) ?? []
+		).length,
+	} ) );
 }

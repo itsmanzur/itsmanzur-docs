@@ -55,7 +55,10 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 			id: 'structure',
 			number: '01',
 			title: __( 'Understand the basics', 'itsmanzur-docs' ),
-			summary: __( 'Learn the three simple building blocks.', 'itsmanzur-docs' ),
+			summary: __(
+				'Learn the three simple building blocks.',
+				'itsmanzur-docs'
+			),
 			heading: __(
 				'Think of Nirdeshio as an organized help center',
 				'itsmanzur-docs'
@@ -65,8 +68,14 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 				'itsmanzur-docs'
 			),
 			steps: [
-				__( 'Project: the complete documentation website.', 'itsmanzur-docs' ),
-				__( 'Section: a group such as Installation or FAQ.', 'itsmanzur-docs' ),
+				__(
+					'Project: the complete documentation website.',
+					'itsmanzur-docs'
+				),
+				__(
+					'Section: a group such as Installation or FAQ.',
+					'itsmanzur-docs'
+				),
 				__(
 					'Article: one clear answer to one customer question.',
 					'itsmanzur-docs'
@@ -116,8 +125,14 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 			id: 'format',
 			number: '03',
 			title: __( 'Format with confidence', 'itsmanzur-docs' ),
-			summary: __( 'Write visually — you never see a tag.', 'itsmanzur-docs' ),
-			heading: __( 'Article content is written in the WordPress block editor', 'itsmanzur-docs' ),
+			summary: __(
+				'Write visually — you never see a tag.',
+				'itsmanzur-docs'
+			),
+			heading: __(
+				'Article content is written in the WordPress block editor',
+				'itsmanzur-docs'
+			),
 			description: __(
 				'Click "Edit content in Gutenberg" on any article to open the same visual, block-based editor you already use for posts and pages. Every block you add — paragraphs, images, tables, lists — is fully WYSIWYG.',
 				'itsmanzur-docs'
@@ -148,13 +163,19 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 			number: '04',
 			title: __( 'Explain your jargon', 'itsmanzur-docs' ),
 			summary: __( 'Define a term once, everywhere.', 'itsmanzur-docs' ),
-			heading: __( 'Readers hover, and the definition appears', 'itsmanzur-docs' ),
+			heading: __(
+				'Readers hover, and the definition appears',
+				'itsmanzur-docs'
+			),
 			description: __(
 				'Add the words your product uses to the glossary. The first time each term appears in an article it gets a dotted underline, and the definition shows on hover or keyboard focus. Links, headings and code samples are never touched.',
 				'itsmanzur-docs'
 			),
 			steps: [
-				__( 'Open Glossary and add a term with its definition.', 'itsmanzur-docs' ),
+				__(
+					'Open Glossary and add a term with its definition.',
+					'itsmanzur-docs'
+				),
 				__(
 					'Add alternative spellings so plurals and abbreviations match too.',
 					'itsmanzur-docs'
@@ -171,7 +192,10 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 			id: 'design',
 			number: '05',
 			title: __( 'Make it yours', 'itsmanzur-docs' ),
-			summary: __( 'Match the help center to your brand.', 'itsmanzur-docs' ),
+			summary: __(
+				'Match the help center to your brand.',
+				'itsmanzur-docs'
+			),
 			heading: __(
 				'Choose the look—Nirdeshio handles the layout',
 				'itsmanzur-docs'
@@ -185,8 +209,14 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 					'Open Settings and confirm the project name and URL.',
 					'itsmanzur-docs'
 				),
-				__( 'Choose a brand color with good text contrast.', 'itsmanzur-docs' ),
-				__( 'Save, then preview the visitor-facing page.', 'itsmanzur-docs' ),
+				__(
+					'Choose a brand color with good text contrast.',
+					'itsmanzur-docs'
+				),
+				__(
+					'Save, then preview the visitor-facing page.',
+					'itsmanzur-docs'
+				),
 			],
 			action: __( 'Customize the design', 'itsmanzur-docs' ),
 			destination: 'settings',
@@ -195,7 +225,10 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 			id: 'maintain',
 			number: '06',
 			title: __( 'Share and maintain', 'itsmanzur-docs' ),
-			summary: __( 'Keep documentation useful over time.', 'itsmanzur-docs' ),
+			summary: __(
+				'Keep documentation useful over time.',
+				'itsmanzur-docs'
+			),
 			heading: __(
 				'Share one link and improve answers as you learn',
 				'itsmanzur-docs'
@@ -229,7 +262,10 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 			id: 'ai',
 			number: '07',
 			title: __( 'Be readable by AI', 'itsmanzur-docs' ),
-			summary: __( 'Help assistants answer from your docs.', 'itsmanzur-docs' ),
+			summary: __(
+				'Help assistants answer from your docs.',
+				'itsmanzur-docs'
+			),
 			heading: __(
 				'Your documentation already speaks to AI assistants',
 				'itsmanzur-docs'
@@ -302,19 +338,39 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 								target="_blank"
 								rel="noreferrer"
 							>
-								{ __( 'View live documentation', 'itsmanzur-docs' ) }
+								{ __(
+									'View live documentation',
+									'itsmanzur-docs'
+								) }
 							</Button>
 						) }
 					</div>
 					<ul
 						className="itsdz-guide-benefits"
-						aria-label={ __( 'Nirdeshio benefits', 'itsmanzur-docs' ) }
+						aria-label={ __(
+							'Nirdeshio benefits',
+							'itsmanzur-docs'
+						) }
 					>
-						<li>{ __( 'No coding required', 'itsmanzur-docs' ) }</li>
-						<li>{ __( 'Fast visitor search', 'itsmanzur-docs' ) }</li>
+						<li>
+							{ __( 'No coding required', 'itsmanzur-docs' ) }
+						</li>
+						<li>
+							{ __( 'Fast visitor search', 'itsmanzur-docs' ) }
+						</li>
 						<li>{ __( 'Mobile friendly', 'itsmanzur-docs' ) }</li>
-						<li>{ __( 'Article tags & versions', 'itsmanzur-docs' ) }</li>
-						<li>{ __( 'View analytics built-in', 'itsmanzur-docs' ) }</li>
+						<li>
+							{ __(
+								'Article tags & versions',
+								'itsmanzur-docs'
+							) }
+						</li>
+						<li>
+							{ __(
+								'View analytics built-in',
+								'itsmanzur-docs'
+							) }
+						</li>
 					</ul>
 				</div>
 
@@ -325,7 +381,10 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 					<div className="itsdz-progress-heading">
 						<div>
 							<span>
-								{ __( 'Your launch progress', 'itsmanzur-docs' ) }
+								{ __(
+									'Your launch progress',
+									'itsmanzur-docs'
+								) }
 							</span>
 							<strong>{ progress }%</strong>
 						</div>
@@ -426,7 +485,9 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 				aria-labelledby="itsdz-lessons-title"
 			>
 				<div className="itsdz-guide-section-heading">
-					<span>{ __( 'Guided walkthrough', 'itsmanzur-docs' ) }</span>
+					<span>
+						{ __( 'Guided walkthrough', 'itsmanzur-docs' ) }
+					</span>
 					<h2 id="itsdz-lessons-title">
 						{ __( 'Choose what you want to do', 'itsmanzur-docs' ) }
 					</h2>
@@ -441,7 +502,10 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 					<div
 						className="itsdz-lesson-tabs"
 						role="tablist"
-						aria-label={ __( 'Nirdeshio lessons', 'itsmanzur-docs' ) }
+						aria-label={ __(
+							'Nirdeshio lessons',
+							'itsmanzur-docs'
+						) }
 					>
 						{ lessons.map( ( lesson ) => (
 							<button
@@ -506,7 +570,7 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 					</h2>
 					<p>
 						{ __(
-							'Everything below is available in the free version.',
+							'Everything is included. There is no paid version.',
 							'itsmanzur-docs'
 						) }
 					</p>
@@ -515,73 +579,63 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 					{ (
 						[
 							[
-								'🏷️',
-								__( 'Article Tags', 'itsmanzur-docs' ),
+								'🔍',
+								__( 'Forgiving search', 'itsmanzur-docs' ),
 								__(
-									'Assign tags to articles from the editor. Tags group related articles and display as clickable pills on the frontend.',
-									'itsmanzur-docs'
-								),
-							],
-							[
-								'🔖',
-								__( 'Version Selector', 'itsmanzur-docs' ),
-								__(
-									'Tag articles with a version label such as v1.0. Create new versions instantly using the + New version button in the editor.',
-									'itsmanzur-docs'
-								),
-							],
-							[
-								'👁',
-								__( 'View Analytics', 'itsmanzur-docs' ),
-								__(
-									'See how many times each article has been read. View counts appear next to articles in the tree panel and inside the editor toolbar.',
-									'itsmanzur-docs'
-								),
-							],
-							[
-								'📋',
-								__( 'Code Copy Button', 'itsmanzur-docs' ),
-								__(
-									'Every code block on the frontend shows a Copy button on hover. Visitors can copy code to the clipboard in one click.',
+									'Finds partial words and corrects typing mistakes. Readers can use it with the keyboard alone, and the words are highlighted in the article they open.',
 									'itsmanzur-docs'
 								),
 							],
 							[
 								'💬',
-								__( 'Callout Variants', 'itsmanzur-docs' ),
+								__( 'AI answers', 'itsmanzur-docs' ),
 								__(
-									'Four callout styles—Info ℹ️, Warning ⚠️, Danger 🚫, and Tip 💡—available from the toolbar. Each has a distinct color and icon.',
+									'Optional. Readers ask a question and get a short answer with links to your articles. Connect your own AI provider and turn it on in Settings.',
 									'itsmanzur-docs'
 								),
 							],
 							[
-								'📖',
-								__( 'Reading Progress Bar', 'itsmanzur-docs' ),
+								'📊',
+								__( 'Reports', 'itsmanzur-docs' ),
 								__(
-									'A thin gradient bar at the top of the page shows visitors how far through an article they have scrolled.',
+									'See what readers read, what they search for, which searches find nothing, and what they say in feedback.',
 									'itsmanzur-docs'
 								),
 							],
 							[
-								'🔍',
-								__( 'Search Highlight', 'itsmanzur-docs' ),
+								'🔒',
+								__( 'Restricted projects', 'itsmanzur-docs' ),
 								__(
-									'When a visitor arrives from the search modal, matching keywords are highlighted inside the article content automatically.',
+									'Keep a project for signed-in users or selected roles. Choose it under Access in Settings.',
 									'itsmanzur-docs'
 								),
 							],
 							[
-								'🗂️',
-								__( 'Rich Content Toolbar', 'itsmanzur-docs' ),
+								'🔖',
+								__( 'Version switcher', 'itsmanzur-docs' ),
 								__(
-									'Insert images from the Media Library, embed YouTube or Vimeo videos, add tables with custom headers, and create animated accordion blocks—all from toolbar buttons.',
+									'Give articles a version in the Nirdeshio panel. When two or more versions are published, readers can switch between them.',
+									'itsmanzur-docs'
+								),
+							],
+							[
+								'🚚',
+								__(
+									'Move from another plugin',
+									'itsmanzur-docs'
+								),
+								__(
+									'Copy documentation from BetterDocs, or import a whole folder of Markdown files, under Import / Export.',
 									'itsmanzur-docs'
 								),
 							],
 						] as [ string, string, string ][]
-					).map( ( [ icon, title, description ] ) => (
+					 ).map( ( [ icon, title, description ] ) => (
 						<div className="itsdz-feature-card" key={ title }>
-							<span className="itsdz-feature-icon" aria-hidden="true">
+							<span
+								className="itsdz-feature-icon"
+								aria-hidden="true"
+							>
 								{ icon }
 							</span>
 							<div>
@@ -598,7 +652,9 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 				aria-labelledby="itsdz-shortcodes-title"
 			>
 				<div className="itsdz-guide-section-heading">
-					<span>{ __( 'Anywhere on your site', 'itsmanzur-docs' ) }</span>
+					<span>
+						{ __( 'Anywhere on your site', 'itsmanzur-docs' ) }
+					</span>
 					<h2 id="itsdz-shortcodes-title">
 						{ __( 'Shortcodes', 'itsmanzur-docs' ) }
 					</h2>
@@ -622,19 +678,28 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 					<li>
 						<code>{ `[nirdeshio_search kb_id="${ project.id }"]` }</code>
 						<span>
-							{ __( 'Search form for this documentation project.', 'itsmanzur-docs' ) }
+							{ __(
+								'Search form for this documentation project.',
+								'itsmanzur-docs'
+							) }
 						</span>
 					</li>
 					<li>
 						<code>{ `[nirdeshio_docs_list kb_id="${ project.id }" limit="5" show_section="true"]` }</code>
 						<span>
-							{ __( 'Linked list of articles.', 'itsmanzur-docs' ) }
+							{ __(
+								'Linked list of articles.',
+								'itsmanzur-docs'
+							) }
 						</span>
 					</li>
 					<li>
 						<code>{ `[nirdeshio_popular_docs kb_id="${ project.id }" limit="5" order="popular"]` }</code>
 						<span>
-							{ __( 'Most viewed articles. Use order="recent" for newest first.', 'itsmanzur-docs' ) }
+							{ __(
+								'Most viewed articles. Use order="recent" for newest first.',
+								'itsmanzur-docs'
+							) }
 						</span>
 					</li>
 					<li>
@@ -649,7 +714,10 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 					<li>
 						<code>{ `[nirdeshio_glossary heading="Glossary" show_aliases="true"]` }</code>
 						<span>
-							{ __( 'Alphabetical glossary of every defined term.', 'itsmanzur-docs' ) }
+							{ __(
+								'Alphabetical glossary of every defined term.',
+								'itsmanzur-docs'
+							) }
 						</span>
 					</li>
 				</ul>
@@ -662,13 +730,19 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 				<div className="itsdz-guide-section-heading">
 					<span>{ __( 'Quick answers', 'itsmanzur-docs' ) }</span>
 					<h2 id="itsdz-faq-title">
-						{ __( 'Questions new users often ask', 'itsmanzur-docs' ) }
+						{ __(
+							'Questions new users often ask',
+							'itsmanzur-docs'
+						) }
 					</h2>
 				</div>
 				<div>
 					<details>
 						<summary>
-							{ __( 'Do I need to know code?', 'itsmanzur-docs' ) }
+							{ __(
+								'Do I need to know code?',
+								'itsmanzur-docs'
+							) }
 						</summary>
 						<p>
 							{ __(
@@ -721,51 +795,66 @@ export function HelpGuide( { project, articles, onNavigate }: Props ) {
 					</details>
 					<details>
 						<summary>
-							{ __( 'How do I add tags to an article?', 'itsmanzur-docs' ) }
+							{ __(
+								'How do I add tags to an article?',
+								'itsmanzur-docs'
+							) }
 						</summary>
 						<p>
 							{ __(
-								'Open the article editor and scroll below the Status and Section fields. You will see a tag selector showing all available tags. Click any pill to toggle it. Tags are saved with the article automatically.',
+								'Open the article and find the Nirdeshio panel in the editor sidebar. Choose tags there, then save the article.',
 								'itsmanzur-docs'
 							) }
 						</p>
 					</details>
 					<details>
 						<summary>
-							{ __( 'How do I create a version label?', 'itsmanzur-docs' ) }
+							{ __(
+								'How do I create a version label?',
+								'itsmanzur-docs'
+							) }
 						</summary>
 						<p>
 							{ __(
-								'In the article editor, find the Version dropdown next to the section selector. Click + New version, type the label such as v2.0, and it will be created and selected instantly.',
+								'Open the article and find the Nirdeshio panel in the editor sidebar. Choose a version or add a new one such as v2.0, then save the article.',
 								'itsmanzur-docs'
 							) }
 						</p>
 					</details>
 					<details>
 						<summary>
-							{ __( 'Where can I see article view counts?', 'itsmanzur-docs' ) }
+							{ __(
+								'Where can I see article view counts?',
+								'itsmanzur-docs'
+							) }
 						</summary>
 						<p>
 							{ __(
-								'View counts are shown in two places: as a small badge next to the article title in the tree panel, and as an eye icon counter inside the editor toolbar when you open an article.',
+								'Next to each article on the Documentation screen, and over time under Reports.',
 								'itsmanzur-docs'
 							) }
 						</p>
 					</details>
 					<details>
 						<summary>
-							{ __( 'How do I insert a callout box?', 'itsmanzur-docs' ) }
+							{ __(
+								'How do I insert a callout box?',
+								'itsmanzur-docs'
+							) }
 						</summary>
 						<p>
 							{ __(
-								'In the article content editor, use the four emoji buttons in the toolbar: ℹ️ for Info, ⚠️ for Warning, 🚫 for Danger, and 💡 for Tip. Each inserts a styled callout block with the correct color and icon.',
+								'In the editor, add the Nirdeshio Callout block and choose Info, Tip, Warning, or Danger.',
 								'itsmanzur-docs'
 							) }
 						</p>
 					</details>
 					<details>
 						<summary>
-							{ __( 'Does the frontend show a reading progress bar?', 'itsmanzur-docs' ) }
+							{ __(
+								'Does the frontend show a reading progress bar?',
+								'itsmanzur-docs'
+							) }
 						</summary>
 						<p>
 							{ __(

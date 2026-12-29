@@ -2,19 +2,41 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nirdeshio 1.1.2\n"
+"Project-Id-Version: Nirdeshio 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/itsmanzur-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T01:46:29+00:00\n"
+"POT-Creation-Date: 2026-12-29T02:22:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: tools/make-pot.php\n"
 "X-Domain: itsmanzur-docs\n"
 
-#: templates/article.php:115
+#: assets/admin-src/components/Reports.tsx:19
+msgid "%1$s: %2$d view"
+msgid_plural "%1$s: %2$d views"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin-src/components/ImportExport.tsx:59
+msgid "%d article imported as a draft."
+msgid_plural "%d articles imported as drafts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin-src/components/Reports.tsx:254
+msgid "%d found nothing"
+msgstr ""
+
+#: assets/admin-src/components/ImportExport.tsx:182
+msgid "%d link or image points to a local file and needs a new address."
+msgid_plural "%d links or images point to local files and need new addresses."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/article.php:133
 msgid "%d minute read"
 msgid_plural "%d minutes read"
 msgstr[0] ""
@@ -26,13 +48,25 @@ msgid_plural "%d published articles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/frontend-src/search.ts:102
-msgid "%d results found."
+#: assets/frontend-src/search.ts:180
+msgid "%d result found."
+msgid_plural "%d results found."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin-src/components/AiAnswers.tsx:128
+msgid "%d used today. Repeated questions reuse a saved answer and do not count."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:116
+#: assets/admin-src/components/DocsManager.tsx:120
 msgid "%d views"
 msgstr ""
+
+#: assets/admin-src/components/Reports.tsx:236
+msgid "%d vote"
+msgid_plural "%d votes"
+msgstr[0] ""
+msgstr[1] ""
 
 #: assets/admin-src/components/KbOverviewPanel.tsx:60
 msgid "%dd ago"
@@ -46,26 +80,31 @@ msgstr ""
 msgid "%dm ago"
 msgstr ""
 
-#: includes/Frontend/Renderers.php:302
+#: includes/Frontend/Renderers.php:299
 msgid "%s view"
 msgid_plural "%s views"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/admin-src/components/DocsManager.tsx:312
+#: assets/admin-src/components/DocsManager.tsx:316
 msgid "(Copy)"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:229
+#: assets/admin-src/components/Glossary.tsx:271
 msgid "(no definition yet)"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:98
+#: assets/admin-src/app/App.tsx:280
+#: assets/admin-src/components/Reports.tsx:27
+msgid "(no title)"
+msgstr ""
+
+#: assets/blocks-src/index.tsx:113
 #: assets/editor-panel-src/hooks.ts:48
 msgid "(untitled)"
 msgstr ""
 
-#: assets/admin-src/components/KbOverviewPanel.tsx:139
+#: assets/admin-src/components/KbOverviewPanel.tsx:140
 msgid "+ %d more"
 msgstr ""
 
@@ -74,19 +113,19 @@ msgstr ""
 msgid "+ %d more articles"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:246
+#: assets/admin-src/components/HelpGuide.tsx:282
 msgid "/llms-full.txt adds the complete text of every published article."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:147
+#: assets/blocks-src/index.tsx:175
 msgid "A documentation search box renders here."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:702
+#: assets/admin-src/components/HelpGuide.tsx:776
 msgid "A draft is private while you work on it. A published article can be read and searched by visitors."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:399
+#: assets/admin-src/components/HelpGuide.tsx:458
 msgid "A folder that groups similar answers, such as Getting Started."
 msgstr ""
 
@@ -97,40 +136,53 @@ msgid_plural "A maximum of %d documentation projects are allowed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/admin-src/components/Glossary.tsx:175
+#: assets/admin-src/components/Glossary.tsx:193
 msgid "A secret string used to authenticate requests."
-msgstr ""
-
-#: assets/admin-src/components/HelpGuide.tsx:560
-msgid "A thin gradient bar at the top of the page shows visitors how far through an article they have scrolled."
 msgstr ""
 
 #: includes/REST/Onboarding_Controller.php:140
 msgid "A wizard step number is required."
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:178
+#: assets/admin-src/components/HelpGuide.tsx:591
+#: assets/admin-src/components/Settings.tsx:1010
+msgid "AI answers"
+msgstr ""
+
+#: includes/AI/Answers.php:149
+msgid "AI answers are not available for this documentation."
+msgstr ""
+
+#: includes/AI/Answers.php:338
+msgid "AI answers have reached today's limit. The search results still work."
+msgstr ""
+
+#: assets/admin-src/components/Glossary.tsx:199
 msgid "ALTERNATIVE SPELLINGS"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:166
+#: assets/admin-src/components/Glossary.tsx:184
 msgid "API key"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:181
+#: assets/admin-src/components/Glossary.tsx:207
 msgid "API keys, api-key"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:627
+#: assets/admin-src/components/Settings.tsx:975
+msgid "Access"
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:911
 #: assets/admin-src/components/onboarding/NavStyleStep.tsx:13
 msgid "Accordion"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:579
+#: assets/admin-src/components/Settings.tsx:794
 msgid "Active Theme Integration"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:279
+#: assets/blocks-src/index.tsx:396
 msgid "Add FAQ structured data"
 msgstr ""
 
@@ -155,19 +207,19 @@ msgstr ""
 msgid "Add New Glossary Term"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:134
+#: includes/Taxonomies/Section_Taxonomy.php:212
 msgid "Add New Section"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:158
+#: assets/admin-src/components/Glossary.tsx:174
 msgid "Add a term"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:158
+#: assets/admin-src/components/HelpGuide.tsx:179
 msgid "Add alternative spellings so plurals and abbreviations match too."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:748
+#: assets/admin-src/components/Settings.tsx:1165
 msgid "Add link"
 msgstr ""
 
@@ -175,33 +227,33 @@ msgstr ""
 msgid "Add or remove documentation tags"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:327
+#: assets/blocks-src/index.tsx:472
 msgid "Add question"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:183
-#: assets/admin-src/components/Sections.tsx:211
-#: assets/admin-src/components/SetupWizard.tsx:338
+#: assets/admin-src/components/Sections.tsx:205
+#: assets/admin-src/components/Sections.tsx:233
+#: assets/admin-src/components/SetupWizard.tsx:385
 msgid "Add section"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:197
+#: assets/admin-src/components/Glossary.tsx:226
 msgid "Add term"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:130
+#: assets/admin-src/components/HelpGuide.tsx:145
 msgid "Add the \"Nirdeshio Callout\" block for coloured notes, tips, warnings and cautions."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:152
+#: assets/admin-src/components/HelpGuide.tsx:170
 msgid "Add the words your product uses to the glossary. The first time each term appears in an article it gets a dotted underline, and the definition shows on hover or keyboard focus. Links, headings and code samples are never touched."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:179
+#: assets/admin-src/components/HelpGuide.tsx:203
 msgid "Add your project name, URL, brand color, color mode, and template. You can use the clean standalone canvas or keep your WordPress theme around the content."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:268
+#: assets/admin-src/components/Settings.tsx:308
 msgid "Added %1$d sample articles across %2$d sections."
 msgstr ""
 
@@ -209,8 +261,12 @@ msgstr ""
 msgid "Agency"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:605
+#: assets/admin-src/components/DocsManager.tsx:624
 msgid "All"
+msgstr ""
+
+#: assets/admin-src/components/MigrationCard.tsx:67
+msgid "All %1$d articles from %2$s have been copied."
 msgstr ""
 
 #: includes/PostTypes/Article_Post_Type.php:49
@@ -229,129 +285,144 @@ msgstr ""
 msgid "All Glossary Terms"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:129
+#: includes/Taxonomies/Section_Taxonomy.php:207
 msgid "All Sections"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:213
+#: includes/Integrations/Elementor_Widget.php:98
+msgid "All articles by section"
+msgstr ""
+
+#: assets/admin-src/components/Glossary.tsx:249
 msgid "All terms"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:652
+#: assets/admin-src/components/HelpGuide.tsx:717
 msgid "Alphabetical glossary of every defined term."
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:232
+#: assets/admin-src/components/Glossary.tsx:278
 msgid "Also:"
 msgstr ""
 
 #. %s: comma-separated list of alternative spellings.
-#: includes/Frontend/Renderers.php:205
+#: includes/Frontend/Renderers.php:204
 msgid "Also: %s"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:537
+#: assets/admin-src/components/Settings.tsx:699
 msgid "Always clean light theme"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:546
+#: assets/admin-src/components/Settings.tsx:722
 msgid "Always sleek dark theme"
+msgstr ""
+
+#: includes/AI/Answers.php:373
+#: assets/frontend-src/ask.ts:133
+msgid "An answer could not be written right now. The search results still work."
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:335
 msgid "An article belongs to exactly one section. Reach for tags when you want it to appear in more than one place."
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:315
-msgid "Analytics"
-msgstr ""
-
-#: assets/admin-src/components/Settings.tsx:843
+#: assets/admin-src/components/Settings.tsx:1274
 msgid "Anonymous setup drop-off on this site (step number and timestamp only)."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:305
+#: assets/blocks-src/index.tsx:436
 msgid "Answer"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:601
+#: assets/admin-src/components/AiAnswers.tsx:94
+msgid "Answer questions in this project"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:656
 msgid "Anywhere on your site"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:516
+#: assets/admin-src/components/Settings.tsx:642
 msgid "Appearance & Color Mode"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:528
+#: assets/admin-src/components/DocsManager.tsx:541
 msgid "Are you sure you want to delete selected articles?"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:496
+#: assets/admin-src/components/DocsManager.tsx:506
 msgid "Are you sure you want to delete this article?"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:406
+#: assets/admin-src/components/HelpGuide.tsx:465
+#: assets/admin-src/components/Reports.tsx:312
+#: assets/admin-src/components/Reports.tsx:336
 msgid "Article"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:519
-msgid "Article Tags"
-msgstr ""
-
-#: assets/admin-src/components/Settings.tsx:657
+#: assets/admin-src/components/Settings.tsx:1030
 msgid "Article chrome"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:120
+#: assets/admin-src/components/HelpGuide.tsx:132
 msgid "Article content is written in the WordPress block editor"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:281
+#: assets/admin-src/components/DocsManager.tsx:285
 msgid "Article creation failed."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:508
+#: assets/admin-src/components/DocsManager.tsx:521
 msgid "Article deleted."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:327
+#: assets/admin-src/components/DocsManager.tsx:334
 msgid "Article duplication failed."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:164
+#: includes/Integrations/Elementor_Widget.php:99
+msgid "Article list"
+msgstr ""
+
+#: assets/blocks-src/index.tsx:199
 msgid "Article list settings"
 msgstr ""
 
-#: templates/partials/navigation.php:24
+#: templates/partials/navigation.php:25
 msgid "Article navigation"
 msgstr ""
 
-#: includes/REST/Analytics_Controller.php:157
+#: includes/REST/Analytics_Controller.php:213
 msgid "Article post ID (single-article response only)."
 msgstr ""
 
-#: includes/REST/Analytics_Controller.php:129
+#: includes/REST/Analytics_Controller.php:185
 msgid "Article post ID to fetch views for."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:316
+#: assets/admin-src/components/HelpGuide.tsx:363
 msgid "Article tags & versions"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:70
+#: assets/admin-src/components/HelpGuide.tsx:79
 msgid "Article: one clear answer to one customer question."
 msgstr ""
 
-#: includes/Frontend/Shortcode.php:273
+#: includes/Frontend/Shortcode.php:272
 msgid "Articles"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:216
+#: assets/admin-src/components/HelpGuide.tsx:249
 msgid "Articles left unreviewed for 90 days show a \"Needs review\" badge."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:520
-msgid "Assign tags to articles from the editor. Tags group related articles and display as clickable pills on the frontend."
+#: assets/admin-src/components/Reports.tsx:327
+msgid "Articles that need work"
+msgstr ""
+
+#: assets/frontend-src/ask.ts:122
+msgid "Ask AI: %s"
 msgstr ""
 
 #: assets/admin-src/components/HelpGuide.tsx:42
@@ -362,27 +433,27 @@ msgstr ""
 msgid "Auto-create a page with this shortcode"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:410
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:120
-#: assets/admin-src/components/onboarding/SectionStep.tsx:99
-#: assets/admin-src/components/onboarding/ShortcodeStep.tsx:90
+#: assets/admin-src/components/SetupWizard.tsx:462
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:129
+#: assets/admin-src/components/onboarding/SectionStep.tsx:105
+#: assets/admin-src/components/onboarding/ShortcodeStep.tsx:93
 msgid "Back"
 msgstr ""
 
 #. %s: site name
-#: templates/partials/shell-start.php:85
+#: templates/partials/shell-start.php:97
 msgid "Back to %s"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:118
+#: assets/admin-src/components/ImportExport.tsx:217
 msgid "Backup your documentation project or restore content from a JSON export."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:414
+#: assets/admin-src/components/Settings.tsx:506
 msgid "Base URL:"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:231
+#: assets/admin-src/components/HelpGuide.tsx:264
 msgid "Be readable by AI"
 msgstr ""
 
@@ -390,16 +461,16 @@ msgstr ""
 msgid "Beautiful product docs, without the busywork."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:236
+#: assets/admin-src/components/SetupWizard.tsx:273
 msgid "Brand color"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:436
+#: assets/admin-src/components/Settings.tsx:537
 msgid "Branding & Color Accent"
 msgstr ""
 
 #: templates/section.php:29
-#: templates/article.php:44
+#: templates/article.php:47
 msgid "Breadcrumb"
 msgstr ""
 
@@ -407,31 +478,31 @@ msgstr ""
 msgid "Browse documentation"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:558
+#: assets/admin-src/components/DocsManager.tsx:571
 msgid "Bulk delete failed."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:393
+#: assets/admin-src/components/DocsManager.tsx:400
 msgid "Bulk move failed."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:438
+#: assets/admin-src/components/DocsManager.tsx:448
 msgid "Bulk status update failed."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:136
+#: assets/admin-src/components/Reports.tsx:46
+msgid "Busiest day: %d views"
+msgstr ""
+
+#: assets/blocks-src/index.tsx:157
 msgid "Button text"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:519
+#: assets/admin-src/components/Settings.tsx:650
 msgid "COLOR MODE PREFERENCE"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:551
-msgid "Callout Variants"
-msgstr ""
-
-#: assets/blocks-src/index.tsx:378
+#: assets/blocks-src/index.tsx:540
 msgid "Callout settings"
 msgstr ""
 
@@ -443,67 +514,71 @@ msgstr ""
 msgid "Can I move my content in from another plugin?"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:682
+#: assets/admin-src/components/HelpGuide.tsx:756
 msgid "Can visitors search my articles?"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:201
-#: assets/admin-src/components/SetupWizard.tsx:415
+#: assets/admin-src/components/Glossary.tsx:234
+#: assets/admin-src/components/SetupWizard.tsx:467
 #: assets/editor-panel-src/DoczurPanel.tsx:204
 msgid "Cancel"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:459
+#: assets/admin-src/components/Settings.tsx:564
 msgid "Change logo"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:170
+#: assets/admin-src/components/ImportExport.tsx:300
 msgid "Choose JSON File"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:210
-msgid "Choose Markdown file"
-msgstr ""
-
-#: assets/admin-src/components/HelpGuide.tsx:188
+#: assets/admin-src/components/HelpGuide.tsx:212
 msgid "Choose a brand color with good text contrast."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:148
-#: assets/blocks-src/index.tsx:192
-#: assets/blocks-src/index.tsx:251
+#: assets/admin-src/components/ImportExport.tsx:376
+msgid "Choose a folder"
+msgstr ""
+
+#: assets/blocks-src/index.tsx:179
+#: assets/blocks-src/index.tsx:254
+#: assets/blocks-src/index.tsx:359
 msgid "Choose a knowledge base in the block sidebar."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:347
+#: assets/admin-src/components/SetupWizard.tsx:394
 msgid "Choose a starting look"
+msgstr ""
+
+#: assets/admin-src/components/ImportExport.tsx:347
+msgid "Choose files"
 msgstr ""
 
 #: includes/Taxonomies/Tag_Taxonomy.php:57
 msgid "Choose from the most used documentation tags"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:203
+#: assets/admin-src/components/Settings.tsx:233
 msgid "Choose logo"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:175
+#: assets/admin-src/components/HelpGuide.tsx:199
 msgid "Choose the look—Nirdeshio handles the layout"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:431
+#: assets/admin-src/components/HelpGuide.tsx:492
 msgid "Choose what you want to do"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:594
+#: assets/admin-src/components/Settings.tsx:831
 msgid "Clean"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:694
+#: assets/admin-src/components/DocsManager.tsx:719
 msgid "Clear"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:758
+#: assets/admin-src/components/DocsManager.tsx:783
 msgid "Clear filters"
 msgstr ""
 
@@ -511,11 +586,11 @@ msgstr ""
 msgid "Clear sections"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:95
+#: assets/admin-src/components/HelpGuide.tsx:104
 msgid "Click \"+ New\" in the Documentation screen — it opens the editor immediately."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:121
+#: assets/admin-src/components/HelpGuide.tsx:136
 msgid "Click \"Edit content in Gutenberg\" on any article to open the same visual, block-based editor you already use for posts and pages. Every block you add — paragraphs, images, tables, lists — is fully WYSIWYG."
 msgstr ""
 
@@ -523,7 +598,7 @@ msgstr ""
 msgid "Click \"New article\" and give it a title."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:90
+#: assets/admin-src/components/HelpGuide.tsx:99
 msgid "Clicking \"+ New\" opens the article straight in the WordPress block editor. Write your steps there, then set the section, tags and version in the \"Nirdeshio\" panel on the right before publishing."
 msgstr ""
 
@@ -539,11 +614,7 @@ msgstr ""
 msgid "Code"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:543
-msgid "Code Copy Button"
-msgstr ""
-
-#: assets/admin-src/components/Settings.tsx:628
+#: assets/admin-src/components/Settings.tsx:914
 msgid "Collapsible sections with filled current page"
 msgstr ""
 
@@ -551,7 +622,7 @@ msgstr ""
 msgid "Collapsible sections, current page filled in."
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:182
+#: assets/admin-src/components/Glossary.tsx:211
 msgid "Comma separated. These are highlighted as well as the main term."
 msgstr ""
 
@@ -559,67 +630,88 @@ msgstr ""
 msgid "Community forum"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:612
+#: assets/admin-src/components/Settings.tsx:877
 msgid "Compact"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:854
+#: assets/admin-src/components/Settings.tsx:1291
 msgid "Complete"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:425
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:127
-#: assets/admin-src/components/onboarding/SectionStep.tsx:110
-#: assets/admin-src/components/onboarding/ShortcodeStep.tsx:97
+#: assets/admin-src/components/SetupWizard.tsx:477
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:144
+#: assets/admin-src/components/onboarding/SectionStep.tsx:120
+#: assets/admin-src/components/onboarding/ShortcodeStep.tsx:108
 msgid "Continue"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:296
+#: assets/admin-src/components/HelpGuide.tsx:332
 msgid "Continue building"
 msgstr ""
 
 #: assets/admin-src/components/onboarding/ShortcodeStep.tsx:52
+#: assets/frontend-src/index.ts:95
 #: assets/frontend-src/navigation.ts:97
-#: assets/frontend-src/navigation.ts:136
+#: assets/frontend-src/navigation.ts:137
 msgid "Copied"
 msgstr ""
 
 #: assets/admin-src/components/onboarding/ShortcodeStep.tsx:53
+#: assets/frontend-src/index.ts:86
+#: assets/frontend-src/index.ts:98
 msgid "Copy"
 msgstr ""
 
-#: templates/article.php:130
-#: assets/frontend-src/navigation.ts:120
+#: assets/admin-src/components/MigrationCard.tsx:56
+msgid "Copy %2$d article from %1$s with its sections, tags, and order. The original stays as it is."
+msgid_plural "Copy %2$d articles from %1$s with their sections, tags, and order. The originals stay as they are."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/article.php:148
+#: assets/frontend-src/navigation.ts:121
 msgid "Copy as Markdown"
 msgstr ""
 
+#: assets/frontend-src/index.ts:89
+msgid "Copy code to clipboard"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:627
+msgid "Copy documentation from BetterDocs, or import a whole folder of Markdown files, under Import / Export."
+msgstr ""
+
 #: assets/frontend-src/navigation.ts:102
-#: assets/frontend-src/navigation.ts:138
+#: assets/frontend-src/navigation.ts:139
 msgid "Copy failed"
 msgstr ""
 
-#: templates/article.php:120
+#: templates/article.php:138
 #: assets/frontend-src/navigation.ts:99
 msgid "Copy link"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:208
+#: assets/admin-src/components/HelpGuide.tsx:241
 msgid "Copy the live documentation URL and add it to your menu."
 msgstr ""
 
-#: templates/article.php:129
+#: templates/article.php:147
 msgid "Copy this article as Markdown, ready to paste into an AI assistant"
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:198
+#: assets/admin-src/components/MigrationCard.tsx:107
+msgid "Copying… %1$d of %2$d"
+msgstr ""
+
+#: assets/admin-src/app/App.tsx:225
 msgid "Create a documentation project when you are ready. Setup is optional and can be skipped."
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:219
+#: assets/admin-src/app/App.tsx:249
 msgid "Create a project"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:82
+#: assets/admin-src/components/HelpGuide.tsx:91
 msgid "Create a useful article without technical work."
 msgstr ""
 
@@ -627,43 +719,43 @@ msgstr ""
 msgid "Create version"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:131
+#: assets/admin-src/components/SetupWizard.tsx:140
 msgid "Create your documentation portal"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:168
-msgid "Create, nest, and icon the folders that appear in the public sidebar."
+#: assets/admin-src/components/Sections.tsx:190
+msgid "Create, nest, and order the folders that appear in the public sidebar."
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:331
 msgid "Cross-cutting topics that span several sections."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:758
+#: assets/admin-src/components/Settings.tsx:1178
 msgid "Custom CSS"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:237
+#: assets/admin-src/components/HelpGuide.tsx:273
 msgid "Customers increasingly ask ChatGPT, Claude or Perplexity instead of searching your site. Nirdeshio publishes a machine-readable map of your documentation automatically, so those answers come from your actual content rather than guesswork."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:379
+#: assets/admin-src/components/Settings.tsx:449
 msgid "Customize identity, layout, colors, and global display preferences."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:191
+#: assets/admin-src/components/HelpGuide.tsx:221
 msgid "Customize the design"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:169
+#: assets/admin-src/components/Glossary.tsx:187
 msgid "DEFINITION"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:440
+#: assets/admin-src/components/Settings.tsx:545
 msgid "DOCUMENTATION LOGO"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:76
+#: assets/blocks-src/index.tsx:80
 msgid "Danger"
 msgstr ""
 
@@ -671,65 +763,78 @@ msgstr ""
 msgid "Danger — an action that loses data or cannot be undone."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:267
+#: assets/admin-src/components/SetupWizard.tsx:308
 msgid "Dark"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:545
+#: assets/admin-src/components/Settings.tsx:719
 msgid "Dark Mode"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:200
+#: assets/admin-src/components/Sections.tsx:222
 msgid "Dashicon class"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:778
+#: assets/admin-src/components/Settings.tsx:1202
 msgid "Data & Privacy"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:247
+#: assets/admin-src/components/SetupWizard.tsx:285
 msgid "Default color mode"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:150
+#: assets/admin-src/components/Settings.tsx:1035
+msgid "Default version"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:165
 msgid "Define a term once, everywhere."
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:142
+#: assets/admin-src/components/Glossary.tsx:155
 msgid "Define the terms your product uses. The first mention of each term in an article is highlighted with its definition."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:688
-#: assets/admin-src/components/Glossary.tsx:251
-#: assets/admin-src/components/Sections.tsx:317
+#: assets/admin-src/components/DocsManager.tsx:713
+#: assets/admin-src/components/Glossary.tsx:297
+#: assets/admin-src/components/Reports.tsx:381
+#: assets/admin-src/components/Sections.tsx:381
 msgid "Delete"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:211
+#: assets/admin-src/components/DocsManager.tsx:215
 msgid "Delete Article"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:782
+#: assets/admin-src/components/Settings.tsx:1207
 msgid "Delete all Nirdeshio data when the plugin is uninstalled"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:212
+#: assets/admin-src/components/DocsManager.tsx:216
 msgid "Delete article"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:516
+#: assets/admin-src/components/DocsManager.tsx:529
 msgid "Delete failed."
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:97
+#: assets/admin-src/components/Reports.tsx:154
+msgid "Delete this feedback? Its vote is removed too."
+msgstr ""
+
+#: assets/admin-src/components/Glossary.tsx:102
 msgid "Delete this glossary term?"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:124
+#: assets/admin-src/components/Sections.tsx:128
 msgid "Delete this section? Articles stay published; they just become unsectioned."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:613
+#: includes/Analytics/Report.php:161
+msgid "Deleted article"
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:880
 msgid "Dense sidebar layout for large docs"
 msgstr ""
 
@@ -737,22 +842,24 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:671
+#: assets/admin-src/components/HelpGuide.tsx:742
 msgid "Do I need to know code?"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:104
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:113
 msgid "Docs"
 msgstr ""
 
 #: templates/partials/navigation.php:21
+#: includes/Integrations/Elementor_Widget.php:88
 #: includes/REST/Onboarding_Controller.php:214
-#: assets/admin-src/app/App.tsx:253
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:196
+#: includes/Import/Docs_Migrator.php:412
+#: assets/admin-src/app/App.tsx:308
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:194
 msgid "Documentation"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:378
+#: assets/admin-src/components/Settings.tsx:446
 msgid "Documentation Settings"
 msgstr ""
 
@@ -764,11 +871,11 @@ msgstr ""
 msgid "Documentation links"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:278
+#: assets/admin-src/components/HelpGuide.tsx:314
 msgid "Documentation made simple—for you and your customers."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:221
+#: assets/admin-src/components/SetupWizard.tsx:251
 msgid "Documentation name"
 msgstr ""
 
@@ -785,40 +892,44 @@ msgstr ""
 msgid "Documentation powered by %s"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:404
+#: assets/admin-src/components/Settings.tsx:486
 msgid "Documentation project title"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:357
+#: assets/admin-src/components/Settings.tsx:410
 msgid "Documentation settings saved."
+msgstr ""
+
+#: templates/partials/version-switcher.php:24
+msgid "Documentation version:"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:351
 msgid "Does it work with my theme?"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:768
+#: assets/admin-src/components/HelpGuide.tsx:854
 msgid "Does the frontend show a reading progress bar?"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:39
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:35
 msgid "Done"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:143
+#: assets/admin-src/components/ImportExport.tsx:258
 msgid "Download JSON Backup"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:130
+#: assets/admin-src/components/ImportExport.tsx:241
 msgid "Download a portable JSON backup containing all articles, sections, tags, and structure."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:220
+#: assets/admin-src/components/HelpGuide.tsx:253
 msgid "Download an export before major content changes."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:139
-#: assets/admin-src/components/DocsManager.tsx:680
+#: assets/admin-src/components/DocsManager.tsx:143
+#: assets/admin-src/components/DocsManager.tsx:705
 #: assets/admin-src/components/KbOverviewPanel.tsx:21
 #: assets/admin-src/components/KbOverviewPanel.tsx:69
 msgid "Draft"
@@ -828,19 +939,19 @@ msgstr ""
 msgid "Drag articles in the left-hand tree to change the order they appear in your documentation."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:200
+#: assets/admin-src/components/DocsManager.tsx:204
 msgid "Duplicate Article"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:201
+#: assets/admin-src/components/DocsManager.tsx:205
 msgid "Duplicate article"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:243
+#: assets/admin-src/components/Glossary.tsx:289
 msgid "Edit"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:154
+#: assets/admin-src/components/DocsManager.tsx:158
 msgid "Edit Article"
 msgstr ""
 
@@ -860,67 +971,72 @@ msgstr ""
 msgid "Edit Glossary Term"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:132
+#: includes/Taxonomies/Section_Taxonomy.php:210
 msgid "Edit Section"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:155
+#: assets/admin-src/components/DocsManager.tsx:159
 msgid "Edit article"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:157
+#: assets/admin-src/components/Glossary.tsx:173
 msgid "Edit term"
 msgstr ""
 
+#: templates/article.php:199
 #: includes/Utils/Sample_Data.php:315
 msgid "Email"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:76
+#: includes/Taxonomies/Section_Taxonomy.php:154
 msgid "Enter a Dashicons class (e.g. dashicons-book, dashicons-category, dashicons-vault)."
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:94
+#: includes/Taxonomies/Section_Taxonomy.php:172
 msgid "Enter a Dashicons class name (e.g. dashicons-book, dashicons-category, dashicons-hammer)."
 msgstr ""
 
-#: includes/Search/Search_Service.php:44
-msgid "Enter at least two characters to search."
+#: includes/AI/Answers.php:155
+msgid "Enter a longer question."
 msgstr ""
 
-#: includes/Analytics/View_Tracker.php:96
-msgid "Every 5 minutes"
+#: includes/Search/Search_Service.php:70
+msgid "Enter at least two characters to search."
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:270
 msgid "Every article here is real, editable content. Nothing is locked."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:544
-msgid "Every code block on the frontend shows a Copy button on hover. Visitors can copy code to the clipboard in one click."
-msgstr ""
-
-#: assets/blocks-src/index.tsx:358
+#: assets/blocks-src/index.tsx:517
 msgid "Every glossary term and its definition renders here, sorted alphabetically."
 msgstr ""
 
-#: includes/REST/Transfer_Controller.php:148
+#: includes/REST/Transfer_Controller.php:149
 msgid "Every imported article must have a title."
 msgstr ""
 
-#: includes/REST/Transfer_Controller.php:154
+#: assets/admin-src/components/Reports.tsx:280
+msgid "Every search found something."
+msgstr ""
+
+#: includes/REST/Transfer_Controller.php:155
 msgid "Every section path must contain between one and three valid levels."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:508
-msgid "Everything below is available in the free version."
+#: assets/admin-src/components/AccessSettings.tsx:37
+msgid "Everyone"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:230
+#: assets/admin-src/components/HelpGuide.tsx:572
+msgid "Everything is included. There is no paid version."
+msgstr ""
+
+#: assets/admin-src/components/SetupWizard.tsx:263
 msgid "Example: product-name"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:149
+#: assets/admin-src/components/HelpGuide.tsx:164
 msgid "Explain your jargon"
 msgstr ""
 
@@ -928,52 +1044,59 @@ msgstr ""
 msgid "Explore by section"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:127
+#: assets/admin-src/components/ImportExport.tsx:234
 msgid "Export Documentation"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:28
+#: assets/admin-src/components/ImportExport.tsx:74
 msgid "Export downloaded successfully."
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:36
+#: assets/admin-src/components/ImportExport.tsx:85
 msgid "Export failed."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:761
+#: assets/admin-src/components/Settings.tsx:1181
 msgid "Extra CSS"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:643
+#: assets/admin-src/components/HelpGuide.tsx:708
 msgid "FAQ list. Put one Question | Answer pair per line between the opening and closing tags."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:272
+#: assets/blocks-src/index.tsx:387
 msgid "FAQ settings"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:314
+#: assets/admin-src/components/HelpGuide.tsx:359
 msgid "Fast visitor search"
 msgstr ""
 
-#: includes/REST/Feedback_Controller.php:100
+#: includes/REST/Feedback_Controller.php:97
+#: includes/REST/Feedback_Controller.php:104
+#: includes/REST/Feedback_Controller.php:179
 msgid "Feedback could not be saved."
 msgstr ""
 
-#: assets/frontend-src/feedback.ts:48
+#: assets/frontend-src/feedback.ts:57
+#: assets/frontend-src/feedback.ts:100
 msgid "Feedback could not be sent. Please try again."
 msgstr ""
 
-#: includes/REST/Feedback_Controller.php:79
+#: includes/REST/Feedback_Controller.php:157
 msgid "Feedback has already been submitted for this article."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:596
+#: assets/admin-src/components/DocsManager.tsx:612
 msgid "Filter by section"
 msgstr ""
 
 #: templates/kb.php:26
 msgid "Find answers, setup guidance, and detailed product information."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:584
+msgid "Finds partial words and corrects typing mistakes. Readers can use it with the keyboard alone, and the words are highlighted in the article they open."
 msgstr ""
 
 #: includes/Admin/Onboarding.php:296
@@ -984,15 +1107,19 @@ msgstr ""
 msgid "First article added"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:134
+#: assets/admin-src/components/SetupWizard.tsx:146
 msgid "Five focused steps. Your first portal will be live in minutes."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:256
+#: assets/admin-src/components/SetupWizard.tsx:297
 msgid "Follow visitor system"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:118
+#: assets/admin-src/components/HelpGuide.tsx:583
+msgid "Forgiving search"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:127
 msgid "Format with confidence"
 msgstr ""
 
@@ -1000,8 +1127,8 @@ msgstr ""
 msgid "Formatting: callouts, tables and code"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:552
-msgid "Four callout styles—Info ℹ️, Warning ⚠️, Danger 🚫, and Tip 💡—available from the toolbar. Each has a distinct color and icon."
+#: assets/admin-src/components/Reports.tsx:223
+msgid "Found it helpful"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:314
@@ -1012,24 +1139,33 @@ msgstr ""
 msgid "Frequently asked questions"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:922
+#: assets/frontend-src/ask.ts:145
+msgid "From these articles"
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:1369
 msgid "Generate sample content"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:245
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:83
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:79
 #: assets/admin-src/components/onboarding/SectionStep.tsx:26
 #: assets/admin-src/components/onboarding/SectionStep.tsx:47
 msgid "Getting Started"
 msgstr ""
 
+#: assets/admin-src/components/HelpGuide.tsx:616
+msgid "Give articles a version in the Nirdeshio panel. When two or more versions are published, readers can switch between them."
+msgstr ""
+
 #: includes/Taxonomies/Glossary_Taxonomy.php:101
-#: assets/admin-src/app/App.tsx:263
-#: assets/admin-src/components/Glossary.tsx:140
+#: includes/Integrations/Elementor_Widget.php:101
+#: assets/admin-src/app/App.tsx:318
+#: assets/admin-src/components/Glossary.tsx:153
 msgid "Glossary"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:341
+#: assets/blocks-src/index.tsx:487
 msgid "Glossary settings"
 msgstr ""
 
@@ -1037,7 +1173,7 @@ msgstr ""
 msgid "Glossary term added."
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:107
+#: assets/admin-src/components/Glossary.tsx:116
 msgid "Glossary term deleted."
 msgstr ""
 
@@ -1045,28 +1181,37 @@ msgstr ""
 msgid "Glossary term updated."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/CompleteStep.tsx:37
+#. %s: version name.
+#: templates/article.php:90
+msgid "Go to %s"
+msgstr ""
+
+#: assets/admin-src/components/onboarding/CompleteStep.tsx:44
 msgid "Go to dashboard"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:429
+#: assets/admin-src/components/Reports.tsx:276
+msgid "Good ideas for your next article."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:489
 msgid "Guided walkthrough"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:686
+#: assets/admin-src/components/Settings.tsx:1100
 msgid "Header links"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:274
-#: assets/blocks-src/index.tsx:343
+#: assets/blocks-src/index.tsx:389
+#: assets/blocks-src/index.tsx:490
 msgid "Heading"
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:278
+#: assets/admin-src/app/App.tsx:338
 msgid "Help & Guide"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:232
+#: assets/admin-src/components/HelpGuide.tsx:265
 msgid "Help assistants answer from your docs."
 msgstr ""
 
@@ -1074,63 +1219,67 @@ msgstr ""
 msgid "Help center ready to share"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/WelcomeStep.tsx:73
+#: assets/admin-src/components/onboarding/WelcomeStep.tsx:81
 msgid "Help improve Nirdeshio by sharing anonymous setup analytics"
+msgstr ""
+
+#: assets/admin-src/components/Reports.tsx:338
+msgid "Helpful"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:291
 msgid "Here is the shortest possible path from a blank install to a published article."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:377
+#: assets/admin-src/components/HelpGuide.tsx:436
 msgid "How Nirdeshio is organized"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:724
+#: assets/admin-src/components/HelpGuide.tsx:798
 msgid "How do I add tags to an article?"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:710
+#: assets/admin-src/components/HelpGuide.tsx:784
 msgid "How do I back up my documentation?"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:735
+#: assets/admin-src/components/HelpGuide.tsx:812
 msgid "How do I create a version label?"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:757
+#: assets/admin-src/components/HelpGuide.tsx:840
 msgid "How do I insert a callout box?"
 msgstr ""
 
-#: includes/REST/Article_Controller.php:508
+#: includes/REST/Article_Controller.php:518
 msgid "ISO 8601 date (YYYY-MM-DD) the article was last reviewed for accuracy."
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:287
+#: assets/admin-src/components/Sections.tsx:321
 msgid "Icon"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:214
+#: assets/admin-src/components/Sections.tsx:238
 msgid "Icon presets"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:397
+#: assets/admin-src/components/Settings.tsx:475
 msgid "Identity & Permalinks"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:117
+#: assets/admin-src/components/ImportExport.tsx:211
 msgid "Import & Export Documentation"
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:273
+#: assets/admin-src/app/App.tsx:333
 msgid "Import / Export"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:153
+#: assets/admin-src/components/ImportExport.tsx:275
 msgid "Import Documentation"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:193
+#: assets/admin-src/components/ImportExport.tsx:330
 msgid "Import Markdown"
 msgstr ""
 
@@ -1138,37 +1287,26 @@ msgstr ""
 msgid "Import a sample article"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:71
+#: assets/admin-src/components/ImportExport.tsx:121
 msgid "Import failed."
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:96
-msgid "Imported “%s” as a draft."
-msgstr ""
-
-#: assets/admin-src/components/ImportExport.tsx:169
-#: assets/admin-src/components/ImportExport.tsx:209
+#: assets/admin-src/components/ImportExport.tsx:299
+#: assets/admin-src/components/ImportExport.tsx:346
+#: assets/admin-src/components/ImportExport.tsx:375
 msgid "Importing…"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:760
-msgid "In the article content editor, use the four emoji buttons in the toolbar: ℹ️ for Info, ⚠️ for Warning, 🚫 for Danger, and 💡 for Tip. Each inserts a styled callout block with the correct color and icon."
+#: assets/admin-src/components/HelpGuide.tsx:846
+msgid "In the editor, add the Nirdeshio Callout block and choose Info, Tip, Warning, or Danger."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:738
-msgid "In the article editor, find the Version dropdown next to the section selector. Click + New version, type the label such as v2.0, and it will be created and selected instantly."
-msgstr ""
-
-#: assets/blocks-src/index.tsx:73
+#: assets/blocks-src/index.tsx:77
 msgid "Info"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:306
 msgid "Info — background detail that helps but is not critical."
-msgstr ""
-
-#: assets/admin-src/components/HelpGuide.tsx:576
-msgid "Insert images from the Media Library, embed YouTube or Vimeo videos, add tables with custom headers, and create animated accordion blocks—all from toolbar buttons."
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:283
@@ -1183,11 +1321,11 @@ msgstr ""
 msgid "Instant search"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:580
+#: assets/admin-src/components/Settings.tsx:800
 msgid "Integrates inside your active WordPress theme header & footer"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:195
+#: assets/admin-src/components/SetupWizard.tsx:222
 msgid "Internal Docs"
 msgstr ""
 
@@ -1195,12 +1333,20 @@ msgstr ""
 msgid "Invalid REST nonce."
 msgstr ""
 
-#: includes/Security/Article_Visibility.php:102
+#: includes/Security/Article_Visibility.php:131
 msgid "Invalid post ID."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:198
+#: assets/admin-src/components/HelpGuide.tsx:608
+msgid "Keep a project for signed-in users or selected roles. Choose it under Access in Settings."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:228
 msgid "Keep documentation useful over time."
+msgstr ""
+
+#: assets/admin-src/components/MigrationCard.tsx:92
+msgid "Keep the other plugin active until the copy is done. Its old links can then redirect to the new articles."
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:338
@@ -1208,46 +1354,50 @@ msgid "Keeping documentation up to date"
 msgstr ""
 
 #: templates/kb.php:21
-#: assets/blocks-src/index.tsx:125
-#: assets/blocks-src/index.tsx:166
-#: assets/blocks-src/index.tsx:210
+#: assets/blocks-src/index.tsx:142
+#: assets/blocks-src/index.tsx:205
+#: assets/blocks-src/index.tsx:277
 #: assets/editor-panel-src/DoczurPanel.tsx:144
 msgid "Knowledge base"
 msgstr ""
 
-#: includes/REST/Analytics_Controller.php:169
+#: includes/REST/Analytics_Controller.php:225
 msgid "Knowledge base ID (KB response only)."
 msgstr ""
 
-#: includes/REST/Analytics_Controller.php:136
+#: includes/REST/Analytics_Controller.php:192
 msgid "Knowledge base ID to fetch aggregated views for."
 msgstr ""
 
-#: includes/Frontend/Blocks/article-list/render.php:39
+#: includes/Frontend/Blocks/article-list/render.php:34
 msgid "Knowledge base not found or not published."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:419
+#: assets/admin-src/components/Settings.tsx:516
 msgid "LANDING INTRO"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:619
+#: assets/admin-src/components/Settings.tsx:894
 msgid "LEFT NAVIGATION"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:697
+#: assets/admin-src/components/Settings.tsx:1114
 msgid "Label"
+msgstr ""
+
+#: assets/admin-src/components/Reports.tsx:203
+msgid "Last %d days"
 msgstr ""
 
 #: assets/editor-panel-src/DoczurPanel.tsx:232
 msgid "Last reviewed"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:323
+#: assets/admin-src/components/HelpGuide.tsx:379
 msgid "Launch progress"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:558
+#: assets/admin-src/components/Settings.tsx:742
 msgid "Layout & Template Style"
 msgstr ""
 
@@ -1255,41 +1405,45 @@ msgstr ""
 msgid "Learn the three simple building blocks."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:263
+#: assets/admin-src/components/SetupWizard.tsx:304
 msgid "Light"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:536
+#: assets/admin-src/components/Settings.tsx:696
 msgid "Light Mode"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:631
+#: assets/admin-src/components/HelpGuide.tsx:690
 msgid "Linked list of articles."
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:155
+#: assets/admin-src/app/App.tsx:180
 msgid "Loading Nirdeshio…"
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:166
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:345
+#: assets/admin-src/app/App.tsx:192
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:342
 msgid "Loading setup…"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:173
-#: assets/admin-src/components/SetupWizard.tsx:219
+#: assets/admin-src/components/MigrationCard.tsx:47
+msgid "Looks for BetterDocs, weDocs, and EazyDocs content on this site. Nothing was found."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:194
+#: assets/admin-src/components/SetupWizard.tsx:249
 msgid "Make it yours"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:295
+#: assets/admin-src/components/HelpGuide.tsx:331
 msgid "Manage documentation"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:167
+#: assets/admin-src/components/HelpGuide.tsx:188
 msgid "Manage the glossary"
 msgstr ""
 
-#: includes/REST/Analytics_Controller.php:175
+#: includes/REST/Analytics_Controller.php:231
 msgid "Map of article_id to total view count."
 msgstr ""
 
@@ -1301,11 +1455,11 @@ msgstr ""
 msgid "Mark reviewed today"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:106
+#: assets/admin-src/components/ImportExport.tsx:199
 msgid "Markdown import failed."
 msgstr ""
 
-#: assets/admin-src/components/KbOverviewPanel.tsx:254
+#: assets/admin-src/components/KbOverviewPanel.tsx:261
 msgid "Marking articles reviewed failed."
 msgstr ""
 
@@ -1317,59 +1471,80 @@ msgstr ""
 msgid "Marking…"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:174
+#: assets/admin-src/components/HelpGuide.tsx:195
 msgid "Match the help center to your brand."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:528
+#: assets/admin-src/components/Settings.tsx:676
 msgid "Matches visitor’s OS setting"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:595
+#: assets/admin-src/components/MigrationCard.tsx:32
+msgid "Migration finished. The new projects are drafts: switch to one, look it over, and publish it in Settings."
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:834
 msgid "Minimalist, content-focused layout"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:315
+#: assets/admin-src/components/HelpGuide.tsx:361
 msgid "Mobile friendly"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:603
+#: assets/admin-src/components/Settings.tsx:854
 msgid "Modern"
 msgstr ""
 
-#: templates/partials/navigation.php:33
+#: templates/partials/navigation.php:34
 #: templates/partials/nav-nodes.php:18
 #: templates/kb.php:58
 msgid "More articles"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:220
+#: assets/admin-src/components/Reports.tsx:306
+msgid "Most read articles"
+msgstr ""
+
+#: assets/blocks-src/index.tsx:296
 msgid "Most recent"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:219
+#: assets/blocks-src/index.tsx:289
 msgid "Most viewed"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:637
+#: assets/admin-src/components/HelpGuide.tsx:699
 msgid "Most viewed articles. Use order=\"recent\" for newest first."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:662
+#: assets/admin-src/components/DocsManager.tsx:687
 msgid "Move"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:184
+#: assets/admin-src/components/Sections.tsx:353
+msgid "Move %s down"
+msgstr ""
+
+#: assets/admin-src/components/Sections.tsx:338
+msgid "Move %s up"
+msgstr ""
+
+#: assets/admin-src/components/DocsManager.tsx:188
 msgid "Move article to drafts"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:631
+#: assets/admin-src/components/HelpGuide.tsx:623
+#: assets/admin-src/components/MigrationCard.tsx:85
+msgid "Move from another plugin"
+msgstr ""
+
+#: assets/admin-src/components/DocsManager.tsx:650
 msgid "Move selected to"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:187
-#: assets/admin-src/components/Sections.tsx:252
-#: assets/admin-src/components/SetupWizard.tsx:391
+#: assets/admin-src/components/Sections.tsx:209
+#: assets/admin-src/components/Sections.tsx:283
+#: assets/admin-src/components/SetupWizard.tsx:443
 msgid "Name"
 msgstr ""
 
@@ -1377,20 +1552,20 @@ msgstr ""
 msgid "Name your first section"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:637
+#: assets/admin-src/components/Settings.tsx:935
 msgid "Narrower, denser sidebar for large docs"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:20
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:23
 msgid "Narrower, denser sidebar for large docs."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:852
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:37
+#: assets/admin-src/components/Settings.tsx:1285
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:33
 msgid "Navigation"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:76
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:85
 msgid "Navigation style"
 msgstr ""
 
@@ -1398,16 +1573,16 @@ msgstr ""
 msgid "Needs attention"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:146
+#: assets/admin-src/components/DocsManager.tsx:150
 #: assets/admin-src/components/KbOverviewPanel.tsx:70
 msgid "Needs review"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:646
+#: assets/admin-src/components/Settings.tsx:956
 msgid "Nested sections in the public sidebar"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:26
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:32
 msgid "Nested sections in the public sidebar."
 msgstr ""
 
@@ -1416,7 +1591,7 @@ msgstr ""
 msgid "Never reviewed"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:583
+#: assets/admin-src/components/DocsManager.tsx:596
 msgid "New"
 msgstr ""
 
@@ -1436,12 +1611,20 @@ msgstr ""
 msgid "New Glossary Term"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:334
+#: assets/admin-src/components/SetupWizard.tsx:378
 msgid "New Section"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:135
+#: includes/Taxonomies/Section_Taxonomy.php:213
 msgid "New Section Name"
+msgstr ""
+
+#: assets/admin-src/components/AiAnswers.tsx:122
+msgid "New answers per day, whole site"
+msgstr ""
+
+#: assets/admin-src/app/App.tsx:291
+msgid "New project"
 msgstr ""
 
 #: assets/editor-panel-src/DoczurPanel.tsx:176
@@ -1449,47 +1632,59 @@ msgstr ""
 msgid "New version"
 msgstr ""
 
-#: templates/article.php:151
+#: assets/admin-src/components/Settings.tsx:1046
+msgid "Newest"
+msgstr ""
+
+#: templates/article.php:169
 msgid "Next"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:832
+msgid "Next to each article on the Documentation screen, and over time under Reports."
 msgstr ""
 
 #: includes/Admin/Admin_Menu.php:40
 #: includes/Admin/Admin_Menu.php:41
 #: includes/Admin/Dashboard_Widget.php:47
-#: assets/admin-src/app/App.tsx:196
+#: assets/admin-src/app/App.tsx:223
 #: assets/editor-panel-src/DoczurPanel.tsx:140
 msgid "Nirdeshio"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:188
+#: assets/blocks-src/index.tsx:246
 msgid "Nirdeshio Article List"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:570
+#: assets/admin-src/components/Settings.tsx:768
 msgid "Nirdeshio Canvas"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:356
+#: includes/Integrations/Elementor_Widget.php:46
+msgid "Nirdeshio Documentation"
+msgstr ""
+
+#: assets/blocks-src/index.tsx:514
 msgid "Nirdeshio Glossary"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:246
+#: assets/blocks-src/index.tsx:348
 msgid "Nirdeshio Popular Articles"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:245
+#: assets/blocks-src/index.tsx:344
 msgid "Nirdeshio Recent Articles"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:144
+#: assets/blocks-src/index.tsx:171
 msgid "Nirdeshio Search"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:311
+#: assets/admin-src/components/HelpGuide.tsx:350
 msgid "Nirdeshio benefits"
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:105
+#: assets/admin-src/app/App.tsx:129
 msgid "Nirdeshio could not load the workspace."
 msgstr ""
 
@@ -1501,11 +1696,11 @@ msgstr ""
 msgid "Nirdeshio installs like any other WordPress plugin. Once activated, the setup wizard creates your first documentation project."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:444
+#: assets/admin-src/components/HelpGuide.tsx:505
 msgid "Nirdeshio lessons"
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:247
+#: assets/admin-src/app/App.tsx:299
 msgid "Nirdeshio navigation"
 msgstr ""
 
@@ -1521,61 +1716,73 @@ msgstr ""
 msgid "Nirdeshio requires WordPress 6.5 or newer and PHP 8.0 or newer."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:358
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:355
 msgid "Nirdeshio setup"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:284
+#: assets/admin-src/components/HelpGuide.tsx:320
 msgid "Nirdeshio turns your WordPress site into a clean, searchable help center. You organize answers, publish them, and share one easy link. No coding is required."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:385
+#: assets/admin-src/components/SetupWizard.tsx:437
 msgid "Nirdeshio will create your project and starter sections now."
 msgstr ""
 
-#: includes/Frontend/Renderers.php:58
+#: includes/Frontend/Renderers.php:57
 msgid "Nirdeshio: add at least one question to the FAQ."
 msgstr ""
 
-#: includes/Frontend/Shortcode.php:326
-#: includes/Frontend/Renderers.php:250
+#: includes/Frontend/Shortcode.php:324
+#: includes/Frontend/Renderers.php:245
 msgid "Nirdeshio: knowledge base not found or not published."
 msgstr ""
 
-#: includes/Frontend/Shortcode.php:254
+#: includes/Frontend/Shortcode.php:253
 msgid "Nirdeshio: no published documentation is available."
 msgstr ""
 
-#: includes/Frontend/Shortcode.php:319
+#: includes/Frontend/Shortcode.php:318
 msgid "Nirdeshio: please set a valid kb_id for the nirdeshio_docs_list shortcode."
 msgstr ""
 
-#: includes/Frontend/Shortcode.php:198
+#: includes/Frontend/Shortcode.php:197
 msgid "Nirdeshio: please set a valid kb_id for the nirdeshio_search shortcode."
 msgstr ""
 
-#: includes/Frontend/Renderers.php:240
+#: includes/Frontend/Renderers.php:239
 msgid "Nirdeshio: select a knowledge base first."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:742
+#: assets/admin-src/components/AiAnswers.tsx:75
+msgid "No AI provider that can write text is connected yet."
+msgstr ""
+
+#: assets/admin-src/components/ImportExport.tsx:150
+msgid "No Markdown files were found."
+msgstr ""
+
+#: assets/admin-src/components/DocsManager.tsx:767
 msgid "No articles in this section."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:746
+#: assets/admin-src/components/DocsManager.tsx:771
 msgid "No articles match your search."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/SectionStep.tsx:83
+#: assets/admin-src/components/onboarding/SectionStep.tsx:89
 msgid "No articles yet"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:718
+#: assets/admin-src/components/DocsManager.tsx:743
 msgid "No articles yet."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:313
+#: assets/admin-src/components/HelpGuide.tsx:356
 msgid "No coding required"
+msgstr ""
+
+#: assets/admin-src/components/Reports.tsx:392
+msgid "No comments yet."
 msgstr ""
 
 #: includes/PostTypes/Article_Post_Type.php:52
@@ -1598,21 +1805,21 @@ msgstr ""
 msgid "No documentation projects found."
 msgstr ""
 
-#: includes/Frontend/Renderers.php:185
+#: includes/Frontend/Renderers.php:184
 msgid "No glossary terms have been added yet."
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:221
+#: assets/admin-src/components/Glossary.tsx:258
 msgid "No glossary terms yet. Add your first one above."
 msgstr ""
 
-#: includes/Frontend/Blocks/article-list/render.php:48
+#: includes/Frontend/Blocks/article-list/render.php:43
 msgid "No published articles found in this knowledge base."
 msgstr ""
 
-#: includes/Frontend/Shortcode.php:260
-#: includes/Frontend/Shortcode.php:334
-#: includes/Frontend/Renderers.php:256
+#: includes/Frontend/Shortcode.php:259
+#: includes/Frontend/Shortcode.php:332
+#: includes/Frontend/Renderers.php:253
 msgid "No published articles found."
 msgstr ""
 
@@ -1620,15 +1827,19 @@ msgstr ""
 msgid "No published articles in this section yet."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:293
+#: assets/blocks-src/index.tsx:415
 msgid "No questions yet. Add your first one below."
 msgstr ""
 
-#: assets/frontend-src/search.ts:54
+#: assets/frontend-src/search.ts:104
 msgid "No results for \"%s\". Try different keywords."
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:327
+#: assets/admin-src/components/Reports.tsx:297
+msgid "No searches yet."
+msgstr ""
+
+#: assets/admin-src/components/Sections.tsx:391
 msgid "No sections yet. Add Getting Started or FAQ to start grouping articles."
 msgstr ""
 
@@ -1636,7 +1847,11 @@ msgstr ""
 msgid "No version"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:674
+#: assets/admin-src/components/Reports.tsx:310
+msgid "No views yet."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:748
 msgid "No. Creating and organizing documentation happens inside the Nirdeshio screens in WordPress."
 msgstr ""
 
@@ -1644,39 +1859,48 @@ msgstr ""
 msgid "No. Scripts and styles load only on documentation pages, and view counts are written in batches rather than on every page load."
 msgstr ""
 
-#: assets/admin-src/staleness.ts:48
+#: assets/admin-src/components/Reports.tsx:331
+msgid "Nobody has marked an article as unhelpful."
+msgstr ""
+
+#: assets/admin-src/components/Reports.tsx:337
+msgid "Not helpful"
+msgstr ""
+
+#: assets/admin-src/staleness.ts:54
 msgid "Not reviewed — edited %d day ago"
 msgid_plural "Not reviewed — edited %d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/article.php:165
+#: templates/article.php:183
 msgid "Not yet"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:173
-#: assets/blocks-src/index.tsx:226
+#: includes/Integrations/Elementor_Widget.php:120
+#: assets/blocks-src/index.tsx:214
+#: assets/blocks-src/index.tsx:309
 msgid "Number of articles"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:802
+#: assets/admin-src/components/Settings.tsx:1230
 msgid "Off by default. Adds a small attribution line to the bottom of your public documentation pages."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:786
+#: assets/admin-src/components/Settings.tsx:1211
 msgid "Off by default. Removes your documentation projects, articles, and settings only when you actually delete the plugin — not on deactivation."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:126
+#: assets/admin-src/components/HelpGuide.tsx:141
 msgid "On the Documentation screen, click \"Edit content in Gutenberg\" for any article."
 msgstr ""
 
-#: templates/article.php:195
-#: templates/article.php:196
+#: templates/article.php:220
+#: templates/article.php:221
 msgid "On this page"
 msgstr ""
 
-#: includes/REST/Article_Controller.php:426
+#: includes/REST/Article_Controller.php:436
 msgid "One or more documentation tags are invalid."
 msgstr ""
 
@@ -1684,31 +1908,47 @@ msgstr ""
 msgid "One or more reorder items are invalid."
 msgstr ""
 
-#: includes/REST/Article_Controller.php:418
+#: includes/REST/Article_Controller.php:428
 msgid "One or more sections are invalid or exceed three levels."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:407
+#: includes/REST/Section_Controller.php:54
+msgid "One or more sections are invalid."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:466
 msgid "One useful answer, such as “How to install the app”."
+msgstr ""
+
+#: includes/REST/Settings_Controller.php:131
+msgid "Only a site administrator can change this setting."
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:362
 msgid "Only published articles are indexed. Open a draft, publish it, and try again."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:254
+#: assets/admin-src/components/HelpGuide.tsx:290
 msgid "Only published articles in published projects are ever included."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:157
+#: assets/admin-src/components/AccessSettings.tsx:45
+msgid "Only selected roles"
+msgstr ""
+
+#: assets/admin-src/components/AiAnswers.tsx:80
+msgid "Open Connectors"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:175
 msgid "Open Glossary and add a term with its definition."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:225
+#: assets/admin-src/components/HelpGuide.tsx:258
 msgid "Open Import / Export"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:716
+#: assets/admin-src/components/HelpGuide.tsx:790
 msgid "Open Import / Export and download a JSON backup. The file includes articles, tags, and the full section hierarchy."
 msgstr ""
 
@@ -1716,7 +1956,7 @@ msgstr ""
 msgid "Open Nirdeshio in the admin sidebar."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:184
+#: assets/admin-src/components/HelpGuide.tsx:208
 msgid "Open Settings and confirm the project name and URL."
 msgstr ""
 
@@ -1724,16 +1964,16 @@ msgstr ""
 msgid "Open any article in the editor and use \"Mark reviewed today\" once you have checked it is still accurate. Articles that go 90 days without a review get a \"Needs review\" badge in the article list, so nothing quietly rots."
 msgstr ""
 
-#: includes/Admin/Dashboard_Widget.php:119
+#: includes/Admin/Dashboard_Widget.php:117
 msgid "Open documentation"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:75
+#: assets/admin-src/components/HelpGuide.tsx:84
 msgid "Open documentation builder"
 msgstr ""
 
-#: templates/partials/shell-start.php:106
-#: templates/article.php:66
+#: templates/partials/shell-start.php:123
+#: templates/article.php:69
 msgid "Open documentation navigation"
 msgstr ""
 
@@ -1741,19 +1981,23 @@ msgstr ""
 msgid "Open setup"
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:216
+#: assets/admin-src/app/App.tsx:243
 msgid "Open setup wizard"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:103
+#: assets/admin-src/components/HelpGuide.tsx:112
 msgid "Open the \"Nirdeshio\" panel in the sidebar to set the section, tags and version."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:727
-msgid "Open the article editor and scroll below the Status and Section fields. You will see a tag selector showing all available tags. Click any pill to toggle it. Tags are saved with the article automatically."
+#: assets/admin-src/components/HelpGuide.tsx:818
+msgid "Open the article and find the Nirdeshio panel in the editor sidebar. Choose a version or add a new one such as v2.0, then save the article."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:143
+#: assets/admin-src/components/HelpGuide.tsx:804
+msgid "Open the article and find the Nirdeshio panel in the editor sidebar. Choose tags there, then save the article."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:158
 msgid "Open the documentation tree"
 msgstr ""
 
@@ -1765,15 +2009,27 @@ msgstr ""
 msgid "Open this article on a phone to see the slide-out navigation."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:689
+#: assets/admin-src/components/Reports.tsx:301
+msgid "Opened a result"
+msgstr ""
+
+#: assets/admin-src/components/AiAnswers.tsx:139
+msgid "Optional model ID from your provider. When empty or unavailable, WordPress chooses one."
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:1103
 msgid "Optional shortcuts in the documentation header — Changelog, GitHub, Support, and similar."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/WelcomeStep.tsx:77
+#: assets/admin-src/components/onboarding/WelcomeStep.tsx:85
 msgid "Optional. Logs only a step number and timestamp on this site. Nothing is sent to an external server, and no personal data, IP address, email, or content is captured."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:216
+#: assets/admin-src/components/HelpGuide.tsx:592
+msgid "Optional. Readers ask a question and get a short answer with links to your articles. Connect your own AI provider and turn it on in Settings."
+msgstr ""
+
+#: assets/blocks-src/index.tsx:285
 msgid "Order by"
 msgstr ""
 
@@ -1781,19 +2037,19 @@ msgstr ""
 msgid "Organising sections, tags and versions"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:280
+#: assets/blocks-src/index.tsx:400
 msgid "Outputs FAQPage schema so questions can appear directly in search results."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:562
+#: assets/admin-src/components/Settings.tsx:751
 msgid "PAGE SHELL LAYOUT"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:477
+#: assets/admin-src/components/Settings.tsx:588
 msgid "PRIMARY BRAND COLOR"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:401
+#: assets/admin-src/components/Settings.tsx:483
 msgid "PROJECT NAME"
 msgstr ""
 
@@ -1801,20 +2057,20 @@ msgstr ""
 msgid "Pair the review date with the \"Was this helpful?\" results to decide what to rewrite first."
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:192
-#: assets/admin-src/components/Sections.tsx:265
+#: assets/admin-src/components/Sections.tsx:214
+#: assets/admin-src/components/Sections.tsx:296
 msgid "Parent"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:130
+#: includes/Taxonomies/Section_Taxonomy.php:208
 msgid "Parent Section"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:131
+#: includes/Taxonomies/Section_Taxonomy.php:209
 msgid "Parent Section:"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:606
+#: assets/admin-src/components/HelpGuide.tsx:662
 msgid "Paste these into any page, post, widget, or page builder. Replace the ID with your documentation project ID if it is different."
 msgstr ""
 
@@ -1822,19 +2078,23 @@ msgstr ""
 msgid "Paste this shortcode into a page, post, or widget. Only published articles appear — drafts stay private."
 msgstr ""
 
+#: assets/admin-src/components/Reports.tsx:198
+msgid "Period"
+msgstr ""
+
 #: includes/Utils/Sample_Data.php:315
 msgid "Personal"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:191
+#: assets/admin-src/components/SetupWizard.tsx:215
 msgid "Physical Product"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:65
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:74
 msgid "Pick a navigation style"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:131
+#: assets/blocks-src/index.tsx:150
 msgid "Placeholder"
 msgstr ""
 
@@ -1850,31 +2110,40 @@ msgstr ""
 msgid "Popular Documentation Tags"
 msgstr ""
 
-#: assets/frontend-src/search.ts:185
+#: includes/Integrations/Elementor_Widget.php:100
+#: assets/frontend-src/search.ts:295
 msgid "Popular articles"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:166
+#: assets/admin-src/components/Reports.tsx:296
+msgid "Popular searches"
+msgstr ""
+
+#: assets/admin-src/components/AiAnswers.tsx:138
+msgid "Preferred model"
+msgstr ""
+
+#: assets/admin-src/components/DocsManager.tsx:170
 msgid "Preview Article"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:167
+#: assets/admin-src/components/DocsManager.tsx:171
 msgid "Preview article"
 msgstr ""
 
-#: templates/article.php:145
+#: templates/article.php:163
 msgid "Previous"
 msgstr ""
 
-#: templates/article.php:142
+#: templates/article.php:160
 msgid "Previous and next articles"
 msgstr ""
 
-#: templates/article.php:122
+#: templates/article.php:140
 msgid "Print"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:675
+#: assets/admin-src/components/Settings.tsx:1081
 msgid "Print button"
 msgstr ""
 
@@ -1882,11 +2151,13 @@ msgstr ""
 msgid "Priority email"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:390
+#: includes/Integrations/Elementor_Widget.php:109
+#: assets/admin-src/app/App.tsx:274
+#: assets/admin-src/components/HelpGuide.tsx:449
 msgid "Project"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:68
+#: assets/admin-src/components/HelpGuide.tsx:71
 msgid "Project: the complete documentation website."
 msgstr ""
 
@@ -1894,7 +2165,7 @@ msgstr ""
 msgid "Projects"
 msgstr ""
 
-#: includes/REST/Analytics_Controller.php:77
+#: includes/REST/Analytics_Controller.php:133
 msgid "Provide either article_id or kb_id."
 msgstr ""
 
@@ -1902,24 +2173,25 @@ msgstr ""
 msgid "Public docs portal"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:671
+#: assets/admin-src/components/DocsManager.tsx:696
 msgid "Publish"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:180
+#: assets/admin-src/components/DocsManager.tsx:184
 msgid "Publish Article"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:185
+#: assets/admin-src/components/DocsManager.tsx:189
 msgid "Publish article"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:434
+#: assets/admin-src/components/SetupWizard.tsx:486
 msgid "Publish documentation"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:138
+#: assets/admin-src/components/DocsManager.tsx:142
 #: assets/admin-src/components/KbOverviewPanel.tsx:68
+#: assets/admin-src/components/Settings.tsx:978
 msgid "Published"
 msgstr ""
 
@@ -1927,7 +2199,7 @@ msgstr ""
 msgid "Published articles will appear here."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:616
+#: assets/admin-src/components/HelpGuide.tsx:672
 msgid "Published documentation list for the first public project. Add kb_id to target a specific project."
 msgstr ""
 
@@ -1935,7 +2207,7 @@ msgstr ""
 msgid "Publishes a Documentation page you can edit or unpublish later."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:907
+#: assets/admin-src/components/Settings.tsx:1349
 msgid "Publishes eight ready-made articles across three sections so you can see a finished documentation site immediately. Every formatting feature is demonstrated, and you can delete it all in one click."
 msgstr ""
 
@@ -1943,88 +2215,96 @@ msgstr ""
 msgid "Put docs on any page"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:300
+#: assets/blocks-src/index.tsx:429
 msgid "Question"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:665
+#: assets/admin-src/components/HelpGuide.tsx:733
 msgid "Questions new users often ask"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:663
+#: assets/admin-src/components/HelpGuide.tsx:731
 msgid "Quick answers"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:636
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:19
+#: assets/admin-src/components/Settings.tsx:932
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:22
 msgid "Rail"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:208
+#: assets/blocks-src/index.tsx:274
 msgid "Ranking settings"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:838
+#: assets/admin-src/components/Settings.tsx:1269
 msgid "Re-run setup wizard"
 msgstr ""
 
 #: templates/section.php:51
-#: templates/article.php:185
+#: templates/article.php:210
 msgid "Read article"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:250
+#: assets/admin-src/components/AiAnswers.tsx:68
+msgid "Readers can ask a question in the search box and get a short answer with links to the articles it came from. The question and the matching articles are sent to the AI provider you connected, which may charge you."
+msgstr ""
+
+#: assets/admin-src/components/AiAnswers.tsx:54
+msgid "Readers can ask questions and get a short answer with links to your articles. This needs WordPress 7.0 or newer with AI features allowed."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:286
 msgid "Readers can use \"Copy as Markdown\" on any article to paste it into a chat."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:151
+#: assets/admin-src/components/HelpGuide.tsx:166
 msgid "Readers hover, and the definition appears"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:559
-msgid "Reading Progress Bar"
+#: assets/frontend-src/ask.ts:62
+msgid "Reading the articles…"
 msgstr ""
 
 #: assets/admin-src/components/onboarding/WelcomeStep.tsx:38
 msgid "Ready in two minutes"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:383
+#: assets/admin-src/components/SetupWizard.tsx:434
 msgid "Ready to publish"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:505
+#: assets/admin-src/components/HelpGuide.tsx:569
 msgid "Recently added features"
 msgstr ""
 
-#: assets/admin-src/components/KbOverviewPanel.tsx:155
+#: assets/admin-src/components/KbOverviewPanel.tsx:156
 msgid "Recently edited"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:921
+#: assets/admin-src/components/Settings.tsx:1365
 msgid "Regenerate sample content"
 msgstr ""
 
-#: templates/article.php:180
-#: assets/admin-src/components/Settings.tsx:670
+#: templates/article.php:205
+#: assets/admin-src/components/Settings.tsx:1076
 msgid "Related articles"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:470
-#: assets/admin-src/components/Settings.tsx:734
-#: assets/admin-src/components/SetupWizard.tsx:325
+#: assets/admin-src/components/Settings.tsx:578
+#: assets/admin-src/components/Settings.tsx:1151
+#: assets/admin-src/components/SetupWizard.tsx:369
 msgid "Remove"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:317
+#: assets/blocks-src/index.tsx:454
 msgid "Remove question"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:931
+#: assets/admin-src/components/Settings.tsx:1381
 msgid "Remove sample content"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:307
+#: assets/admin-src/components/Settings.tsx:353
 msgid "Removed %d sample articles."
 msgstr ""
 
@@ -2032,87 +2312,101 @@ msgstr ""
 msgid "Removing sample content deletes those articles permanently. Any edits you made to them go too, so copy anything worth keeping first."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:284
+#: assets/admin-src/components/SetupWizard.tsx:325
 msgid "Rename, remove, or add sections before publishing."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:102
+#: assets/admin-src/components/DocsManager.tsx:105
 msgid "Reorder article"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:487
+#: assets/admin-src/components/DocsManager.tsx:497
 msgid "Reordering failed."
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:156
+#: assets/admin-src/app/App.tsx:323
+#: assets/admin-src/components/HelpGuide.tsx:599
+#: assets/admin-src/components/Reports.tsx:189
+msgid "Reports"
+msgstr ""
+
+#: assets/admin-src/components/ImportExport.tsx:282
 msgid "Restore or merge articles into this project. Imported articles are created as drafts for safety."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:607
+msgid "Restricted projects"
 msgstr ""
 
 #: assets/admin-src/components/KbOverviewPanel.tsx:23
 msgid "Review overdue"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:259
+#: assets/admin-src/components/HelpGuide.tsx:295
 msgid "Review your articles"
 msgstr ""
 
-#: assets/admin-src/staleness.ts:56
+#: assets/admin-src/staleness.ts:67
 msgid "Reviewed %d day ago"
 msgid_plural "Reviewed %d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
 #. %s: date the article was last reviewed for accuracy.
-#: templates/article.php:104
+#: templates/article.php:122
 msgid "Reviewed %s"
 msgstr ""
 
-#: assets/admin-src/staleness.ts:52
+#: assets/admin-src/staleness.ts:63
 msgid "Reviewed today"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:575
-msgid "Rich Content Toolbar"
+#: assets/admin-src/components/AccessSettings.tsx:53
+msgid "Roles"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:822
+#: assets/admin-src/components/Settings.tsx:1253
 msgid "Run the first-run wizard again. Your existing sections and articles are not deleted."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:898
+#: assets/admin-src/components/Settings.tsx:1339
 msgid "Sample Content"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:279
+#: assets/admin-src/components/Settings.tsx:322
 msgid "Sample content could not be created."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:317
+#: assets/admin-src/components/Settings.tsx:363
 msgid "Sample content could not be removed."
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:307
+#: assets/admin-src/components/Sections.tsx:371
 msgid "Save"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:387
-#: assets/admin-src/components/Settings.tsx:945
+#: assets/admin-src/components/AiAnswers.tsx:153
+msgid "Save AI settings"
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:461
+#: assets/admin-src/components/Settings.tsx:1398
 msgid "Save Settings"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:107
+#: assets/admin-src/components/HelpGuide.tsx:116
 msgid "Save as Draft while writing, then choose Publish when it is ready."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:138
+#: assets/admin-src/components/HelpGuide.tsx:153
 msgid "Save or publish, then return to Nirdeshio — the preview updates automatically."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:189
+#: assets/admin-src/components/HelpGuide.tsx:216
 msgid "Save, then preview the visitor-facing page."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:762
+#: assets/admin-src/components/Settings.tsx:1182
 msgid "Scoped yourself under .itsdz-docs. Executable CSS is stripped on save."
 msgstr ""
 
@@ -2121,7 +2415,9 @@ msgid "Scroll down and answer \"Was this article helpful?\" to see feedback coll
 msgstr ""
 
 #: includes/Frontend/Blocks/search/render.php:31
-#: includes/Frontend/Shortcode.php:192
+#: includes/Frontend/Shortcode.php:191
+#: assets/admin-src/components/Reports.tsx:285
+#: assets/admin-src/components/Reports.tsx:299
 msgid "Search"
 msgstr ""
 
@@ -2141,11 +2437,7 @@ msgstr ""
 msgid "Search Glossary Terms"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:567
-msgid "Search Highlight"
-msgstr ""
-
-#: includes/Taxonomies/Section_Taxonomy.php:128
+#: includes/Taxonomies/Section_Taxonomy.php:206
 msgid "Search Sections"
 msgstr ""
 
@@ -2153,15 +2445,19 @@ msgstr ""
 msgid "Search articles…"
 msgstr ""
 
-#: templates/partials/shell-start.php:108
-#: templates/partials/shell-start.php:110
+#: includes/Integrations/Elementor_Widget.php:97
+msgid "Search box"
+msgstr ""
+
+#: templates/partials/shell-start.php:125
+#: templates/partials/shell-start.php:127
 #: templates/partials/shell-end.php:33
-#: templates/article.php:68
+#: templates/article.php:71
 msgid "Search documentation"
 msgstr ""
 
 #: includes/Frontend/Blocks/search/render.php:27
-#: includes/Frontend/Shortcode.php:188
+#: includes/Frontend/Shortcode.php:187
 msgid "Search documentation…"
 msgstr ""
 
@@ -2169,23 +2465,27 @@ msgstr ""
 msgid "Search for an answer…"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:625
+#: assets/admin-src/components/HelpGuide.tsx:681
 msgid "Search form for this documentation project."
 msgstr ""
 
-#: assets/frontend-src/search.ts:112
+#: assets/frontend-src/search.ts:195
 msgid "Search is temporarily unavailable."
+msgstr ""
+
+#: templates/partials/shell-end.php:43
+msgid "Search results"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:361
 msgid "Search returns nothing"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:123
+#: assets/blocks-src/index.tsx:139
 msgid "Search settings"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:588
+#: assets/admin-src/components/DocsManager.tsx:601
 msgid "Search tree…"
 msgstr ""
 
@@ -2193,47 +2493,55 @@ msgstr ""
 msgid "Search, sections, and a public portal — skip any time. Nothing is forced, and existing content is never deleted."
 msgstr ""
 
-#: assets/frontend-src/search.ts:87
+#: assets/admin-src/components/Reports.tsx:248
+msgid "Searches"
+msgstr ""
+
+#: assets/admin-src/components/Reports.tsx:272
+msgid "Searches that found nothing"
+msgstr ""
+
+#: assets/frontend-src/search.ts:149
 msgid "Searching…"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:330
-#: assets/admin-src/components/HelpGuide.tsx:398
-#: assets/admin-src/components/Settings.tsx:851
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:36
+#: assets/admin-src/components/HelpGuide.tsx:457
+#: assets/admin-src/components/Settings.tsx:1282
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:32
 #: assets/editor-panel-src/DoczurPanel.tsx:153
 msgid "Section"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:298
+#: assets/admin-src/components/SetupWizard.tsx:339
 msgid "Section %d"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:91
+#: includes/Taxonomies/Section_Taxonomy.php:169
 msgid "Section Icon"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:74
+#: includes/Taxonomies/Section_Taxonomy.php:152
 msgid "Section Icon (Dashicon class)"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:81
+#: assets/admin-src/components/Sections.tsx:82
 msgid "Section could not be created."
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:147
+#: assets/admin-src/components/Sections.tsx:151
 msgid "Section could not be deleted."
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:113
+#: assets/admin-src/components/Sections.tsx:117
 msgid "Section could not be saved."
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:73
+#: assets/admin-src/components/Sections.tsx:74
 msgid "Section created."
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:139
+#: assets/admin-src/components/Sections.tsx:143
 msgid "Section deleted."
 msgstr ""
 
@@ -2241,19 +2549,19 @@ msgstr ""
 msgid "Section name"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:105
+#: assets/admin-src/components/Sections.tsx:109
 msgid "Section saved."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:69
+#: assets/admin-src/components/HelpGuide.tsx:75
 msgid "Section: a group such as Installation or FAQ."
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:136
-#: assets/admin-src/app/App.tsx:258
-#: assets/admin-src/components/Sections.tsx:166
-#: assets/admin-src/components/SetupWizard.tsx:397
-#: assets/admin-src/components/onboarding/SectionStep.tsx:75
+#: includes/Taxonomies/Section_Taxonomy.php:214
+#: assets/admin-src/app/App.tsx:313
+#: assets/admin-src/components/Sections.tsx:188
+#: assets/admin-src/components/SetupWizard.tsx:449
+#: assets/admin-src/components/onboarding/SectionStep.tsx:78
 msgid "Sections"
 msgstr ""
 
@@ -2261,25 +2569,25 @@ msgstr ""
 msgid "Sections keep articles grouped in the public sidebar. You can add more later."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:536
-msgid "See how many times each article has been read. View counts appear next to articles in the tree panel and inside the editor toolbar."
+#: assets/admin-src/components/HelpGuide.tsx:600
+msgid "See what readers read, what they search for, which searches find nothing, and what they say in feedback."
 msgstr ""
 
-#: includes/Frontend/Blocks/article-list/render.php:28
+#: includes/Frontend/Blocks/article-list/render.php:27
 msgid "Select a knowledge base in the Nirdeshio Article List block settings."
 msgstr ""
 
-#: includes/Frontend/Blocks/search/render.php:103
+#: includes/Frontend/Blocks/search/render.php:92
 msgid "Select a knowledge base in the Nirdeshio Search block settings."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:84
-#: assets/blocks-src/index.tsx:96
+#: assets/blocks-src/index.tsx:91
+#: assets/blocks-src/index.tsx:106
 #: assets/editor-panel-src/hooks.ts:32
 msgid "Select a knowledge base…"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:434
+#: assets/admin-src/components/HelpGuide.tsx:495
 msgid "Select a step to see clear instructions and the right next action."
 msgstr ""
 
@@ -2287,31 +2595,35 @@ msgstr ""
 msgid "Select article for bulk action"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:550
+#: assets/admin-src/components/DocsManager.tsx:563
 msgid "Selected articles deleted."
 msgstr ""
 
-#: assets/admin-src/components/KbOverviewPanel.tsx:246
+#: assets/admin-src/components/KbOverviewPanel.tsx:250
 msgid "Selected articles marked reviewed."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:385
+#: assets/admin-src/components/DocsManager.tsx:392
 msgid "Selected articles moved."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:429
+#: assets/admin-src/components/DocsManager.tsx:436
 msgid "Selected articles published."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:430
+#: assets/admin-src/components/DocsManager.tsx:437
 msgid "Selected articles set to draft."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:203
+#: templates/article.php:188
+msgid "Send"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:236
 msgid "Send customers to your documentation home page. Mark articles as reviewed when you check them, so anything drifting out of date is easy to spot, and download a JSON backup before large edits."
 msgstr ""
 
-#: assets/frontend-src/feedback.ts:23
+#: assets/frontend-src/feedback.ts:69
 msgid "Sending feedback…"
 msgstr ""
 
@@ -2319,23 +2631,23 @@ msgstr ""
 msgid "Separate documentation tags with commas"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:360
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:357
 msgid "Set up Nirdeshio"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/WelcomeStep.tsx:65
+#: assets/admin-src/components/onboarding/WelcomeStep.tsx:69
 msgid "Set up in 2 minutes"
 msgstr ""
 
-#: assets/admin-src/app/App.tsx:268
+#: assets/admin-src/app/App.tsx:328
 msgid "Settings"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:365
+#: assets/admin-src/components/Settings.tsx:421
 msgid "Settings could not be saved."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:884
+#: assets/admin-src/components/Settings.tsx:1321
 msgid "Setup analytics stay off unless you opt in during the wizard. Nothing is sent off-site."
 msgstr ""
 
@@ -2343,126 +2655,154 @@ msgstr ""
 msgid "Setup complete"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:125
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:121
 msgid "Setup could not continue."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:144
+#: assets/admin-src/components/SetupWizard.tsx:156
 msgid "Setup progress"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:363
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:362
 msgid "Setup steps"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:819
+#: assets/admin-src/components/Settings.tsx:1250
 msgid "Setup wizard"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:278
+#: assets/admin-src/components/SetupWizard.tsx:319
 msgid "Shape the starter structure"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:197
+#: assets/admin-src/components/HelpGuide.tsx:227
 msgid "Share and maintain"
 msgstr ""
 
-#: templates/article.php:171
+#: templates/article.php:195
 msgid "Share article"
 msgstr ""
 
-#: templates/article.php:172
+#: templates/article.php:196
 msgid "Share article:"
 msgstr ""
 
-#: templates/article.php:174
+#: assets/admin-src/components/Settings.tsx:1086
+msgid "Share links"
+msgstr ""
+
+#: templates/article.php:198
 msgid "Share on LinkedIn"
 msgstr ""
 
-#: templates/article.php:173
+#: templates/article.php:197
 msgid "Share on Twitter or X"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:199
+#: assets/admin-src/components/HelpGuide.tsx:232
 msgid "Share one link and improve answers as you learn"
 msgstr ""
 
-#: templates/article.php:175
+#: templates/article.php:199
 msgid "Share via Email"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:853
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:38
+#: assets/admin-src/components/Settings.tsx:1289
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:34
 msgid "Shortcode"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:603
+#: assets/admin-src/components/HelpGuide.tsx:659
 msgid "Shortcodes"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:798
+#: includes/Integrations/Elementor_Widget.php:93
+msgid "Show"
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:1226
 msgid "Show \"Powered by Nirdeshio\" credit"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:348
+#: assets/blocks-src/index.tsx:497
 msgid "Show alternative spellings"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:180
+#: assets/blocks-src/index.tsx:229
 msgid "Show section name"
 msgstr ""
 
-#: assets/blocks-src/index.tsx:234
+#: assets/blocks-src/index.tsx:325
 msgid "Show view counts"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:420
+#: assets/frontend-src/search.ts:175
+msgid "Showing results for \"%s\"."
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:517
 msgid "Shown under the title on the documentation homepage. Leave empty to use the default sentence."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:124
-#: assets/admin-src/components/onboarding/SectionStep.tsx:103
-#: assets/admin-src/components/onboarding/ShortcodeStep.tsx:94
+#: assets/admin-src/components/AccessSettings.tsx:41
+msgid "Signed-in users"
+msgstr ""
+
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:137
+#: assets/admin-src/components/onboarding/SectionStep.tsx:113
+#: assets/admin-src/components/onboarding/ShortcodeStep.tsx:101
 msgid "Skip remaining steps"
 msgstr ""
 
-#: templates/partials/shell-start.php:64
+#: templates/partials/shell-start.php:76
 msgid "Skip to documentation"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/WelcomeStep.tsx:68
+#: assets/admin-src/components/onboarding/WelcomeStep.tsx:76
 msgid "Skip, I'll explore myself"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:849
+#: assets/admin-src/components/Settings.tsx:1280
 msgid "Skipped"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:179
+#: assets/admin-src/components/SetupWizard.tsx:194
 msgid "Software / SaaS"
+msgstr ""
+
+#: includes/REST/Migration_Controller.php:65
+msgid "Some articles could not be copied."
+msgstr ""
+
+#: assets/frontend-src/ask.ts:254
+msgid "Source: %s"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:341
 msgid "Stale documentation costs more support time than missing documentation. Nirdeshio tracks a review date for every article."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:571
+#: assets/admin-src/components/Settings.tsx:774
 msgid "Standalone full-screen portal, zero theme conflicts"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:197
+#: assets/admin-src/components/SetupWizard.tsx:226
 msgid "Start Blank"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:86
+#: assets/admin-src/components/MigrationCard.tsx:114
+msgid "Start copying"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:95
 msgid "Start with the question customers ask most"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:303
+#: assets/admin-src/components/DocsManager.tsx:307
 msgid "Status update failed."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:151
+#: assets/admin-src/components/SetupWizard.tsx:163
 msgid "Step %d"
 msgstr ""
 
@@ -2470,7 +2810,7 @@ msgstr ""
 msgid "Step 2 of 5"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:62
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:71
 msgid "Step 3 of 5"
 msgstr ""
 
@@ -2478,7 +2818,7 @@ msgstr ""
 msgid "Step 4 of 5"
 msgstr ""
 
-#: assets/frontend-src/search.ts:205
+#: assets/frontend-src/search.ts:315
 msgid "Still stuck? Open an article and use “Was this helpful?” so we know what to improve."
 msgstr ""
 
@@ -2490,23 +2830,23 @@ msgstr ""
 msgid "Switch the status to Published, then hit Preview."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:179
+#: assets/admin-src/components/DocsManager.tsx:183
 msgid "Switch to Draft"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:527
+#: assets/admin-src/components/Settings.tsx:670
 msgid "System Auto"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:586
+#: assets/admin-src/components/Settings.tsx:814
 msgid "TEMPLATE STYLE"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:163
+#: assets/admin-src/components/Glossary.tsx:179
 msgid "TERM"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:660
+#: assets/admin-src/components/Settings.tsx:1060
 msgid "Table of contents"
 msgstr ""
 
@@ -2518,20 +2858,17 @@ msgstr ""
 msgid "Tag"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:528
-msgid "Tag articles with a version label such as v1.0. Create new versions instantly using the + New version button in the editor."
-msgstr ""
-
 #: includes/Taxonomies/Tag_Taxonomy.php:58
 #: assets/editor-panel-src/DoczurPanel.tsx:220
 msgid "Tags"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:395
+#: assets/admin-src/components/SetupWizard.tsx:447
 msgid "Template"
 msgstr ""
 
-#: assets/frontend-src/feedback.ts:41
+#: assets/frontend-src/feedback.ts:53
+#: assets/frontend-src/feedback.ts:90
 msgid "Thank you for your feedback."
 msgstr ""
 
@@ -2543,11 +2880,16 @@ msgstr ""
 msgid "The article could not be deleted."
 msgstr ""
 
-#: includes/REST/Feedback_Controller.php:73
+#: includes/REST/Feedback_Controller.php:151
+#: includes/REST/Tracking_Controller.php:94
 msgid "The article is not publicly available."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:115
+#: assets/frontend-src/ask.ts:84
+msgid "The documentation does not answer this question."
+msgstr ""
+
+#: assets/admin-src/components/SetupWizard.tsx:124
 msgid "The documentation project could not be created."
 msgstr ""
 
@@ -2555,11 +2897,11 @@ msgstr ""
 msgid "The documentation project could not be deleted."
 msgstr ""
 
-#: includes/Utils/Content_Validator.php:31
+#: includes/Utils/Content_Validator.php:32
 msgid "The documentation project does not exist."
 msgstr ""
 
-#: includes/Utils/Content_Validator.php:39
+#: includes/Utils/Content_Validator.php:40
 msgid "The documentation project is not publicly available."
 msgstr ""
 
@@ -2567,7 +2909,7 @@ msgstr ""
 msgid "The editor toolbar inserts every element below. You never need to write HTML by hand."
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:120
+#: assets/admin-src/components/Glossary.tsx:130
 msgid "The glossary term could not be deleted."
 msgstr ""
 
@@ -2575,19 +2917,31 @@ msgstr ""
 msgid "The glossary term could not be saved."
 msgstr ""
 
-#: includes/REST/Transfer_Controller.php:141
+#: includes/REST/Transfer_Controller.php:142
 msgid "The import must contain no more than 500 articles."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:191
-msgid "The newest articles render here."
+#: assets/admin-src/components/AiAnswers.tsx:88
+msgid "The last answer failed: %s"
 msgstr ""
 
-#: assets/admin-src/components/KbOverviewPanel.tsx:215
-msgid "The overview could not be loaded."
+#: assets/admin-src/components/Sections.tsx:174
+msgid "The new order could not be saved."
 msgstr ""
 
 #: assets/blocks-src/index.tsx:250
+msgid "The newest articles render here."
+msgstr ""
+
+#: assets/admin-src/components/KbOverviewPanel.tsx:218
+msgid "The overview could not be loaded."
+msgstr ""
+
+#: includes/AI/Answers.php:366
+msgid "The provider returned an empty answer."
+msgstr ""
+
+#: assets/blocks-src/index.tsx:355
 msgid "The ranked article list renders here."
 msgstr ""
 
@@ -2595,19 +2949,20 @@ msgstr ""
 msgid "The reorder payload is invalid."
 msgstr ""
 
+#: includes/REST/Analytics_Controller.php:108
 #: includes/REST/REST_Controller.php:76
 msgid "The requested documentation item was not found."
 msgstr ""
 
-#: includes/REST/Article_Controller.php:433
+#: includes/REST/Article_Controller.php:443
 msgid "The selected version is invalid."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:109
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:105
 msgid "The setup wizard could not load."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:375
+#: assets/admin-src/components/HelpGuide.tsx:434
 msgid "The simple idea"
 msgstr ""
 
@@ -2615,15 +2970,19 @@ msgstr ""
 msgid "The single place an article lives in the sidebar."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:59
+#: assets/admin-src/components/AccessSettings.tsx:130
+msgid "These roles can write, publish, and delete documentation and change its settings."
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:62
 msgid "Think of Nirdeshio as an organized help center"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:68
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:77
 msgid "This is how readers move through your docs. You can change it later in Settings."
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:51
+#: assets/admin-src/components/ImportExport.tsx:100
 msgid "This is not a valid Nirdeshio export file."
 msgstr ""
 
@@ -2631,20 +2990,20 @@ msgstr ""
 msgid "This is sample content created by Nirdeshio so you can see a finished documentation site straight away. Explore it, edit anything you like, and remove it in one click from the Nirdeshio settings screen when you are ready to publish your own articles."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:289
+#: assets/admin-src/components/Settings.tsx:335
 msgid "This permanently deletes the sample articles, including any edits you made to them. Continue?"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:903
+#: assets/admin-src/components/Settings.tsx:1345
 msgid "This project contains generated sample articles. Remove them once you have finished exploring — your own articles are never touched."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:233
-#: assets/admin-src/components/Settings.tsx:252
+#: assets/admin-src/components/Settings.tsx:267
+#: assets/admin-src/components/Settings.tsx:289
 msgid "This setting could not be saved."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:380
+#: assets/admin-src/components/HelpGuide.tsx:439
 msgid "Three building blocks are all you need to remember."
 msgstr ""
 
@@ -2652,7 +3011,12 @@ msgstr ""
 msgid "Three different tools decide where an article shows up. Use the right one and your navigation stays clean as the documentation grows."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:74
+#: assets/admin-src/components/Reports.tsx:286
+#: assets/admin-src/components/Reports.tsx:300
+msgid "Times"
+msgstr ""
+
+#: assets/blocks-src/index.tsx:78
 msgid "Tip"
 msgstr ""
 
@@ -2660,8 +3024,8 @@ msgstr ""
 msgid "Tip — a shortcut or best practice."
 msgstr ""
 
-#: templates/partials/shell-start.php:114
-#: templates/article.php:71
+#: templates/partials/shell-start.php:131
+#: templates/article.php:74
 msgid "Toggle color mode"
 msgstr ""
 
@@ -2673,7 +3037,7 @@ msgstr ""
 msgid "Tool"
 msgstr ""
 
-#: assets/admin-src/components/Sections.tsx:44
+#: assets/admin-src/components/Sections.tsx:45
 msgid "Top level"
 msgstr ""
 
@@ -2681,12 +3045,12 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: includes/REST/Analytics_Controller.php:163
+#: includes/REST/Analytics_Controller.php:219
 msgid "Total recorded views for the article."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:645
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:25
+#: assets/admin-src/components/Settings.tsx:953
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:31
 msgid "Tree"
 msgstr ""
 
@@ -2698,29 +3062,33 @@ msgstr ""
 msgid "Troubleshooting checklist"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:196
-msgid "Turn one .md file into a draft article. The first heading becomes the title. Nested docs importers stay in Pro."
+#: assets/admin-src/components/ImportExport.tsx:334
+msgid "Turn Markdown files into draft articles. Choose a folder to keep its structure: subfolders become sections, and title, order, and tags are read from front matter."
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:393
-#: assets/blocks-src/index.tsx:380
+#: assets/admin-src/components/Settings.tsx:979
+msgid "Turn off to hide the whole project while you work on it."
+msgstr ""
+
+#: assets/admin-src/components/SetupWizard.tsx:445
+#: assets/blocks-src/index.tsx:543
 msgid "Type"
 msgstr ""
 
 #: templates/partials/shell-end.php:37
-#: assets/frontend-src/search.ts:77
+#: assets/frontend-src/search.ts:139
 msgid "Type at least two characters to search."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:710
+#: assets/admin-src/components/Settings.tsx:1127
 msgid "URL"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:408
+#: assets/admin-src/components/Settings.tsx:493
 msgid "URL SLUG BASE"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:227
+#: assets/admin-src/components/SetupWizard.tsx:260
 msgid "URL slug"
 msgstr ""
 
@@ -2733,16 +3101,16 @@ msgstr ""
 msgid "Unlimited"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:130
-#: assets/admin-src/components/DocsManager.tsx:638
+#: assets/admin-src/components/DocsManager.tsx:134
+#: assets/admin-src/components/DocsManager.tsx:660
 #: assets/editor-panel-src/hooks.ts:112
 msgid "Unsectioned"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:110
-#: assets/admin-src/components/DocsManager.tsx:269
-#: assets/admin-src/components/KbOverviewPanel.tsx:125
-#: assets/admin-src/components/KbOverviewPanel.tsx:160
+#: assets/admin-src/components/DocsManager.tsx:114
+#: assets/admin-src/components/DocsManager.tsx:273
+#: assets/admin-src/components/KbOverviewPanel.tsx:126
+#: assets/admin-src/components/KbOverviewPanel.tsx:162
 msgid "Untitled article"
 msgstr ""
 
@@ -2758,32 +3126,32 @@ msgstr ""
 msgid "Update Glossary Term"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:133
+#: includes/Taxonomies/Section_Taxonomy.php:211
 msgid "Update Section"
 msgstr ""
 
-#: assets/admin-src/components/Glossary.tsx:196
+#: assets/admin-src/components/Glossary.tsx:225
 msgid "Update term"
 msgstr ""
 
 #. %s: article modified date.
-#: templates/article.php:93
+#: templates/article.php:111
 msgid "Updated %s"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:460
+#: assets/admin-src/components/Settings.tsx:565
 msgid "Upload logo"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:212
+#: assets/admin-src/components/HelpGuide.tsx:245
 msgid "Use \"Mark reviewed today\" after checking an article is still accurate."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:99
+#: assets/admin-src/components/HelpGuide.tsx:108
 msgid "Use a title that matches the customer question."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:134
+#: assets/admin-src/components/HelpGuide.tsx:149
 msgid "Use core WordPress blocks for images, tables and collapsible lists."
 msgstr ""
 
@@ -2799,11 +3167,11 @@ msgstr ""
 msgid "Use light mode"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:204
+#: assets/admin-src/components/Settings.tsx:234
 msgid "Use logo"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:162
+#: assets/admin-src/components/HelpGuide.tsx:183
 msgid "Use the Nirdeshio Glossary block to publish the full list on its own page."
 msgstr ""
 
@@ -2811,7 +3179,7 @@ msgstr ""
 msgid "Use the search box at the top — it is instant, and powered by a dedicated index."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/SectionStep.tsx:56
+#: assets/admin-src/components/onboarding/SectionStep.tsx:59
 msgid "Uses the same Markdown import as Import / Export, then publishes it so the dashboard is not empty."
 msgstr ""
 
@@ -2820,20 +3188,16 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:527
-msgid "Version Selector"
-msgstr ""
-
 #: assets/editor-panel-src/DoczurPanel.tsx:187
 msgid "Version name"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:604
-msgid "Vibrant hero header & rich cards"
+#: assets/admin-src/components/HelpGuide.tsx:615
+msgid "Version switcher"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:535
-msgid "View Analytics"
+#: assets/admin-src/components/Settings.tsx:857
+msgid "Vibrant hero header & rich cards"
 msgstr ""
 
 #: includes/PostTypes/Article_Post_Type.php:48
@@ -2844,24 +3208,20 @@ msgstr ""
 msgid "View Documentation Project"
 msgstr ""
 
-#: includes/Frontend/Blocks/article-list/render.php:82
-#: includes/Frontend/Shortcode.php:367
+#: includes/Frontend/Blocks/article-list/render.php:77
+#: includes/Frontend/Shortcode.php:365
 msgid "View all articles →"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:317
+#: assets/admin-src/components/HelpGuide.tsx:369
 msgid "View analytics built-in"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:749
-msgid "View counts are shown in two places: as a small badge next to the article title in the tree panel, and as an eye icon counter inside the editor toolbar when you open an article."
-msgstr ""
-
-#: assets/admin-src/components/HelpGuide.tsx:305
+#: assets/admin-src/components/HelpGuide.tsx:341
 msgid "View live documentation"
 msgstr ""
 
-#: templates/partials/navigation.php:41
+#: templates/partials/navigation.php:42
 #: templates/partials/nav-nodes.php:30
 msgid "View section"
 msgstr ""
@@ -2870,7 +3230,16 @@ msgstr ""
 msgid "View the documentation page"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:242
+#: assets/admin-src/components/Reports.tsx:218
+#: assets/admin-src/components/Reports.tsx:313
+msgid "Views"
+msgstr ""
+
+#: assets/admin-src/components/Reports.tsx:266
+msgid "Views per day"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:278
 msgid "Visit /llms.txt on your site to see the generated index."
 msgstr ""
 
@@ -2878,7 +3247,19 @@ msgstr ""
 msgid "Visit Settings → Permalinks and save once. That rebuilds the URL rules WordPress uses for documentation pages."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:75
+#: assets/admin-src/components/Reports.tsx:357
+msgid "Visitor comments"
+msgstr ""
+
+#: assets/admin-src/components/AccessSettings.tsx:76
+msgid "Visitors are asked to sign in. The project is left out of search engines, sitemaps, and llms.txt. People who manage documentation can always read it. Files in the Media Library stay reachable by their direct link."
+msgstr ""
+
+#: assets/admin-src/components/Settings.tsx:1039
+msgid "Visitors can switch when published articles use two or more versions. Articles without a version appear in all of them."
+msgstr ""
+
+#: assets/blocks-src/index.tsx:79
 msgid "Warning"
 msgstr ""
 
@@ -2886,29 +3267,28 @@ msgstr ""
 msgid "Warning — something that often trips people up."
 msgstr ""
 
-#: templates/article.php:160
+#: templates/article.php:178
 msgid "Was this article helpful?"
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:665
+#: assets/admin-src/components/Settings.tsx:1068
 msgid "Was this helpful? feedback"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:170
+#: assets/admin-src/components/SetupWizard.tsx:185
 msgid "We will prepare a useful starter structure for your product."
 msgstr ""
 
-#: assets/admin-src/components/Settings.tsx:850
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:35
+#: assets/admin-src/components/Settings.tsx:1281
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:31
 msgid "Welcome"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:275
+#: assets/admin-src/components/HelpGuide.tsx:311
 msgid "Welcome to Nirdeshio"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:249
-#: assets/admin-src/components/onboarding/SectionStep.tsx:79
+#: assets/admin-src/components/onboarding/SectionStep.tsx:82
 msgid "Welcome to your docs"
 msgstr ""
 
@@ -2916,11 +3296,11 @@ msgstr ""
 msgid "Welcome to your documentation"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:167
+#: assets/admin-src/components/SetupWizard.tsx:179
 msgid "What are you documenting?"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:696
+#: assets/admin-src/components/HelpGuide.tsx:770
 msgid "What is the difference between Draft and Published?"
 msgstr ""
 
@@ -2928,27 +3308,39 @@ msgstr ""
 msgid "What to try first"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:503
+#: assets/admin-src/components/Reports.tsx:191
+msgid "What visitors read, search for, and tell you. Your own visits are not counted, and nothing leaves this site."
+msgstr ""
+
+#: templates/article.php:186
+msgid "What was missing or unclear?"
+msgstr ""
+
+#: assets/admin-src/components/HelpGuide.tsx:567
 msgid "What's new"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:568
-msgid "When a visitor arrives from the search modal, matching keywords are highlighted inside the article content automatically."
+#: assets/admin-src/components/HelpGuide.tsx:826
+msgid "Where can I see article view counts?"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:746
-msgid "Where can I see article view counts?"
+#: assets/admin-src/components/AccessSettings.tsx:127
+msgid "Who can manage documentation"
+msgstr ""
+
+#: assets/admin-src/components/AccessSettings.tsx:33
+msgid "Who can read this project"
 msgstr ""
 
 #: includes/Utils/Sample_Data.php:350
 msgid "Will Nirdeshio slow down my site?"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:183
+#: assets/admin-src/components/SetupWizard.tsx:201
 msgid "WordPress Plugin"
 msgstr ""
 
-#: assets/admin-src/components/SetupWizard.tsx:187
+#: assets/admin-src/components/SetupWizard.tsx:208
 msgid "WordPress Theme"
 msgstr ""
 
@@ -2956,15 +3348,15 @@ msgstr ""
 msgid "Work through these in order — they resolve the large majority of reports."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:112
+#: assets/admin-src/components/HelpGuide.tsx:121
 msgid "Write an article"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:81
+#: assets/admin-src/components/HelpGuide.tsx:90
 msgid "Write and publish"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:119
+#: assets/admin-src/components/HelpGuide.tsx:128
 msgid "Write visually — you never see a tag."
 msgstr ""
 
@@ -2972,15 +3364,15 @@ msgstr ""
 msgid "Write your content — the editor saves automatically as you type."
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:730
+#: assets/admin-src/components/DocsManager.tsx:755
 msgid "Write your first article"
 msgstr ""
 
-#: assets/admin-src/components/KbOverviewPanel.tsx:203
+#: assets/admin-src/components/KbOverviewPanel.tsx:205
 msgid "Write your first article to see stats here."
 msgstr ""
 
-#: assets/blocks-src/index.tsx:402
+#: assets/blocks-src/index.tsx:573
 msgid "Write your note here…"
 msgstr ""
 
@@ -2988,7 +3380,7 @@ msgstr ""
 msgid "Writing Docs"
 msgstr ""
 
-#: templates/article.php:164
+#: templates/article.php:182
 msgid "Yes"
 msgstr ""
 
@@ -2996,11 +3388,11 @@ msgstr ""
 msgid "Yes. Every style is scoped so it cannot leak into your theme, and you can choose between a full-page canvas layout or one that keeps your header and footer."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:688
+#: assets/admin-src/components/HelpGuide.tsx:762
 msgid "Yes. Published articles appear in the fast search on your visitor-facing documentation page."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:771
+#: assets/admin-src/components/HelpGuide.tsx:860
 msgid "Yes. When a visitor reads an article, a thin gradient bar at the very top of the browser window fills as they scroll through the content."
 msgstr ""
 
@@ -3013,6 +3405,10 @@ msgstr ""
 msgid "You are not allowed to manage documentation."
 msgstr ""
 
+#: templates/article.php:85
+msgid "You are reading another version of this documentation."
+msgstr ""
+
 #: assets/admin-src/components/onboarding/CompleteStep.tsx:17
 msgid "You are ready"
 msgstr ""
@@ -3021,19 +3417,19 @@ msgstr ""
 msgid "You can import and export your whole project as JSON from the Import / Export screen."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:391
+#: assets/admin-src/components/HelpGuide.tsx:450
 msgid "Your complete help center—for example, “Acme App Help”."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:233
+#: assets/admin-src/components/HelpGuide.tsx:269
 msgid "Your documentation already speaks to AI assistants"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:63
+#: assets/admin-src/components/HelpGuide.tsx:66
 msgid "Your documentation project is the whole help center. Sections work like folders, and articles are the helpful answers inside those folders."
 msgstr ""
 
-#: templates/article.php:161
+#: templates/article.php:179
 msgid "Your feedback helps improve this documentation."
 msgstr ""
 
@@ -3045,27 +3441,27 @@ msgstr ""
 msgid "Your first section is live in the dashboard. Keep writing — or open the public page if you created one."
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:348
+#: assets/admin-src/components/HelpGuide.tsx:407
 msgid "Your help center is ready to share!"
 msgstr ""
 
-#: assets/admin-src/components/HelpGuide.tsx:328
+#: assets/admin-src/components/HelpGuide.tsx:384
 msgid "Your launch progress"
 msgstr ""
 
-#: assets/admin-src/components/DocsManager.tsx:574
+#: assets/frontend-src/ask.ts:40
+msgid "Your question is sent to an AI service. Check the linked articles for important details."
+msgstr ""
+
+#: assets/admin-src/components/DocsManager.tsx:587
 msgid "articles"
 msgstr ""
 
-#: assets/admin-src/components/ImportExport.tsx:60
-msgid "articles imported as drafts."
-msgstr ""
-
-#: assets/admin-src/components/Settings.tsx:411
+#: assets/admin-src/components/Settings.tsx:499
 msgid "docs"
 msgstr ""
 
-#: includes/Admin/Dashboard_Widget.php:107
+#: includes/Admin/Dashboard_Widget.php:105
 msgid "drafts"
 msgstr ""
 
@@ -3097,7 +3493,7 @@ msgstr ""
 msgid "maintenance"
 msgstr ""
 
-#: includes/Admin/Dashboard_Widget.php:111
+#: includes/Admin/Dashboard_Widget.php:109
 msgid "need review"
 msgstr ""
 
@@ -3106,7 +3502,7 @@ msgstr ""
 msgid "setup"
 msgstr ""
 
-#: includes/Admin/Dashboard_Widget.php:115
+#: includes/Admin/Dashboard_Widget.php:113
 msgid "unsectioned"
 msgstr ""
 
@@ -3330,12 +3726,12 @@ msgctxt "taxonomy general name"
 msgid "Glossary Terms"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:126
+#: includes/Taxonomies/Section_Taxonomy.php:204
 msgctxt "taxonomy general name"
 msgid "Sections"
 msgstr ""
 
-#: includes/Taxonomies/Version_Taxonomy.php:45
+#: includes/Taxonomies/Version_Taxonomy.php:47
 msgctxt "taxonomy general name"
 msgid "Versions"
 msgstr ""
@@ -3350,12 +3746,12 @@ msgctxt "taxonomy singular name"
 msgid "Glossary Term"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:127
+#: includes/Taxonomies/Section_Taxonomy.php:205
 msgctxt "taxonomy singular name"
 msgid "Section"
 msgstr ""
 
-#: includes/Taxonomies/Version_Taxonomy.php:46
+#: includes/Taxonomies/Version_Taxonomy.php:48
 msgctxt "taxonomy singular name"
 msgid "Version"
 msgstr ""

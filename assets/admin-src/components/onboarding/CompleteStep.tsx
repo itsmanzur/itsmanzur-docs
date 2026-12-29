@@ -28,12 +28,19 @@ export function CompleteStep( { busy, pageUrl, onFinish }: Props ) {
 			{ pageUrl ? (
 				<p className="itsdz-onboarding-page-link">
 					<a href={ pageUrl } target="_blank" rel="noreferrer">
-						{ __( 'Open the public documentation page', 'itsmanzur-docs' ) }
+						{ __(
+							'Open the public documentation page',
+							'itsmanzur-docs'
+						) }
 					</a>
 				</p>
 			) : null }
 			<div className="itsdz-onboarding-actions itsdz-onboarding-actions--center">
-				<Button variant="primary" onClick={ onFinish } disabled={ busy }>
+				<Button
+					variant="primary"
+					onClick={ onFinish }
+					disabled={ busy }
+				>
 					{ __( 'Go to dashboard', 'itsmanzur-docs' ) }
 				</Button>
 			</div>

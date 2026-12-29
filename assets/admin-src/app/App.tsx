@@ -1,6 +1,13 @@
-import { Button, Notice, Spinner } from '@wordpress/components';
+import { Button, Notice, SelectControl, Spinner } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
-import { lazy, Suspense, useCallback, useEffect, useState } from '@wordpress/element';
+import {
+	lazy,
+	Suspense,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { api } from '../api';
 import { store } from '../store';
@@ -8,10 +15,14 @@ import { DocsManager } from '../components/DocsManager';
 import { Glossary } from '../components/Glossary';
 import { HelpGuide } from '../components/HelpGuide';
 import { ImportExport } from '../components/ImportExport';
+import { Reports } from '../components/Reports';
 import { Sections } from '../components/Sections';
 import { Settings } from '../components/Settings';
 import { SetupWizard } from '../components/SetupWizard';
-import { getOnboardingStatus, completeOnboardingStep } from '../components/onboarding/onboardingApi';
+import {
+	getOnboardingStatus,
+	completeOnboardingStep,
+} from '../components/onboarding/onboardingApi';
 
 const OnboardingWizard = lazy(
 	() =>
@@ -26,6 +37,7 @@ type View =
 	| 'sections'
 	| 'glossary'
 	| 'settings'
+	| 'reports'
 	| 'transfer'
 	| 'guide'
 	| 'wizard'
@@ -38,6 +50,7 @@ const viewFromHash = (): View => {
 		'sections',
 		'glossary',
 		'settings',
+		'reports',
 		'transfer',
 		'guide',
 		'wizard',
@@ -73,52 +86,64 @@ export function App() {
 		setNotice,
 	} = useDispatch( store );
 
-	const loadWorkspace = useCallback( async () => {
-		setLoading( true );
-		try {
-			const [ loadedProjects, onboarding ] = await Promise.all( [
-				api.listProjects(),
-				getOnboardingStatus().catch( () => null ),
-			] );
-			setProjects( loadedProjects );
+	const selectedId = useRef( selectedProjectId );
 
-			if ( onboarding?.should_show || 'onboarding' === viewFromHash() ) {
-				setOnboardingOpen( true );
-			}
-
-			if ( loadedProjects.length ) {
-				const projectId = selectedProjectId ?? loadedProjects[ 0 ].id;
-				selectProject( projectId );
-				const [ loadedArticles, sections ] = await Promise.all( [
-					api.listArticles( projectId ),
-					api.listSections(),
+	const loadWorkspace = useCallback(
+		async ( preferredId?: number ) => {
+			setLoading( true );
+			try {
+				const [ loadedProjects, onboarding ] = await Promise.all( [
+					api.listProjects(),
+					getOnboardingStatus().catch( () => null ),
 				] );
-				setArticles( loadedArticles );
-				setSections( sections );
+				setProjects( loadedProjects );
+
+				if (
+					onboarding?.should_show ||
+					'onboarding' === viewFromHash()
+				) {
+					setOnboardingOpen( true );
+				}
+
+				if ( loadedProjects.length ) {
+					const wanted = preferredId ?? selectedId.current;
+					const projectId = (
+						loadedProjects.find( ( { id } ) => id === wanted ) ??
+						loadedProjects[ 0 ]
+					).id;
+					selectedId.current = projectId;
+					selectProject( projectId );
+					const [ loadedArticles, sections ] = await Promise.all( [
+						api.listArticles( projectId ),
+						api.listSections(),
+					] );
+					setArticles( loadedArticles );
+					setSections( sections );
+				}
+			} catch ( error ) {
+				setNotice( {
+					status: 'error',
+					message:
+						error instanceof Error
+							? error.message
+							: __(
+									'Nirdeshio could not load the workspace.',
+									'itsmanzur-docs'
+							  ),
+				} );
+			} finally {
+				setLoading( false );
 			}
-		} catch ( error ) {
-			setNotice( {
-				status: 'error',
-				message:
-					error instanceof Error
-						? error.message
-						: __(
-								'Nirdeshio could not load the workspace.',
-								'itsmanzur-docs'
-						  ),
-			} );
-		} finally {
-			setLoading( false );
-		}
-	}, [
-		selectProject,
-		selectedProjectId,
-		setArticles,
-		setLoading,
-		setNotice,
-		setProjects,
-		setSections,
-	] );
+		},
+		[
+			selectProject,
+			setArticles,
+			setLoading,
+			setNotice,
+			setProjects,
+			setSections,
+		]
+	);
 
 	useEffect( () => {
 		void loadWorkspace();
@@ -163,7 +188,9 @@ export function App() {
 				fallback={
 					<div className="itsdz-loading" role="status">
 						<Spinner />
-						<span>{ __( 'Loading setup…', 'itsmanzur-docs' ) }</span>
+						<span>
+							{ __( 'Loading setup…', 'itsmanzur-docs' ) }
+						</span>
 					</div>
 				}
 			>
@@ -178,8 +205,8 @@ export function App() {
 	if ( view === 'wizard' ) {
 		return (
 			<SetupWizard
-				onComplete={ async () => {
-					await loadWorkspace();
+				onComplete={ async ( projectId ) => {
+					await loadWorkspace( projectId );
 					navigate( 'docs' );
 				} }
 				onCancel={
@@ -205,17 +232,20 @@ export function App() {
 					<Button
 						variant="primary"
 						onClick={ () => {
-							void completeOnboardingStep( { restart: true } ).then(
-								() => {
-									setOnboardingOpen( true );
-									navigate( 'onboarding' );
-								}
-							);
+							void completeOnboardingStep( {
+								restart: true,
+							} ).then( () => {
+								setOnboardingOpen( true );
+								navigate( 'onboarding' );
+							} );
 						} }
 					>
 						{ __( 'Open setup wizard', 'itsmanzur-docs' ) }
 					</Button>
-					<Button variant="secondary" onClick={ () => navigate( 'wizard' ) }>
+					<Button
+						variant="secondary"
+						onClick={ () => navigate( 'wizard' ) }
+					>
 						{ __( 'Create a project', 'itsmanzur-docs' ) }
 					</Button>
 				</div>
@@ -239,12 +269,37 @@ export function App() {
 						v{ window.itsdzAdmin.pluginVersion }
 					</span>
 				</div>
+				<div className="itsdz-project-switcher">
+					<SelectControl
+						label={ __( 'Project', 'itsmanzur-docs' ) }
+						labelPosition="side"
+						value={ String( selectedProject.id ) }
+						options={ projects.map( ( project ) => ( {
+							label:
+								project.title ||
+								__( '(no title)', 'itsmanzur-docs' ),
+							value: String( project.id ),
+						} ) ) }
+						onChange={ ( value ) =>
+							void loadWorkspace( Number( value ) )
+						}
+					/>
+					<Button
+						variant="secondary"
+						onClick={ () => navigate( 'wizard' ) }
+					>
+						{ __( 'New project', 'itsmanzur-docs' ) }
+					</Button>
+				</div>
 			</header>
 
 			<div className="itsdz-workspace">
 				<nav
 					className="itsdz-app-nav"
-					aria-label={ __( 'Nirdeshio navigation', 'itsmanzur-docs' ) }
+					aria-label={ __(
+						'Nirdeshio navigation',
+						'itsmanzur-docs'
+					) }
 				>
 					{ (
 						[
@@ -262,6 +317,11 @@ export function App() {
 								'glossary',
 								__( 'Glossary', 'itsmanzur-docs' ),
 								'dashicons-book-alt',
+							],
+							[
+								'reports',
+								__( 'Reports', 'itsmanzur-docs' ),
+								'dashicons-chart-bar',
 							],
 							[
 								'settings',
@@ -301,19 +361,6 @@ export function App() {
 							{ label }
 						</Button>
 					) ) }
-					<Button disabled className="itsdz-pro-nav">
-						<span
-							className="dashicons dashicons-chart-bar"
-							aria-hidden="true"
-							style={ {
-								marginInlineEnd: '8px',
-								fontSize: '17px',
-								width: '17px',
-								height: '17px',
-							} }
-						/>
-						{ __( 'Analytics', 'itsmanzur-docs' ) } <small>PRO</small>
-					</Button>
 				</nav>
 
 				<main className="itsdz-main">
@@ -330,11 +377,17 @@ export function App() {
 					) }
 					{ view === 'sections' && <Sections /> }
 					{ view === 'glossary' && <Glossary /> }
+					{ view === 'reports' && (
+						<Reports project={ selectedProject } />
+					) }
 					{ view === 'settings' && (
 						<Settings
+							key={ selectedProject.id }
 							project={ selectedProject }
 							onRerunWizard={ async () => {
-								await completeOnboardingStep( { restart: true } );
+								await completeOnboardingStep( {
+									restart: true,
+								} );
 								setOnboardingOpen( true );
 								navigate( 'onboarding' );
 							} }

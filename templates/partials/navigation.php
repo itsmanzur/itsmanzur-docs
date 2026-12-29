@@ -21,6 +21,7 @@ $itsdz_nav_style = isset( $itsdz_nav_style ) ? $itsdz_nav_style : 'accordion';
 		<strong><?php esc_html_e( 'Documentation', 'itsmanzur-docs' ); ?></strong>
 		<button type="button" data-itsdz-nav-close aria-label="<?php esc_attr_e( 'Close documentation navigation', 'itsmanzur-docs' ); ?>">×</button>
 	</div>
+	<?php require __DIR__ . '/version-switcher.php'; ?>
 	<nav aria-label="<?php esc_attr_e( 'Article navigation', 'itsmanzur-docs' ); ?>">
 		<?php if ( 'tree' === $itsdz_nav_style ) : ?>
 			<?php

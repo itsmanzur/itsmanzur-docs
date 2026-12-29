@@ -59,6 +59,19 @@ final class KbOverviewTest extends TestCase {
 	}
 
 	/**
+	 * A new or freshly edited article is not flagged for a missing review.
+	 *
+	 * @return void
+	 */
+	public function test_recently_edited_unreviewed_article_is_not_flagged() {
+		$GLOBALS['itsdz_test_post_meta_values'] = array(
+			2 => array( '_itsdz_last_reviewed' => '' ),
+		);
+
+		$this->assertNull( $this->reason_for( $this->article( 2, 'publish', '2026-02-01 00:00:00' ) ) );
+	}
+
+	/**
 	 * A published article reviewed before the threshold date is stale.
 	 *
 	 * @return void
@@ -137,14 +150,16 @@ final class KbOverviewTest extends TestCase {
 	/**
 	 * Build an article-shaped test object.
 	 *
-	 * @param int    $post_id Article ID.
-	 * @param string $status  Post status.
+	 * @param int    $post_id  Article ID.
+	 * @param string $status   Post status.
+	 * @param string $modified Last change in GMT.
 	 * @return object
 	 */
-	private function article( $post_id, $status ) {
+	private function article( $post_id, $status, $modified = '2025-01-01 00:00:00' ) {
 		return (object) array(
-			'ID'          => $post_id,
-			'post_status' => $status,
+			'ID'                => $post_id,
+			'post_modified_gmt' => $modified,
+			'post_status'       => $status,
 		);
 	}
 }

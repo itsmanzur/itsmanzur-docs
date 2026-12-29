@@ -52,7 +52,10 @@ export function SectionStep( {
 					}` }
 				>
 					<CheckboxControl
-						label={ __( 'Import a sample article', 'itsmanzur-docs' ) }
+						label={ __(
+							'Import a sample article',
+							'itsmanzur-docs'
+						) }
 						help={ __(
 							'Uses the same Markdown import as Import / Export, then publishes it so the dashboard is not empty.',
 							'itsmanzur-docs'
@@ -76,7 +79,10 @@ export function SectionStep( {
 						<strong>{ previewName }</strong>
 						{ importSample ? (
 							<em>
-								{ __( 'Welcome to your docs', 'itsmanzur-docs' ) }
+								{ __(
+									'Welcome to your docs',
+									'itsmanzur-docs'
+								) }
 							</em>
 						) : (
 							<em className="is-empty">
@@ -99,7 +105,11 @@ export function SectionStep( {
 					{ __( 'Back', 'itsmanzur-docs' ) }
 				</Button>
 				<div className="itsdz-onboarding-actions-end">
-					<Button variant="tertiary" onClick={ onSkip } disabled={ busy }>
+					<Button
+						variant="tertiary"
+						onClick={ onSkip }
+						disabled={ busy }
+					>
 						{ __( 'Skip remaining steps', 'itsmanzur-docs' ) }
 					</Button>
 					<Button

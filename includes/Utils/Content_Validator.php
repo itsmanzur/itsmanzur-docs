@@ -8,6 +8,7 @@
 namespace ItsDZ\Doczur\Utils;
 
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
+use ItsDZ\Doczur\Security\KB_Access;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +20,7 @@ final class Content_Validator {
 	 * Resolve and validate a documentation project.
 	 *
 	 * @param int  $kb_id       Project post ID.
-	 * @param bool $public_only Require published status.
+	 * @param bool $public_only Require a published project the current visitor may read.
 	 * @return \WP_Post|\WP_Error
 	 */
 	public static function get_kb( $kb_id, $public_only = false ) {
@@ -33,7 +34,7 @@ final class Content_Validator {
 			);
 		}
 
-		if ( $public_only && 'publish' !== $kb->post_status ) {
+		if ( $public_only && ( 'publish' !== $kb->post_status || ! KB_Access::can_view( $kb->ID ) ) ) {
 			return new \WP_Error(
 				'itsdz_kb_not_public',
 				__( 'The documentation project is not publicly available.', 'itsmanzur-docs' ),
@@ -95,13 +96,19 @@ final class Content_Validator {
 		$allowed_html['tbody']        = array( 'class' => true );
 		$allowed_html['tr']           = array( 'class' => true );
 		$allowed_html['th']           = array(
-			'class' => true,
-			'scope' => true,
-		);
-		$allowed_html['td']           = array(
+			'align'   => true,
 			'class'   => true,
 			'colspan' => true,
 			'rowspan' => true,
+			'scope'   => true,
+			'style'   => true,
+		);
+		$allowed_html['td']           = array(
+			'align'   => true,
+			'class'   => true,
+			'colspan' => true,
+			'rowspan' => true,
+			'style'   => true,
 		);
 		$allowed_html['div']['class'] = true;
 		$allowed_html['div']['style'] = true;
@@ -110,7 +117,7 @@ final class Content_Validator {
 
 		if ( str_contains( $sanitized, '<iframe' ) ) {
 			$sanitized = (string) preg_replace_callback(
-				'/<iframe([^>]+)>/i',
+				'/<iframe([^>]+)>(.*?<\/iframe>)?/is',
 				static function ( $matches ) {
 					$attrs_string = $matches[1];
 					if ( preg_match( '/\bsrc=["\'\s]*([^"\'\s>]+)/i', $attrs_string, $src_matches ) ) {
@@ -120,10 +127,10 @@ final class Content_Validator {
 						if ( $host ) {
 							$host = strtolower( $host );
 							if ( ! preg_match( '/^(?:[a-z0-9-]+\.)*(?:youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|player\.vimeo\.com|loom\.com|fast\.wistia\.(?:net|com)|wistia\.com)$/', $host ) ) {
-								return '<!-- Removed unsafe iframe -->';
+								return '';
 							}
 						} else {
-							return '<!-- Removed invalid iframe -->';
+							return '';
 						}
 					}
 					return $matches[0];

@@ -68,6 +68,53 @@ final class Capabilities implements Service {
 	}
 
 	/**
+	 * Roles that may be allowed to manage documentation.
+	 *
+	 * Roles that manage the whole site always can. Roles that cannot edit posts
+	 * have no access to wp-admin screens, so they are not offered.
+	 *
+	 * @return array<int, array{slug: string, name: string, can_manage: bool, locked: bool}>
+	 */
+	public static function manager_roles() {
+		$roles = array();
+
+		foreach ( wp_roles()->role_objects as $slug => $role ) {
+			if ( $role->has_cap( 'edit_posts' ) ) {
+				$roles[] = array(
+					'slug'       => $slug,
+					'name'       => translate_user_role( wp_roles()->role_names[ $slug ] ),
+					'can_manage' => $role->has_cap( self::MANAGE_DOCS ),
+					'locked'     => $role->has_cap( 'manage_options' ),
+				);
+			}
+		}
+
+		return $roles;
+	}
+
+	/**
+	 * Allow exactly the given roles, plus site managers, to manage documentation.
+	 *
+	 * @param string[] $slugs Role slugs.
+	 * @return void
+	 */
+	public static function set_manager_roles( $slugs ) {
+		foreach ( self::manager_roles() as $role ) {
+			if ( $role['locked'] ) {
+				continue;
+			}
+
+			$allowed = in_array( $role['slug'], $slugs, true );
+
+			if ( $allowed && ! $role['can_manage'] ) {
+				get_role( $role['slug'] )->add_cap( self::MANAGE_DOCS );
+			} elseif ( ! $allowed && $role['can_manage'] ) {
+				get_role( $role['slug'] )->remove_cap( self::MANAGE_DOCS );
+			}
+		}
+	}
+
+	/**
 	 * Return the explicit post type capability map.
 	 *
 	 * A single primitive capability keeps Phase 1 predictable. Granular workflow

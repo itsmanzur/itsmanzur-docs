@@ -14,7 +14,7 @@ use ItsDZ\Doczur\Security\Capabilities;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the internal Pro-ready version relation.
+ * Labels articles that apply to one product version only.
  */
 final class Version_Taxonomy implements Service {
 	/**
@@ -32,7 +32,9 @@ final class Version_Taxonomy implements Service {
 	}
 
 	/**
-	 * Register the version taxonomy without exposing its Pro UI.
+	 * Register the version taxonomy.
+	 *
+	 * Versions are managed from the article editor, not on a screen of their own.
 	 *
 	 * @return void
 	 */

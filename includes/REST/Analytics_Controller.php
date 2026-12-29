@@ -1,20 +1,18 @@
 <?php
 /**
- * Analytics REST controller (Free tier).
+ * Analytics REST controller.
  *
- * Free endpoints exposed here:
- *   GET /itsdz/v1/analytics/views?article_id=N   — total views for one article
- *   GET /itsdz/v1/analytics/views?kb_id=N        — view totals for all articles in a KB
- *
- * Pro-only endpoints (analytics dashboard, health score, no-result report,
- * exit rate, weekly email) will be added in a separate Pro controller that
- * extends this one or registers alongside it.
+ *   GET    /itsdz/v1/analytics/views?article_id=N    — total views for one article
+ *   GET    /itsdz/v1/analytics/views?kb_id=N         — view totals for all articles in a KB
+ *   GET    /itsdz/v1/analytics/report?kb_id=N&days=N — views, feedback, and searches
+ *   DELETE /itsdz/v1/analytics/feedback/N            — remove one feedback entry
  *
  * @package ItsDZ\Doczur\REST
  */
 
 namespace ItsDZ\Doczur\REST;
 
+use ItsDZ\Doczur\Analytics\Report;
 use ItsDZ\Doczur\Analytics\View_Tracker;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
@@ -53,6 +51,64 @@ final class Analytics_Controller extends REST_Controller {
 				'schema' => array( $this, 'get_views_schema' ),
 			)
 		);
+
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/report',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_report' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+				'args'                => array(
+					'kb_id' => array(
+						'required' => true,
+						'type'     => 'integer',
+					),
+					'days'  => array(
+						'default' => 30,
+						'maximum' => 365,
+						'minimum' => 1,
+						'type'    => 'integer',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/feedback/(?P<id>\d+)',
+			array(
+				'methods'             => \WP_REST_Server::DELETABLE,
+				'callback'            => array( $this, 'delete_feedback' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+			)
+		);
+	}
+
+	/**
+	 * Return the project report.
+	 *
+	 * @param \WP_REST_Request $request Incoming request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function get_report( $request ) {
+		$kb = $this->get_post( $request->get_param( 'kb_id' ), KB_Post_Type::POST_TYPE );
+
+		return is_wp_error( $kb ) ? $kb : rest_ensure_response( Report::build( $kb->ID, $request->get_param( 'days' ) ) );
+	}
+
+	/**
+	 * Delete one feedback entry, for example spam.
+	 *
+	 * @param \WP_REST_Request $request Incoming request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function delete_feedback( $request ) {
+		if ( ! Report::delete_feedback( $request['id'] ) ) {
+			return new \WP_Error( 'itsdz_rest_not_found', __( 'The requested documentation item was not found.', 'itsmanzur-docs' ), array( 'status' => 404 ) );
+		}
+
+		return rest_ensure_response( array( 'deleted' => true ) );
 	}
 
 	// -------------------------------------------------------------------------

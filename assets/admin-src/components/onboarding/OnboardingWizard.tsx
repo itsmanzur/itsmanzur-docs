@@ -2,11 +2,7 @@ import { Card, CardBody, Notice, Spinner } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { api } from '../../api';
-import {
-	bodyFromMarkdown,
-	markdownToHtml,
-	titleFromMarkdown,
-} from '../../markdownImport';
+import { articlesFromMarkdown } from '../../markdownImport';
 import type { Section } from '../../types';
 import { CompleteStep } from './CompleteStep';
 import { NavStyleStep } from './NavStyleStep';
@@ -79,7 +75,7 @@ function stepClassName( number: number, current: number ) {
 export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 	const [ step, setStep ] = useState( 1 );
 	const [ analyticsOptIn, setAnalyticsOptIn ] = useState( false );
-	const [ sectionName, setSectionName ] = useState(
+	const [ sectionName, setSectionName ] = useState< string >(
 		__( 'Getting Started', 'itsmanzur-docs' )
 	);
 	const [ importSample, setImportSample ] = useState( true );
@@ -193,7 +189,9 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 		}
 
 		const created = await api.createProject( {
-			title: window.itsdzAdmin.siteName || __( 'Documentation', 'itsmanzur-docs' ),
+			title:
+				window.itsdzAdmin.siteName ||
+				__( 'Documentation', 'itsmanzur-docs' ),
 			status: 'publish',
 			meta: {
 				_itsdz_kb_layout_mode: 'canvas',
@@ -224,7 +222,9 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 
 			if ( termId ) {
 				const listed = await api.listSections();
-				const found = listed.find( ( section ) => section.id === termId );
+				const found = listed.find(
+					( section ) => section.id === termId
+				);
 
 				if ( found ) {
 					return found;
@@ -244,10 +244,9 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 			const section = await ensureSection( sectionName.trim() );
 
 			if ( importSample ) {
-				const title = titleFromMarkdown(
-					SAMPLE_MARKDOWN,
-					__( 'Welcome to your docs', 'itsmanzur-docs' )
-				);
+				const [ { title, content } ] = articlesFromMarkdown( [
+					{ path: 'welcome.md', text: SAMPLE_MARKDOWN },
+				] );
 				const articles = await api.listArticles( id );
 				const already = articles.some(
 					( article ) =>
@@ -259,9 +258,7 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 					await api.createArticle( {
 						kb_id: id,
 						title,
-						content: markdownToHtml(
-							bodyFromMarkdown( SAMPLE_MARKDOWN )
-						),
+						content,
 						status: 'publish',
 						section_ids: [ section.id ],
 						menu_order: articles.length,
@@ -360,9 +357,15 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 					<h1>{ __( 'Set up Nirdeshio', 'itsmanzur-docs' ) }</h1>
 				</div>
 			</div>
-			<ol className="itsdz-stepper" aria-label={ __( 'Setup steps', 'itsmanzur-docs' ) }>
+			<ol
+				className="itsdz-stepper"
+				aria-label={ __( 'Setup steps', 'itsmanzur-docs' ) }
+			>
 				{ STEP_LABELS.map( ( label, index ) => (
-					<li key={ label } className={ stepClassName( index + 1, step ) }>
+					<li
+						key={ label }
+						className={ stepClassName( index + 1, step ) }
+					>
 						<span>{ index + 1 < step ? '✓' : index + 1 }</span>
 						{ label }
 					</li>
@@ -371,7 +374,10 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 			<Card className="itsdz-wizard-card itsdz-onboarding-card">
 				<CardBody>
 					{ error ? (
-						<Notice status="error" onRemove={ () => setError( '' ) }>
+						<Notice
+							status="error"
+							onRemove={ () => setError( '' ) }
+						>
 							{ error }
 						</Notice>
 					) : null }

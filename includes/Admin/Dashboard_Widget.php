@@ -67,8 +67,6 @@ final class Dashboard_Widget implements Service {
 
 		$articles = get_posts(
 			array(
-				'meta_key'       => '_itsdz_kb_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_value'     => $kb->ID, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 				'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- dashboard health counts, not a public query.
 				'post_status'    => array( 'draft', 'publish' ),
 				'post_type'      => Article_Post_Type::POST_TYPE,

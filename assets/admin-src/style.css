@@ -153,15 +153,197 @@
 	box-shadow: inset 3px 0 0 var(--itsdz-accent-dark);
 }
 
-.itsdz-pro-nav small {
-	margin-inline-start: auto;
-	padding: 2px 6px;
-	color: #854d0e;
-	font-size: 9px;
+.itsdz-project-switcher {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.itsdz-project-switcher select {
+	max-width: 260px;
+}
+
+/* On phones the project name needs a row of its own to stay readable. */
+@media (max-width: 600px) {
+	.itsdz-topbar {
+		flex-wrap: wrap;
+		gap: 10px;
+		height: auto;
+		padding: 12px 14px;
+	}
+
+	.itsdz-project-switcher {
+		width: 100%;
+	}
+
+	.itsdz-project-switcher > :first-child {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.itsdz-project-switcher select {
+		max-width: 100%;
+	}
+}
+
+.itsdz-reports .itsdz-settings-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.itsdz-report-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+	margin: 0 0 16px;
+}
+
+.itsdz-report-stats > div,
+.itsdz-report-card {
+	padding: 20px;
+	background: #fff;
+	border: 1px solid var(--itsdz-border);
+	border-radius: 12px;
+}
+
+.itsdz-report-stats dt {
+	color: var(--itsdz-muted);
+}
+
+.itsdz-report-stats dd {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	margin: 6px 0 0;
+	font-size: 28px;
 	font-weight: 700;
-	background: #fef9c3;
-	border: 1px solid #fef08a;
-	border-radius: 4px;
+	line-height: 1.2;
+}
+
+.itsdz-report-stats small {
+	color: var(--itsdz-muted);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.itsdz-report-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	gap: 16px;
+	margin: 16px 0;
+}
+
+.itsdz-report-card h2 {
+	margin: 0 0 6px;
+	font-size: 15px;
+}
+
+.itsdz-report-card p {
+	margin: 0 0 10px;
+	color: var(--itsdz-muted);
+}
+
+.itsdz-report-card table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.itsdz-report-card th,
+.itsdz-report-card td {
+	padding: 8px 0 8px 16px;
+	text-align: end;
+	vertical-align: top;
+	border-top: 1px solid var(--itsdz-border);
+}
+
+.itsdz-report-card th {
+	color: var(--itsdz-muted);
+	font-weight: 500;
+	border-top: 0;
+}
+
+.itsdz-report-card th:first-child,
+.itsdz-report-card td:first-child {
+	padding-inline-start: 0;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+
+.itsdz-report-card td + td {
+	font-variant-numeric: tabular-nums;
+}
+
+.itsdz-report-comments {
+	margin: 0;
+}
+
+.itsdz-report-comments li {
+	margin: 0;
+	padding: 12px 0;
+	border-top: 1px solid var(--itsdz-border);
+}
+
+.itsdz-report-comments blockquote {
+	margin: 0 0 6px;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.itsdz-report-comments footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	color: var(--itsdz-muted);
+}
+
+.itsdz-views-chart {
+	margin: 0;
+}
+
+.itsdz-views-chart figcaption {
+	margin-bottom: 10px;
+	color: var(--itsdz-muted);
+}
+
+.itsdz-views-bars {
+	display: flex;
+	height: 140px;
+	border-bottom: 1px solid var(--itsdz-border);
+}
+
+.itsdz-views-bars span {
+	display: flex;
+	flex: 1;
+	align-items: flex-end;
+	justify-content: center;
+	min-width: 0;
+	padding: 0 min(1px, 10%);
+}
+
+.itsdz-views-bars i {
+	width: 100%;
+	max-width: 24px;
+	background: var(--itsdz-accent);
+	border-radius: 4px 4px 0 0;
+}
+
+.itsdz-views-bars .is-active {
+	background: #f1f5f9;
+}
+
+.itsdz-views-bars .is-active i {
+	background: var(--itsdz-accent-dark);
+}
+
+.itsdz-views-axis {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 6px;
+	color: var(--itsdz-muted);
+	font-size: 12px;
 }
 
 .itsdz-main {
@@ -1022,6 +1204,8 @@
 
 .itsdz-transfer-action {
 	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
 	align-items: center;
 }
 
@@ -2463,6 +2647,7 @@
 }
 
 @media (max-width: 780px) {
+
 	.itsdz-onboarding-welcome,
 	.itsdz-onboarding-split,
 	.itsdz-onboarding-nav-grid,
@@ -2477,4 +2662,22 @@
 	.itsdz-wizard-card.itsdz-onboarding-card .components-card__body {
 		padding: 24px;
 	}
+}
+
+.itsdz-role-list {
+	margin: 16px 0 0;
+}
+
+.itsdz-role-list legend {
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+
+.itsdz-role-list p {
+	margin: 0 0 10px;
+	color: var(--itsdz-muted);
+}
+
+.itsdz-role-list .components-base-control {
+	margin-bottom: 8px;
 }

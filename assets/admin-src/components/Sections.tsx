@@ -8,8 +8,9 @@ import {
 } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { api } from '../api';
+import { moveSection } from '../sections';
 import { store } from '../store';
 import type { Section } from '../types';
 
@@ -78,7 +79,10 @@ export function Sections() {
 				message:
 					error instanceof Error
 						? error.message
-						: __( 'Section could not be created.', 'itsmanzur-docs' ),
+						: __(
+								'Section could not be created.',
+								'itsmanzur-docs'
+						  ),
 			} );
 		} finally {
 			setBusy( false );
@@ -118,8 +122,8 @@ export function Sections() {
 	};
 
 	const remove = async ( section: Section ) => {
-		// eslint-disable-next-line no-alert
 		if (
+			// eslint-disable-next-line no-alert
 			! window.confirm(
 				__(
 					'Delete this section? Articles stay published; they just become unsectioned.',
@@ -144,20 +148,38 @@ export function Sections() {
 				message:
 					error instanceof Error
 						? error.message
-						: __( 'Section could not be deleted.', 'itsmanzur-docs' ),
+						: __(
+								'Section could not be deleted.',
+								'itsmanzur-docs'
+						  ),
 			} );
 		} finally {
 			setBusy( false );
 		}
 	};
 
-	const sorted = [ ...sections ].sort( ( left, right ) => {
-		if ( left.parent !== right.parent ) {
-			return left.parent - right.parent;
+	const move = async ( next: Section[] ) => {
+		const previous = sections;
+		setSections( next );
+		setBusy( true );
+		try {
+			await api.reorderSections( next.map( ( item ) => item.id ) );
+		} catch ( error ) {
+			setSections( previous );
+			setNotice( {
+				status: 'error',
+				message:
+					error instanceof Error
+						? error.message
+						: __(
+								'The new order could not be saved.',
+								'itsmanzur-docs'
+						  ),
+			} );
+		} finally {
+			setBusy( false );
 		}
-
-		return left.name.localeCompare( right.name );
-	} );
+	};
 
 	return (
 		<div className="itsdz-settings-container">
@@ -166,7 +188,7 @@ export function Sections() {
 					<h1>{ __( 'Sections', 'itsmanzur-docs' ) }</h1>
 					<p>
 						{ __(
-							'Create, nest, and icon the folders that appear in the public sidebar.',
+							'Create, nest, and order the folders that appear in the public sidebar.',
 							'itsmanzur-docs'
 						) }
 					</p>
@@ -211,7 +233,10 @@ export function Sections() {
 							{ __( 'Add section', 'itsmanzur-docs' ) }
 						</Button>
 					</div>
-					<div className="itsdz-icon-presets" aria-label={ __( 'Icon presets', 'itsmanzur-docs' ) }>
+					<div
+						className="itsdz-icon-presets"
+						aria-label={ __( 'Icon presets', 'itsmanzur-docs' ) }
+					>
 						{ ICON_PRESETS.map( ( preset ) => (
 							<button
 								key={ preset }
@@ -230,15 +255,21 @@ export function Sections() {
 			</Card>
 
 			<div className="itsdz-section-manager-list">
-				{ sorted.map( ( section ) => {
+				{ sections.map( ( section ) => {
 					const draft = drafts[ section.id ] ?? {
 						name: section.name,
 						parent: section.parent,
 						icon: parseIcon( section ),
 					};
 
+					const up = moveSection( sections, section, -1 );
+					const down = moveSection( sections, section, 1 );
+
 					return (
-						<Card key={ section.id } className="itsdz-settings-card">
+						<Card
+							key={ section.id }
+							className="itsdz-settings-card"
+						>
 							<CardBody>
 								<div
 									className="itsdz-section-edit-row"
@@ -262,7 +293,10 @@ export function Sections() {
 										}
 									/>
 									<SelectControl
-										label={ __( 'Parent', 'itsmanzur-docs' ) }
+										label={ __(
+											'Parent',
+											'itsmanzur-docs'
+										) }
 										value={ String( draft.parent ) }
 										options={ parentOptions.filter(
 											( option ) =>
@@ -298,6 +332,36 @@ export function Sections() {
 									/>
 									<div className="itsdz-section-edit-actions">
 										<Button
+											icon="arrow-up-alt2"
+											label={ sprintf(
+												/* translators: %s: section name. */
+												__(
+													'Move %s up',
+													'itsmanzur-docs'
+												),
+												section.name
+											) }
+											onClick={ () =>
+												up && void move( up )
+											}
+											disabled={ busy || ! up }
+										/>
+										<Button
+											icon="arrow-down-alt2"
+											label={ sprintf(
+												/* translators: %s: section name. */
+												__(
+													'Move %s down',
+													'itsmanzur-docs'
+												),
+												section.name
+											) }
+											onClick={ () =>
+												down && void move( down )
+											}
+											disabled={ busy || ! down }
+										/>
+										<Button
 											variant="secondary"
 											onClick={ () =>
 												void save( section )
@@ -322,7 +386,7 @@ export function Sections() {
 						</Card>
 					);
 				} ) }
-				{ ! sorted.length && (
+				{ ! sections.length && (
 					<p className="itsdz-settings-card-intro">
 						{ __(
 							'No sections yet. Add Getting Started or FAQ to start grouping articles.',

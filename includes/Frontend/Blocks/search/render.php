@@ -15,7 +15,7 @@
  * @package ItsDZ\Doczur
  */
 
-use ItsDZ\Doczur\PostTypes\KB_Post_Type;
+use ItsDZ\Doczur\Frontend\Documentation;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,19 +32,8 @@ if ( ! $itsdz_button_text ) {
 }
 
 // Resolve KB permalink for the form action.
-$itsdz_kb_url = '';
-
-if ( $itsdz_kb_id ) {
-	$itsdz_kb = get_post( $itsdz_kb_id );
-
-	if (
-		$itsdz_kb instanceof WP_Post &&
-		KB_Post_Type::POST_TYPE === $itsdz_kb->post_type &&
-		'publish' === $itsdz_kb->post_status
-	) {
-		$itsdz_kb_url = (string) get_permalink( $itsdz_kb );
-	}
-}
+$itsdz_kb     = Documentation::get_kb( $itsdz_kb_id );
+$itsdz_kb_url = $itsdz_kb ? (string) get_permalink( $itsdz_kb ) : '';
 
 // Enqueue frontend assets when the block is embedded outside a doc page
 // (on doc pages, Frontend\Assets::enqueue() has already done this).

@@ -17,7 +17,6 @@
 namespace ItsDZ\Doczur\Frontend;
 
 use ItsDZ\Doczur\Core\Service;
-use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -319,14 +318,13 @@ final class Shortcode implements Service {
 			return '<p class="itsdz-block-notice">' . esc_html__( 'Nirdeshio: please set a valid kb_id for the nirdeshio_docs_list shortcode.', 'itsmanzur-docs' ) . '</p>';
 		}
 
-		$kb    = get_post( $kb_id );
-		$kb_ok = $kb instanceof \WP_Post && KB_Post_Type::POST_TYPE === $kb->post_type && 'publish' === $kb->post_status;
+		$kb = Documentation::get_kb( $kb_id );
 
-		if ( ! $kb_ok ) {
+		if ( ! $kb ) {
 			return '<p class="itsdz-block-notice">' . esc_html__( 'Nirdeshio: knowledge base not found or not published.', 'itsmanzur-docs' ) . '</p>';
 		}
 
-		$all_articles = Documentation::get_articles( $kb_id );
+		$all_articles = Documentation::get_articles( $kb->ID );
 		$articles     = array_slice( $all_articles, 0, $limit );
 		$has_more     = count( $all_articles ) > $limit;
 
@@ -387,17 +385,9 @@ final class Shortcode implements Service {
 			return Documentation::get_kb( $kb_id );
 		}
 
-		$found = get_posts(
-			array(
-				'numberposts' => 1,
-				'order'       => 'ASC',
-				'orderby'     => 'date',
-				'post_status' => 'publish',
-				'post_type'   => KB_Post_Type::POST_TYPE,
-			)
-		);
+		$projects = Documentation::get_published_kbs();
 
-		return isset( $found[0] ) && $found[0] instanceof \WP_Post ? $found[0] : null;
+		return $projects ? end( $projects ) : null;
 	}
 
 	/**
@@ -407,21 +397,9 @@ final class Shortcode implements Service {
 	 * @return string Empty string if the KB is invalid or not published.
 	 */
 	private function get_kb_url( $kb_id ) {
-		if ( ! $kb_id ) {
-			return '';
-		}
+		$kb = Documentation::get_kb( $kb_id );
 
-		$kb = get_post( $kb_id );
-
-		if (
-			! $kb instanceof \WP_Post ||
-			KB_Post_Type::POST_TYPE !== $kb->post_type ||
-			'publish' !== $kb->post_status
-		) {
-			return '';
-		}
-
-		return (string) get_permalink( $kb );
+		return $kb ? (string) get_permalink( $kb ) : '';
 	}
 
 	/**

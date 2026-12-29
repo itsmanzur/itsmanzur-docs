@@ -8,8 +8,11 @@
 namespace ItsDZ\Doczur\Frontend;
 
 use ItsDZ\Doczur\Analytics\View_Tracker;
+use ItsDZ\Doczur\Integrations\Languages;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
+use ItsDZ\Doczur\Security\KB_Access;
+use ItsDZ\Doczur\Taxonomies\Section_Taxonomy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,15 +33,34 @@ final class Documentation {
 	private static $articles = array();
 
 	/**
-	 * Resolve a published project.
+	 * Version term ID to limit articles to, or 0 for all.
+	 *
+	 * @var int
+	 */
+	private static $version_id = 0;
+
+	/**
+	 * Limit articles to one version and those that belong to all versions.
+	 *
+	 * @param int $version_id Version term ID, or 0 for all.
+	 * @return void
+	 */
+	public static function use_version( $version_id ) {
+		self::$version_id = absint( $version_id );
+	}
+
+	/**
+	 * Resolve a published project the current visitor may read.
 	 *
 	 * @param int $kb_id Project ID.
 	 * @return \WP_Post|null
 	 */
 	public static function get_kb( $kb_id ) {
-		$kb = get_post( $kb_id );
+		$kb_id = Languages::translate_kb( absint( $kb_id ) );
+		// get_post( 0 ) would return the current post.
+		$kb = $kb_id ? get_post( $kb_id ) : null;
 
-		return $kb && KB_Post_Type::POST_TYPE === $kb->post_type && 'publish' === $kb->post_status ? $kb : null;
+		return $kb && KB_Post_Type::POST_TYPE === $kb->post_type && 'publish' === $kb->post_status && KB_Access::can_view( $kb->ID ) ? $kb : null;
 	}
 
 	/**
@@ -52,12 +74,37 @@ final class Documentation {
 	}
 
 	/**
-	 * Get all public articles for a project in navigation order.
+	 * Get public articles of a project in navigation order.
 	 *
 	 * @param int $kb_id Project ID.
 	 * @return \WP_Post[]
 	 */
 	public static function get_articles( $kb_id ) {
+		$articles = self::get_all_articles( $kb_id );
+
+		if ( ! self::$version_id ) {
+			return $articles;
+		}
+
+		return array_values(
+			array_filter(
+				$articles,
+				static function ( $article ) {
+					$version = Version_Switcher::article_version( $article->ID );
+
+					return ! $version || $version->term_id === self::$version_id;
+				}
+			)
+		);
+	}
+
+	/**
+	 * Get public articles of a project in every version.
+	 *
+	 * @param int $kb_id Project ID.
+	 * @return \WP_Post[]
+	 */
+	public static function get_all_articles( $kb_id ) {
 		$kb_id = absint( $kb_id );
 
 		if ( ! isset( self::$articles[ $kb_id ] ) ) {
@@ -120,7 +167,7 @@ final class Documentation {
 				if ( null === $right['term'] ) {
 					return -1;
 				}
-				return strcasecmp( $left['term']->name, $right['term']->name );
+				return Section_Taxonomy::compare( $left['term'], $right['term'] );
 			}
 		);
 
@@ -188,7 +235,7 @@ final class Documentation {
 			usort(
 				$nodes,
 				static function ( $left, $right ) {
-					return strcasecmp( $left['term']->name, $right['term']->name );
+					return Section_Taxonomy::compare( $left['term'], $right['term'] );
 				}
 			);
 
@@ -281,20 +328,36 @@ final class Documentation {
 	}
 
 	/**
-	 * First published documentation project (Free has one).
+	 * Published projects the current visitor may read, newest first.
+	 *
+	 * @return \WP_Post[]
+	 */
+	public static function get_published_kbs() {
+		$language = Languages::current();
+
+		return array_values(
+			array_filter(
+				get_posts(
+					array(
+						'numberposts' => -1,
+						'post_status' => 'publish',
+						'post_type'   => KB_Post_Type::POST_TYPE,
+					)
+				),
+				static function ( $kb ) use ( $language ) {
+					return KB_Access::can_view( $kb->ID ) && ( ! $language || in_array( Languages::of_post( $kb->ID ), array( '', $language ), true ) );
+				}
+			)
+		);
+	}
+
+	/**
+	 * Default documentation project: the newest one the visitor may read.
 	 *
 	 * @return \WP_Post|null
 	 */
 	public static function get_published_kb() {
-		$posts = get_posts(
-			array(
-				'numberposts' => 1,
-				'post_status' => 'publish',
-				'post_type'   => KB_Post_Type::POST_TYPE,
-			)
-		);
-
-		return $posts ? $posts[0] : null;
+		return self::get_published_kbs()[0] ?? null;
 	}
 
 	/**
@@ -307,20 +370,7 @@ final class Documentation {
 	 * @return \WP_Post|null
 	 */
 	public static function get_section_kb( $section_id ) {
-		$default = self::get_published_kb();
-
-		if ( ! $default || self::get_section_articles( $default->ID, $section_id ) ) {
-			return $default;
-		}
-
-		$projects = get_posts(
-			array(
-				'exclude'     => array( $default->ID ),
-				'numberposts' => -1,
-				'post_status' => 'publish',
-				'post_type'   => KB_Post_Type::POST_TYPE,
-			)
-		);
+		$projects = self::get_published_kbs();
 
 		foreach ( $projects as $project ) {
 			if ( self::get_section_articles( $project->ID, $section_id ) ) {
@@ -328,7 +378,7 @@ final class Documentation {
 			}
 		}
 
-		return $default;
+		return $projects[0] ?? null;
 	}
 
 	/**
@@ -398,14 +448,15 @@ final class Documentation {
 	}
 
 	/**
-	 * Find previous and next articles in project order.
+	 * Find previous and next articles in the order the sidebar shows them.
 	 *
 	 * @param int $kb_id     Project ID.
 	 * @param int $article_id Current article ID.
 	 * @return array{previous: \WP_Post|null, next: \WP_Post|null}
 	 */
 	public static function get_adjacent( $kb_id, $article_id ) {
-		$articles = self::get_articles( $kb_id );
+		$tree     = 'tree' === get_post_meta( absint( $kb_id ), '_itsdz_kb_nav_style', true );
+		$articles = self::flatten( $tree ? self::get_nav_tree( $kb_id ) : self::get_groups( $kb_id ) );
 		$ids      = wp_list_pluck( $articles, 'ID' );
 		$position = array_search( absint( $article_id ), $ids, true );
 
@@ -420,6 +471,26 @@ final class Documentation {
 			'previous' => $position > 0 ? $articles[ $position - 1 ] : null,
 			'next'     => isset( $articles[ $position + 1 ] ) ? $articles[ $position + 1 ] : null,
 		);
+	}
+
+	/**
+	 * List the articles of navigation nodes from top to bottom.
+	 *
+	 * @param array<int, array<string, mixed>> $nodes Navigation nodes or groups.
+	 * @return \WP_Post[]
+	 */
+	private static function flatten( $nodes ) {
+		$articles = array();
+
+		foreach ( $nodes as $node ) {
+			array_push( $articles, ...$node['articles'] );
+
+			if ( ! empty( $node['children'] ) ) {
+				array_push( $articles, ...self::flatten( $node['children'] ) );
+			}
+		}
+
+		return $articles;
 	}
 
 	/**

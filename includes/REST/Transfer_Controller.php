@@ -8,6 +8,7 @@
 namespace ItsDZ\Doczur\REST;
 
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
+use ItsDZ\Doczur\Taxonomies\Section_Taxonomy;
 use ItsDZ\Doczur\Utils\Content_Validator;
 
 defined( 'ABSPATH' ) || exit;
@@ -165,7 +166,7 @@ final class Transfer_Controller extends REST_Controller {
 			$section_ids[ $index ] = array();
 
 			foreach ( $paths as $path ) {
-				$term_id = $this->resolve_section_path( $path, $section_term_cache );
+				$term_id = Section_Taxonomy::ensure_path( $path, $section_term_cache );
 
 				if ( is_wp_error( $term_id ) ) {
 					return $term_id;
@@ -281,49 +282,6 @@ final class Transfer_Controller extends REST_Controller {
 		}
 
 		return array_values( $paths );
-	}
-
-	/**
-	 * Resolve or create a validated section path.
-	 *
-	 * @param string[]          $path  Root-to-leaf names.
-	 * @param array<string,int> $cache Per-import term cache.
-	 * @return int|\WP_Error
-	 */
-	private function resolve_section_path( $path, &$cache ) {
-		$parent = 0;
-
-		foreach ( $path as $name ) {
-			$cache_key = $parent . ':' . sanitize_title( $name );
-
-			if ( isset( $cache[ $cache_key ] ) ) {
-				$parent = $cache[ $cache_key ];
-				continue;
-			}
-
-			$existing = term_exists( wp_slash( $name ), 'itsdz_section', $parent );
-
-			if ( $existing ) {
-				$term_id = is_array( $existing ) ? absint( $existing['term_id'] ) : absint( $existing );
-			} else {
-				$inserted = wp_insert_term( wp_slash( $name ), 'itsdz_section', array( 'parent' => $parent ) );
-
-				if ( is_wp_error( $inserted ) ) {
-					$term_id = absint( $inserted->get_error_data( 'term_exists' ) );
-
-					if ( ! $term_id ) {
-						return $inserted;
-					}
-				} else {
-					$term_id = absint( $inserted['term_id'] );
-				}
-			}
-
-			$cache[ $cache_key ] = $term_id;
-			$parent              = $term_id;
-		}
-
-		return $parent;
 	}
 
 	/**

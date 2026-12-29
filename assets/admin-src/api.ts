@@ -1,13 +1,16 @@
 import apiFetch from '@wordpress/api-fetch';
-import type { Article, Project, Section } from './types';
+import { sortSections } from './sections';
+import type {
+	Article,
+	MigrationStatus,
+	Project,
+	Report,
+	Section,
+	SiteSettings,
+} from './types';
 
 apiFetch.use( apiFetch.createNonceMiddleware( window.itsdzAdmin.restNonce ) );
 apiFetch.use( apiFetch.createRootURLMiddleware( window.itsdzAdmin.restRoot ) );
-
-type DoczurSettings = {
-	delete_data_on_uninstall: boolean;
-	show_powered_by: boolean;
-};
 
 export const api = {
 	listProjects: () => apiFetch< Project[] >( { path: '/itsdz/v1/kb' } ),
@@ -30,7 +33,7 @@ export const api = {
 		let totalPages = 1;
 
 		do {
-			const response = await apiFetch< Response >( {
+			const response = await apiFetch< Response, false >( {
 				path: `/itsdz/v1/articles?kb_id=${ kbId }&page=${ page }&per_page=${ perPage }`,
 				parse: false,
 			} );
@@ -40,7 +43,10 @@ export const api = {
 			}
 
 			const pagesHeader = response.headers.get( 'X-WP-TotalPages' );
-			totalPages = Math.max( 1, Number.parseInt( pagesHeader || '1', 10 ) || 1 );
+			totalPages = Math.max(
+				1,
+				Number.parseInt( pagesHeader || '1', 10 ) || 1
+			);
 			articles.push( ...( ( await response.json() ) as Article[] ) );
 			page += 1;
 		} while ( page <= totalPages && page <= 50 );
@@ -77,9 +83,37 @@ export const api = {
 				} ) ),
 			},
 		} ),
-	listSections: () =>
-		apiFetch< Section[] >( {
-			path: '/wp/v2/itsdz_section?per_page=100&orderby=name&order=asc&context=edit',
+	async listSections() {
+		const sections: Section[] = [];
+		let batch: Section[];
+
+		do {
+			batch = await apiFetch< Section[] >( {
+				path: `/wp/v2/itsdz_section?per_page=100&offset=${ sections.length }&orderby=name&order=asc&context=edit`,
+			} );
+			sections.push( ...batch );
+		} while ( batch.length === 100 );
+
+		return sortSections( sections );
+	},
+	listVersions: () =>
+		apiFetch< { id: number; name: string }[] >( {
+			path: '/wp/v2/itsdz_version?per_page=100&orderby=name&order=desc',
+		} ),
+	reorderSections: ( ids: number[] ) =>
+		apiFetch< { updated: number } >( {
+			path: '/itsdz/v1/sections/reorder',
+			method: 'POST',
+			data: { ids },
+		} ),
+	getReport: ( kbId: number, days: number ) =>
+		apiFetch< Report >( {
+			path: `/itsdz/v1/analytics/report?kb_id=${ kbId }&days=${ days }`,
+		} ),
+	deleteFeedback: ( id: number ) =>
+		apiFetch< { deleted: boolean } >( {
+			path: `/itsdz/v1/analytics/feedback/${ id }`,
+			method: 'DELETE',
 		} ),
 	createSection: (
 		name: string,
@@ -89,9 +123,7 @@ export const api = {
 		apiFetch< Section >( {
 			path: '/wp/v2/itsdz_section',
 			method: 'POST',
-			data: parent
-				? { name, parent, ...extra }
-				: { name, ...extra },
+			data: parent ? { name, parent, ...extra } : { name, ...extra },
 		} ),
 	updateSection: ( id: number, data: Record< string, unknown > ) =>
 		apiFetch< Section >( {
@@ -125,12 +157,26 @@ export const api = {
 			method: 'POST',
 			data: { kb_id: kbId, articles },
 		} ),
+	getMigration: () =>
+		apiFetch< MigrationStatus >( { path: '/itsdz/v1/migrate' } ),
+	runMigration: () =>
+		apiFetch< MigrationStatus >( {
+			path: '/itsdz/v1/migrate',
+			method: 'POST',
+		} ),
 	getSettings: () =>
-		apiFetch< DoczurSettings >( {
+		apiFetch< SiteSettings >( {
 			path: '/itsdz/v1/settings',
 		} ),
-	updateSettings: ( payload: Partial< DoczurSettings > ) =>
-		apiFetch< DoczurSettings >( {
+	updateSettings: ( payload: {
+		delete_data_on_uninstall?: boolean;
+		show_powered_by?: boolean;
+		manager_roles?: string[];
+		ai_projects?: number[];
+		ai_daily_limit?: number;
+		ai_model?: string;
+	} ) =>
+		apiFetch< SiteSettings >( {
 			path: '/itsdz/v1/settings',
 			method: 'PUT',
 			data: payload,

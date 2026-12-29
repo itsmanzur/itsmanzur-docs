@@ -61,10 +61,18 @@ export function WelcomeStep( {
 					) ) }
 				</ul>
 				<div className="itsdz-onboarding-actions itsdz-onboarding-actions--welcome">
-					<Button variant="primary" onClick={ onStart } disabled={ busy }>
+					<Button
+						variant="primary"
+						onClick={ onStart }
+						disabled={ busy }
+					>
 						{ __( 'Set up in 2 minutes', 'itsmanzur-docs' ) }
 					</Button>
-					<Button variant="tertiary" onClick={ onSkip } disabled={ busy }>
+					<Button
+						variant="tertiary"
+						onClick={ onSkip }
+						disabled={ busy }
+					>
 						{ __( "Skip, I'll explore myself", 'itsmanzur-docs' ) }
 					</Button>
 				</div>

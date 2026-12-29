@@ -1,11 +1,12 @@
 {
   "name": "itsmanzur-docs",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "private": true,
   "files": [
     "itsmanzur-docs.php",
     "readme.txt",
     "uninstall.php",
+    "wpml-config.xml",
     "build/",
     "includes/",
     "templates/"
@@ -36,6 +37,7 @@
     "@wordpress/plugins": "^7.52.0",
     "@wordpress/scripts": "^30.18.0",
     "adm-zip": "^0.5.9",
+    "marked": "^18.4.4",
     "typescript": "5.5.4"
   },
   "overrides": {

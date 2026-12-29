@@ -11,6 +11,9 @@ export interface ProjectMeta {
 	_itsdz_kb_show_feedback: '0' | '1';
 	_itsdz_kb_show_related: '0' | '1';
 	_itsdz_kb_show_print: '0' | '1';
+	_itsdz_kb_show_share: '0' | '1';
+	/** `public`, `members`, or `roles:` followed by role slugs. */
+	_itsdz_kb_access: string;
 	_itsdz_kb_custom_css: string;
 	_itsdz_kb_header_links: string;
 	_itsdz_kb_active_version: number;
@@ -53,7 +56,83 @@ export interface Section {
 	description?: string;
 	meta?: {
 		_itsdz_section_icon?: string;
+		_itsdz_section_order?: number;
 	};
+}
+
+export interface ReportArticle {
+	id: number;
+	title: string;
+	/** Empty when the article no longer exists. */
+	edit_url: string;
+}
+
+interface ReportSearch {
+	query: string;
+	count: number;
+	results: number;
+	clicks: number;
+}
+
+export interface Report {
+	from: string;
+	daily_views: { day: string; views: number }[];
+	top_articles: ( ReportArticle & { views: number } )[];
+	feedback: {
+		helpful: number;
+		not_helpful: number;
+		articles: ( ReportArticle & {
+			helpful: number;
+			not_helpful: number;
+		} )[];
+		comments: ( ReportArticle & {
+			feedback_id: number;
+			helpful: boolean;
+			comment: string;
+			created_at: string;
+		} )[];
+	};
+	searches: {
+		total: number;
+		empty_total: number;
+		popular: ReportSearch[];
+		no_results: ReportSearch[];
+	};
+}
+
+export interface SiteSettings {
+	delete_data_on_uninstall: boolean;
+	show_powered_by: boolean;
+	/** Whether the current user may change site-wide permissions. */
+	can_manage_site: boolean;
+	manager_roles: {
+		slug: string;
+		name: string;
+		can_manage: boolean;
+		locked: boolean;
+	}[];
+	/** Role names by slug. */
+	reader_roles: Record< string, string >;
+	ai: {
+		/** Whether this WordPress version has an AI client. */
+		supported: boolean;
+		/** Whether a provider that can write text is connected. */
+		ready: boolean;
+		connectors_url: string;
+		/** Project IDs with AI answers turned on. */
+		projects: number[];
+		daily_limit: number;
+		used_today: number;
+		model: string;
+		last_error: string;
+	};
+}
+
+export interface MigrationStatus {
+	/** Plugin the content comes from, or an empty string. */
+	source: string;
+	total: number;
+	remaining: number;
 }
 
 export interface HeaderLink {
@@ -82,9 +161,9 @@ interface WpMediaAttachment {
 }
 
 interface WpMediaFrame {
-	on( event: 'select', callback: () => void ): void;
-	open(): void;
-	state(): {
+	on: ( event: 'select', callback: () => void ) => void;
+	open: () => void;
+	state: () => {
 		get: ( key: 'selection' ) => {
 			first: () => { toJSON: () => WpMediaAttachment };
 		};

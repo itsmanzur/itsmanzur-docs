@@ -11,7 +11,6 @@
 namespace ItsDZ\Doczur\Frontend;
 
 use ItsDZ\Doczur\Analytics\View_Tracker;
-use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 use ItsDZ\Doczur\Taxonomies\Glossary_Taxonomy;
 
 defined( 'ABSPATH' ) || exit;
@@ -240,16 +239,14 @@ final class Renderers {
 			return self::notice( __( 'Nirdeshio: select a knowledge base first.', 'itsmanzur-docs' ) );
 		}
 
-		$kb = get_post( $kb_id );
+		$kb = Documentation::get_kb( $kb_id );
 
-		if (
-			! $kb instanceof \WP_Post ||
-			KB_Post_Type::POST_TYPE !== $kb->post_type ||
-			'publish' !== $kb->post_status
-		) {
+		if ( ! $kb ) {
 			return self::notice( __( 'Nirdeshio: knowledge base not found or not published.', 'itsmanzur-docs' ) );
 		}
 
+		// The project may have been replaced by its translation.
+		$kb_id    = $kb->ID;
 		$articles = Documentation::get_articles( $kb_id );
 
 		if ( empty( $articles ) ) {

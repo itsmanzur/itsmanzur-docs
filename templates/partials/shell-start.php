@@ -7,7 +7,10 @@
  * @var WP_Post $itsdz_kb Documentation project.
  */
 
+use ItsDZ\Doczur\AI\Answers;
 use ItsDZ\Doczur\Frontend\Documentation;
+use ItsDZ\Doczur\Frontend\Version_Switcher;
+use ItsDZ\Doczur\Security\KB_Access;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -54,11 +57,20 @@ if ( 'theme' === $itsdz_layout_mode ) {
 	<?php wp_body_open(); ?>
 	<?php
 }
+
+Version_Switcher::keep_in_links();
 ?>
 <div
 	class="<?php echo esc_attr( implode( ' ', $itsdz_docs_classes ) ); ?>"
 	data-kb-id="<?php echo esc_attr( (string) $itsdz_kb_id ); ?>"
 	data-rest-url="<?php echo esc_url( rest_url( 'itsdz/v1/' ) ); ?>"
+	<?php if ( ! KB_Access::is_public( $itsdz_kb_id ) ) : ?>
+	data-rest-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
+	<?php endif; ?>
+	<?php if ( Answers::is_enabled( $itsdz_kb_id ) ) : ?>
+	data-ai-answers="1"
+	<?php endif; ?>
+	data-version="<?php echo esc_attr( (string) Version_Switcher::current_id() ); ?>"
 	data-theme="<?php echo esc_attr( $itsdz_theme_mode ); ?>"
 >
 	<a class="itsdz-skip-link" href="#itsdz-main"><?php esc_html_e( 'Skip to documentation', 'itsmanzur-docs' ); ?></a>
@@ -92,7 +104,7 @@ if ( 'theme' === $itsdz_layout_mode ) {
 							<?php if ( $itsdz_logo_id ) : ?>
 								<?php echo wp_get_attachment_image( $itsdz_logo_id, 'thumbnail', false, array( 'class' => 'itsdz-site-logo' ) ); ?>
 							<?php else : ?>
-								<span class="itsdz-site-mark" aria-hidden="true">N</span>
+								<span class="itsdz-site-mark" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( trim( get_the_title( $itsdz_kb ) ), 0, 1 ) ) ); ?></span>
 							<?php endif; ?>
 							<span><?php echo esc_html( get_the_title( $itsdz_kb ) ); ?></span>
 						</a>
@@ -100,6 +112,11 @@ if ( 'theme' === $itsdz_layout_mode ) {
 				<?php endif; ?>
 				<?php require ITSDZ_PLUGIN_DIR . 'templates/partials/header-links.php'; ?>
 				<div class="itsdz-header-actions">
+					<?php
+					if ( $itsdz_is_landing ) {
+						require ITSDZ_PLUGIN_DIR . 'templates/partials/version-switcher.php';
+					}
+					?>
 					<?php if ( ! $itsdz_is_landing ) : ?>
 						<button class="itsdz-icon-button itsdz-mobile-nav-button" type="button" data-itsdz-nav-toggle aria-controls="itsdz-sidebar" aria-expanded="false">
 							<span class="itsdz-icon-menu" aria-hidden="true"></span>

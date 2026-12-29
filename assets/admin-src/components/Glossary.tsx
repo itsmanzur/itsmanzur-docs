@@ -85,7 +85,10 @@ export function Glossary() {
 				message:
 					error instanceof Error
 						? error.message
-						: __( 'The glossary term could not be saved.', 'itsmanzur-docs' ),
+						: __(
+								'The glossary term could not be saved.',
+								'itsmanzur-docs'
+						  ),
 			} );
 		} finally {
 			setBusy( false );
@@ -93,8 +96,12 @@ export function Glossary() {
 	};
 
 	const remove = async ( term: GlossaryTerm ) => {
-		// eslint-disable-next-line no-alert
-		if ( ! window.confirm( __( 'Delete this glossary term?', 'itsmanzur-docs' ) ) ) {
+		if (
+			// eslint-disable-next-line no-alert
+			! window.confirm(
+				__( 'Delete this glossary term?', 'itsmanzur-docs' )
+			)
+		) {
 			return;
 		}
 
@@ -104,7 +111,10 @@ export function Glossary() {
 				path: `/wp/v2/itsdz_glossary/${ term.id }?force=true`,
 				method: 'DELETE',
 			} );
-			setNotice( { status: 'success', message: __( 'Glossary term deleted.', 'itsmanzur-docs' ) } );
+			setNotice( {
+				status: 'success',
+				message: __( 'Glossary term deleted.', 'itsmanzur-docs' ),
+			} );
 
 			if ( editingId === term.id ) {
 				reset();
@@ -117,7 +127,10 @@ export function Glossary() {
 				message:
 					error instanceof Error
 						? error.message
-						: __( 'The glossary term could not be deleted.', 'itsmanzur-docs' ),
+						: __(
+								'The glossary term could not be deleted.',
+								'itsmanzur-docs'
+						  ),
 			} );
 		} finally {
 			setBusy( false );
@@ -151,7 +164,10 @@ export function Glossary() {
 				<Card className="itsdz-settings-card">
 					<CardBody>
 						<div className="itsdz-settings-card-header">
-							<span className="dashicons dashicons-plus-alt" aria-hidden="true" />
+							<span
+								className="dashicons dashicons-plus-alt"
+								aria-hidden="true"
+							/>
 							<h2>
 								{ editingId
 									? __( 'Edit term', 'itsmanzur-docs' )
@@ -162,7 +178,9 @@ export function Glossary() {
 						<TextControl
 							label={ __( 'TERM', 'itsmanzur-docs' ) }
 							value={ draft.name }
-							onChange={ ( value: string ) => setDraft( { ...draft, name: value } ) }
+							onChange={ ( value: string ) =>
+								setDraft( { ...draft, name: value } )
+							}
 							placeholder={ __( 'API key', 'itsmanzur-docs' ) }
 						/>
 						<TextareaControl
@@ -172,13 +190,24 @@ export function Glossary() {
 							onChange={ ( value: string ) =>
 								setDraft( { ...draft, description: value } )
 							}
-							placeholder={ __( 'A secret string used to authenticate requests.', 'itsmanzur-docs' ) }
+							placeholder={ __(
+								'A secret string used to authenticate requests.',
+								'itsmanzur-docs'
+							) }
 						/>
 						<TextControl
-							label={ __( 'ALTERNATIVE SPELLINGS', 'itsmanzur-docs' ) }
+							label={ __(
+								'ALTERNATIVE SPELLINGS',
+								'itsmanzur-docs'
+							) }
 							value={ draft.aliases }
-							onChange={ ( value: string ) => setDraft( { ...draft, aliases: value } ) }
-							placeholder={ __( 'API keys, api-key', 'itsmanzur-docs' ) }
+							onChange={ ( value: string ) =>
+								setDraft( { ...draft, aliases: value } )
+							}
+							placeholder={ __(
+								'API keys, api-key',
+								'itsmanzur-docs'
+							) }
 							help={ __(
 								'Comma separated. These are highlighted as well as the main term.',
 								'itsmanzur-docs'
@@ -197,7 +226,11 @@ export function Glossary() {
 									: __( 'Add term', 'itsmanzur-docs' ) }
 							</Button>
 							{ editingId && (
-								<Button variant="tertiary" onClick={ reset } disabled={ busy }>
+								<Button
+									variant="tertiary"
+									onClick={ reset }
+									disabled={ busy }
+								>
 									{ __( 'Cancel', 'itsmanzur-docs' ) }
 								</Button>
 							) }
@@ -208,9 +241,13 @@ export function Glossary() {
 				<Card className="itsdz-settings-card">
 					<CardBody>
 						<div className="itsdz-settings-card-header">
-							<span className="dashicons dashicons-book-alt" aria-hidden="true" />
+							<span
+								className="dashicons dashicons-book-alt"
+								aria-hidden="true"
+							/>
 							<h2>
-								{ __( 'All terms', 'itsmanzur-docs' ) } ({ terms.length })
+								{ __( 'All terms', 'itsmanzur-docs' ) } (
+								{ terms.length })
 							</h2>
 						</div>
 
@@ -218,7 +255,10 @@ export function Glossary() {
 
 						{ ! loading && terms.length === 0 && (
 							<p className="itsdz-settings-card-intro">
-								{ __( 'No glossary terms yet. Add your first one above.', 'itsmanzur-docs' ) }
+								{ __(
+									'No glossary terms yet. Add your first one above.',
+									'itsmanzur-docs'
+								) }
 							</p>
 						) }
 
@@ -226,7 +266,13 @@ export function Glossary() {
 							<div className="itsdz-glossary-row" key={ term.id }>
 								<div>
 									<strong>{ term.name }</strong>
-									<p>{ term.description || __( '(no definition yet)', 'itsmanzur-docs' ) }</p>
+									<p>
+										{ term.description ||
+											__(
+												'(no definition yet)',
+												'itsmanzur-docs'
+											) }
+									</p>
 									{ term.meta?.itsdz_glossary_aliases && (
 										<span className="itsdz-glossary-row-aliases">
 											{ __( 'Also:', 'itsmanzur-docs' ) }{ ' ' }

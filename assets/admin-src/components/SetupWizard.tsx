@@ -57,7 +57,7 @@ const STARTERS: Record< string, string[] > = {
 };
 
 interface Props {
-	onComplete: () => Promise< void >;
+	onComplete: ( projectId: number ) => Promise< void >;
 	onCancel?: () => void;
 }
 
@@ -89,7 +89,7 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 		setSaving( true );
 		setError( '' );
 		try {
-			await api.createProject( {
+			const project = await api.createProject( {
 				title: name,
 				status: 'publish',
 				meta: {
@@ -105,9 +105,18 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 				sections
 					.map( ( section ) => section.trim() )
 					.filter( Boolean )
-					.map( ( section ) => api.createSection( section ) )
+					.map( ( section ) =>
+						// Sections are shared, so a second project may reuse one.
+						api
+							.createSection( section )
+							.catch( ( caught: { code?: string } ) => {
+								if ( 'term_exists' !== caught.code ) {
+									throw caught;
+								}
+							} )
+					)
 			);
-			await onComplete();
+			await onComplete( project.id );
 		} catch ( caught ) {
 			setError(
 				caught instanceof Error
@@ -128,7 +137,10 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 				<span className="itsdz-brand-mark">N</span>
 				<div>
 					<h1>
-						{ __( 'Create your documentation portal', 'itsmanzur-docs' ) }
+						{ __(
+							'Create your documentation portal',
+							'itsmanzur-docs'
+						) }
 					</h1>
 					<p>
 						{ __(
@@ -164,7 +176,10 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 					{ step === 1 && (
 						<div>
 							<h2>
-								{ __( 'What are you documenting?', 'itsmanzur-docs' ) }
+								{ __(
+									'What are you documenting?',
+									'itsmanzur-docs'
+								) }
 							</h2>
 							<p>
 								{ __(
@@ -176,25 +191,40 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 								{ [
 									[
 										'software',
-										__( 'Software / SaaS', 'itsmanzur-docs' ),
+										__(
+											'Software / SaaS',
+											'itsmanzur-docs'
+										),
 									],
 									[
 										'wp-plugin',
-										__( 'WordPress Plugin', 'itsmanzur-docs' ),
+										__(
+											'WordPress Plugin',
+											'itsmanzur-docs'
+										),
 									],
 									[
 										'wp-theme',
-										__( 'WordPress Theme', 'itsmanzur-docs' ),
+										__(
+											'WordPress Theme',
+											'itsmanzur-docs'
+										),
 									],
 									[
 										'physical-product',
-										__( 'Physical Product', 'itsmanzur-docs' ),
+										__(
+											'Physical Product',
+											'itsmanzur-docs'
+										),
 									],
 									[
 										'internal',
 										__( 'Internal Docs', 'itsmanzur-docs' ),
 									],
-									[ 'blank', __( 'Start Blank', 'itsmanzur-docs' ) ],
+									[
+										'blank',
+										__( 'Start Blank', 'itsmanzur-docs' ),
+									],
 								].map( ( [ value, label ] ) => (
 									<button
 										type="button"
@@ -218,7 +248,10 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 						<div className="itsdz-form-stack">
 							<h2>{ __( 'Make it yours', 'itsmanzur-docs' ) }</h2>
 							<TextControl
-								label={ __( 'Documentation name', 'itsmanzur-docs' ) }
+								label={ __(
+									'Documentation name',
+									'itsmanzur-docs'
+								) }
 								value={ name }
 								onChange={ setName }
 								required
@@ -227,13 +260,18 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 								label={ __( 'URL slug', 'itsmanzur-docs' ) }
 								value={ slug }
 								onChange={ setSlug }
-								help={ __( 'Example: product-name', 'itsmanzur-docs' ) }
+								help={ __(
+									'Example: product-name',
+									'itsmanzur-docs'
+								) }
 							/>
 							<label
 								className="itsdz-color-control"
 								htmlFor="itsdz-wizard-brand-color"
 							>
-								<span>{ __( 'Brand color', 'itsmanzur-docs' ) }</span>
+								<span>
+									{ __( 'Brand color', 'itsmanzur-docs' ) }
+								</span>
 								<input
 									id="itsdz-wizard-brand-color"
 									type="color"
@@ -244,7 +282,10 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 								/>
 							</label>
 							<SelectControl
-								label={ __( 'Default color mode', 'itsmanzur-docs' ) }
+								label={ __(
+									'Default color mode',
+									'itsmanzur-docs'
+								) }
 								value={ themeMode }
 								onChange={ ( value ) =>
 									setThemeMode(
@@ -295,7 +336,10 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 										<TextControl
 											label={ sprintf(
 												/* translators: %d: section position. */
-												__( 'Section %d', 'itsmanzur-docs' ),
+												__(
+													'Section %d',
+													'itsmanzur-docs'
+												),
 												index + 1
 											) }
 											value={ section }
@@ -331,7 +375,10 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 									onClick={ () =>
 										setSections( [
 											...sections,
-											__( 'New Section', 'itsmanzur-docs' ),
+											__(
+												'New Section',
+												'itsmanzur-docs'
+											),
 										] )
 									}
 								>
@@ -344,7 +391,10 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 					{ step === 4 && (
 						<div>
 							<h2>
-								{ __( 'Choose a starting look', 'itsmanzur-docs' ) }
+								{ __(
+									'Choose a starting look',
+									'itsmanzur-docs'
+								) }
 							</h2>
 							<div className="itsdz-template-grid">
 								{ [ 'clean', 'modern', 'compact' ].map(
@@ -380,7 +430,9 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 
 					{ step === 5 && (
 						<div className="itsdz-publish-summary">
-							<h2>{ __( 'Ready to publish', 'itsmanzur-docs' ) }</h2>
+							<h2>
+								{ __( 'Ready to publish', 'itsmanzur-docs' ) }
+							</h2>
 							<p>
 								{ __(
 									'Nirdeshio will create your project and starter sections now.',
@@ -431,7 +483,10 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 								disabled={ saving || ! name.trim() }
 							>
 								{ saving && <Spinner /> }
-								{ __( 'Publish documentation', 'itsmanzur-docs' ) }
+								{ __(
+									'Publish documentation',
+									'itsmanzur-docs'
+								) }
 							</Button>
 						) }
 					</div>

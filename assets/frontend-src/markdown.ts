@@ -17,6 +17,7 @@ const CALLOUT_LABELS: Record< string, string > = {
 
 /**
  * Collapse the whitespace inside a run of inline text.
+ * @param node
  */
 function inlineText( node: Node ): string {
 	return ( node.textContent ?? '' ).replace( /\s+/g, ' ' );
@@ -24,6 +25,7 @@ function inlineText( node: Node ): string {
 
 /**
  * Render the children of an element as inline Markdown.
+ * @param element
  */
 function inlineChildren( element: Element ): string {
 	let out = '';
@@ -37,6 +39,7 @@ function inlineChildren( element: Element ): string {
 
 /**
  * Convert an inline node (text, emphasis, link, code…) to Markdown.
+ * @param node
  */
 function inline( node: Node ): string {
 	if ( node.nodeType === Node.TEXT_NODE ) {
@@ -81,6 +84,7 @@ function inline( node: Node ): string {
 
 /**
  * Render a table as a GitHub-flavoured Markdown table.
+ * @param table
  */
 function convertTable( table: Element ): string {
 	const rows = Array.from( table.querySelectorAll( 'tr' ) );
@@ -95,7 +99,10 @@ function convertTable( table: Element ): string {
 		);
 
 	const header = toCells( rows[ 0 ] );
-	const lines = [ `| ${ header.join( ' | ' ) } |`, `| ${ header.map( () => '---' ).join( ' | ' ) } |` ];
+	const lines = [
+		`| ${ header.join( ' | ' ) } |`,
+		`| ${ header.map( () => '---' ).join( ' | ' ) } |`,
+	];
 
 	rows.slice( 1 ).forEach( ( row ) => {
 		lines.push( `| ${ toCells( row ).join( ' | ' ) } |` );
@@ -106,6 +113,9 @@ function convertTable( table: Element ): string {
 
 /**
  * Render a list, indenting any nested lists.
+ * @param list
+ * @param ordered
+ * @param depth
  */
 function convertList( list: Element, ordered: boolean, depth: number ): string {
 	const indent = '  '.repeat( depth );
@@ -126,7 +136,9 @@ function convertList( list: Element, ordered: boolean, depth: number ): string {
 				const el = child as Element;
 
 				if ( el.tagName === 'UL' || el.tagName === 'OL' ) {
-					nested.push( convertList( el, el.tagName === 'OL', depth + 1 ) );
+					nested.push(
+						convertList( el, el.tagName === 'OL', depth + 1 )
+					);
 					return;
 				}
 			}
@@ -144,6 +156,7 @@ function convertList( list: Element, ordered: boolean, depth: number ): string {
 
 /**
  * Convert one block-level element to Markdown.
+ * @param element
  */
 function convertBlock( element: Element ): string {
 	if ( SKIPPED_TAGS.has( element.tagName ) ) {
@@ -167,7 +180,8 @@ function convertBlock( element: Element ): string {
 			return convertList( element, true, 0 );
 		case 'PRE': {
 			const code = element.querySelector( 'code' );
-			const body = ( code ? code.textContent : element.textContent ) ?? '';
+			const body =
+				( code ? code.textContent : element.textContent ) ?? '';
 			return `\`\`\`\n${ body.replace( /\n+$/, '' ) }\n\`\`\``;
 		}
 		case 'BLOCKQUOTE':
@@ -207,7 +221,9 @@ function convertBlock( element: Element ): string {
 		}
 		case 'DIV': {
 			// Callouts carry their severity in a class; keep that meaning.
-			const variant = Array.from( element.classList ).find( ( cls ) => cls in CALLOUT_LABELS );
+			const variant = Array.from( element.classList ).find(
+				( cls ) => cls in CALLOUT_LABELS
+			);
 			const body = convertChildren( element );
 
 			if ( ! variant ) {
@@ -227,6 +243,7 @@ function convertBlock( element: Element ): string {
 
 /**
  * Convert every child of a container, separating blocks with blank lines.
+ * @param container
  */
 function convertChildren( container: Element ): string {
 	const blocks: string[] = [];
@@ -251,9 +268,10 @@ function convertChildren( container: Element ): string {
 		}
 
 		const element = node as Element;
-		const isBlock = /^(H[1-6]|P|UL|OL|PRE|BLOCKQUOTE|TABLE|HR|FIGURE|DETAILS|DIV|SECTION)$/.test(
-			element.tagName
-		);
+		const isBlock =
+			/^(H[1-6]|P|UL|OL|PRE|BLOCKQUOTE|TABLE|HR|FIGURE|DETAILS|DIV|SECTION)$/.test(
+				element.tagName
+			);
 
 		if ( ! isBlock ) {
 			pendingInline += inline( element );
@@ -281,7 +299,11 @@ function convertChildren( container: Element ): string {
  * @param title   Article title, used as the top-level heading.
  * @param url     Canonical URL, recorded as a source line.
  */
-export function articleToMarkdown( content: Element, title: string, url: string ): string {
+export function articleToMarkdown(
+	content: Element,
+	title: string,
+	url: string
+): string {
 	const parts = [ `# ${ title.trim() }` ];
 
 	if ( url ) {
