@@ -3,7 +3,7 @@ Contributors: itsmanzur
 Tags: documentation, knowledge base, docs, help center, product docs
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -39,6 +39,7 @@ Most documentation plugins load heavy JavaScript, conflict with popular themes, 
 * **Documentation managers** — let editors or other roles manage documentation without making them administrators
 * **Reports** — most read articles, what readers search for, searches without results, and feedback comments
 * **Move from another plugin** — copy projects, categories, tags, and order from BetterDocs, with redirects from the old article addresses
+* **WooCommerce product docs** — link articles to products; linked products get a "Documentation" tab
 * **Elementor widget** and content settings for **WPML** and **Polylang**
 * Auto-generated table of contents, breadcrumbs, Previous / Next navigation
 * Related articles
@@ -97,6 +98,13 @@ Only published articles in published projects are ever included. Both routes are
 Glossary auto-highlighting never touches links, headings or code samples, and can be switched off entirely:
 
 `add_filter( 'itsdz_glossary_autolink', '__return_false' );`
+
+= WooCommerce =
+
+* In the article editor, the **WooCommerce products** panel lets you search for products and link them to the article.
+* Linked products get a **Documentation** tab that lists those articles.
+* Visitors only see articles they may read. Drafts and restricted projects stay hidden.
+* Nothing loads unless WooCommerce is active.
 
 = Privacy =
 
@@ -202,7 +210,7 @@ No. Only articles the reader could open anyway are used. Drafts, password-protec
 
 = Where is my data stored? =
 
-All data is stored in your WordPress database. Nirdeshio creates four custom tables: `{prefix}itsdz_search_index`, `{prefix}itsdz_search_log`, `{prefix}itsdz_feedback`, and `{prefix}itsdz_views`. Articles and knowledge bases are stored as standard WordPress custom post types and can be exported like any other post type.
+All data is stored in your WordPress database. Nirdeshio creates five custom tables: `{prefix}itsdz_search_index`, `{prefix}itsdz_search_log`, `{prefix}itsdz_feedback`, `{prefix}itsdz_views`, and `{prefix}itsdz_product_links` (which article is linked to which WooCommerce product). Articles and knowledge bases are stored as standard WordPress custom post types and can be exported like any other post type.
 
 == Screenshots ==
 
@@ -215,7 +223,7 @@ All data is stored in your WordPress database. Nirdeshio creates four custom tab
 
 == Changelog ==
 
-= 1.2.0 =
+= 1.3.0 =
 **New**
 
 * Search finds partial words, corrects typing mistakes, works in languages without spaces, and highlights the words in the opened article.
@@ -246,8 +254,17 @@ All data is stored in your WordPress database. Nirdeshio creates four custom tab
 * Reading time is correct in Bengali, Chinese, Japanese, and other scripts.
 * Header links no longer cover the menu button on phones.
 * Links and the active sidebar item are readable in dark mode, including with a custom brand color.
+* The product "Documentation" tab updates at once when a link is removed.
+* Products that share a name can be told apart when linking them to an article.
 * Section icons are visible to logged-out visitors.
 * Uninstalling with "Delete all data" now removes everything, on every site of a network.
+
+= 1.2.0 =
+**New: WooCommerce product documentation**
+
+* Link articles to WooCommerce products from a sidebar panel in the article editor; linked products get a "Documentation" tab.
+* Declares compatibility with WooCommerce High-Performance Order Storage.
+* This feature previously lived in a separate add-on; it is now part of the plugin. Existing product links keep working.
 
 = 1.1.1 =
 **New: Onboarding wizard**
@@ -351,7 +368,7 @@ All data is stored in your WordPress database. Nirdeshio creates four custom tab
 
 == Upgrade Notice ==
 
-= 1.2.0 =
+= 1.3.0 =
 Security update: fixes unpublished and password-protected documentation being readable by visitors. Also adds better search, reports, restricted projects, versions, and optional AI answers.
 
 = 1.1.1 =
