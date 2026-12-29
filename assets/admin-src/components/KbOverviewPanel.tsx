@@ -122,7 +122,8 @@ function AttentionList( {
 				{ visible.map( ( item ) => (
 					<li key={ item.id }>
 						<a href={ item.edit_url }>
-							{ item.title || __( 'Untitled article', 'itsmanzur-docs' ) }
+							{ item.title ||
+								__( 'Untitled article', 'itsmanzur-docs' ) }
 						</a>
 						<span
 							className={ `itsdz-overview-reason itsdz-reason-${ item.reason }` }
@@ -157,7 +158,8 @@ function RecentList( { items }: { items: OverviewRecentItem[] } ) {
 				{ items.map( ( item ) => (
 					<li key={ item.id }>
 						<a href={ item.edit_url }>
-							{ item.title || __( 'Untitled article', 'itsmanzur-docs' ) }
+							{ item.title ||
+								__( 'Untitled article', 'itsmanzur-docs' ) }
 						</a>
 						<span className="itsdz-overview-time">
 							{ timeAgo( item.modified_gmt ) }
@@ -212,7 +214,9 @@ function OverviewEmptyState() {
 function OverviewErrorState() {
 	return (
 		<div className="itsdz-overview-empty">
-			<p>{ __( 'The overview could not be loaded.', 'itsmanzur-docs' ) }</p>
+			<p>
+				{ __( 'The overview could not be loaded.', 'itsmanzur-docs' ) }
+			</p>
 		</div>
 	);
 }
@@ -243,7 +247,10 @@ export function KbOverviewPanel( { kbId }: Props ) {
 			refetch();
 			setNotice( {
 				status: 'success',
-				message: __( 'Selected articles marked reviewed.', 'itsmanzur-docs' ),
+				message: __(
+					'Selected articles marked reviewed.',
+					'itsmanzur-docs'
+				),
 			} );
 		} catch ( err ) {
 			setNotice( {
@@ -251,7 +258,10 @@ export function KbOverviewPanel( { kbId }: Props ) {
 				message:
 					err instanceof Error
 						? err.message
-						: __( 'Marking articles reviewed failed.', 'itsmanzur-docs' ),
+						: __(
+								'Marking articles reviewed failed.',
+								'itsmanzur-docs'
+						  ),
 			} );
 		} finally {
 			setIsMarking( false );

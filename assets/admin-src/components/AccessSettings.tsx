@@ -112,7 +112,10 @@ export function ManagerRoles( {
 				} )
 			);
 		} catch ( error ) {
-			setNotice( { status: 'error', message: ( error as Error ).message } );
+			setNotice( {
+				status: 'error',
+				message: ( error as Error ).message,
+			} );
 		} finally {
 			setSaving( false );
 		}

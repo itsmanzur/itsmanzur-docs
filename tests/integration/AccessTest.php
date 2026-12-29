@@ -77,7 +77,12 @@ final class AccessTest extends \WP_UnitTestCase {
 			return rest_do_request( $request );
 		};
 		$query = static function ( $args ) {
-			return ( new \WP_Query( $args + array( 'post_status' => 'publish', 'fields' => 'ids' ) ) )->posts;
+			return ( new \WP_Query(
+				$args + array(
+					'post_status' => 'publish',
+					'fields'      => 'ids',
+				)
+			) )->posts;
 		};
 
 		return array(
@@ -88,8 +93,26 @@ final class AccessTest extends \WP_UnitTestCase {
 			'rest_article'  => 200 === $rest( '/wp/v2/itsdz_doc/' . $this->article_id )->get_status(),
 			'rest_projects' => array() !== $rest( '/wp/v2/itsdz_kb', array( 'include' => array( $this->kb_id ) ) )->get_data(),
 			'rest_articles' => array() !== $rest( '/wp/v2/itsdz_doc', array( 'include' => array( $this->article_id ) ) )->get_data(),
-			'site_search'   => in_array( $this->article_id, $query( array( 's' => 'Payroll', 'post_type' => 'any' ) ), true ),
-			'site_search_2' => in_array( $this->kb_id, $query( array( 's' => 'Staff', 'post_type' => 'any' ) ), true ),
+			'site_search'   => in_array(
+				$this->article_id,
+				$query(
+					array(
+						's'         => 'Payroll',
+						'post_type' => 'any',
+					)
+				),
+				true
+			),
+			'site_search_2' => in_array(
+				$this->kb_id,
+				$query(
+					array(
+						's'         => 'Staff',
+						'post_type' => 'any',
+					)
+				),
+				true
+			),
 			'oembed'        => 0 !== apply_filters( 'oembed_request_post_id', $this->article_id, '' ) && 0 !== apply_filters( 'oembed_request_post_id', $this->kb_id, '' ),
 			'shortcode'     => str_contains( do_shortcode( "[nirdeshio_docs_list kb_id={$this->kb_id}][nirdeshio_popular_docs kb_id={$this->kb_id}][nirdeshio_docs kb_id={$this->kb_id}]" ), 'Payroll' ),
 		);

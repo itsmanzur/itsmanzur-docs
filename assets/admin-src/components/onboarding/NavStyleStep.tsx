@@ -11,13 +11,19 @@ const STYLES: Array< {
 		value: 'accordion',
 		icon: 'dashicons-list-view',
 		label: __( 'Accordion', 'itsmanzur-docs' ),
-		help: __( 'Collapsible sections, current page filled in.', 'itsmanzur-docs' ),
+		help: __(
+			'Collapsible sections, current page filled in.',
+			'itsmanzur-docs'
+		),
 	},
 	{
 		value: 'rail',
 		icon: 'dashicons-align-left',
 		label: __( 'Rail', 'itsmanzur-docs' ),
-		help: __( 'Narrower, denser sidebar for large docs.', 'itsmanzur-docs' ),
+		help: __(
+			'Narrower, denser sidebar for large docs.',
+			'itsmanzur-docs'
+		),
 	},
 	{
 		value: 'tree',
@@ -38,7 +44,10 @@ type Props = {
 
 function MiniNav( { style }: { style: 'accordion' | 'rail' | 'tree' } ) {
 	return (
-		<div className={ `itsdz-onboarding-mini-nav is-${ style }` } aria-hidden="true">
+		<div
+			className={ `itsdz-onboarding-mini-nav is-${ style }` }
+			aria-hidden="true"
+		>
 			<span className="is-group" />
 			<span className="is-current" />
 			<span />
@@ -120,10 +129,18 @@ export function NavStyleStep( {
 					{ __( 'Back', 'itsmanzur-docs' ) }
 				</Button>
 				<div className="itsdz-onboarding-actions-end">
-					<Button variant="tertiary" onClick={ onSkip } disabled={ busy }>
+					<Button
+						variant="tertiary"
+						onClick={ onSkip }
+						disabled={ busy }
+					>
 						{ __( 'Skip remaining steps', 'itsmanzur-docs' ) }
 					</Button>
-					<Button variant="primary" onClick={ onNext } disabled={ busy }>
+					<Button
+						variant="primary"
+						onClick={ onNext }
+						disabled={ busy }
+					>
 						{ __( 'Continue', 'itsmanzur-docs' ) }
 					</Button>
 				</div>

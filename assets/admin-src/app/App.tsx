@@ -1,6 +1,13 @@
 import { Button, Notice, SelectControl, Spinner } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from '@wordpress/element';
+import {
+	lazy,
+	Suspense,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { api } from '../api';
 import { store } from '../store';
@@ -12,7 +19,10 @@ import { Reports } from '../components/Reports';
 import { Sections } from '../components/Sections';
 import { Settings } from '../components/Settings';
 import { SetupWizard } from '../components/SetupWizard';
-import { getOnboardingStatus, completeOnboardingStep } from '../components/onboarding/onboardingApi';
+import {
+	getOnboardingStatus,
+	completeOnboardingStep,
+} from '../components/onboarding/onboardingApi';
 
 const OnboardingWizard = lazy(
 	() =>
@@ -78,56 +88,62 @@ export function App() {
 
 	const selectedId = useRef( selectedProjectId );
 
-	const loadWorkspace = useCallback( async ( preferredId?: number ) => {
-		setLoading( true );
-		try {
-			const [ loadedProjects, onboarding ] = await Promise.all( [
-				api.listProjects(),
-				getOnboardingStatus().catch( () => null ),
-			] );
-			setProjects( loadedProjects );
-
-			if ( onboarding?.should_show || 'onboarding' === viewFromHash() ) {
-				setOnboardingOpen( true );
-			}
-
-			if ( loadedProjects.length ) {
-				const wanted = preferredId ?? selectedId.current;
-				const projectId = (
-					loadedProjects.find( ( { id } ) => id === wanted ) ??
-					loadedProjects[ 0 ]
-				).id;
-				selectedId.current = projectId;
-				selectProject( projectId );
-				const [ loadedArticles, sections ] = await Promise.all( [
-					api.listArticles( projectId ),
-					api.listSections(),
+	const loadWorkspace = useCallback(
+		async ( preferredId?: number ) => {
+			setLoading( true );
+			try {
+				const [ loadedProjects, onboarding ] = await Promise.all( [
+					api.listProjects(),
+					getOnboardingStatus().catch( () => null ),
 				] );
-				setArticles( loadedArticles );
-				setSections( sections );
+				setProjects( loadedProjects );
+
+				if (
+					onboarding?.should_show ||
+					'onboarding' === viewFromHash()
+				) {
+					setOnboardingOpen( true );
+				}
+
+				if ( loadedProjects.length ) {
+					const wanted = preferredId ?? selectedId.current;
+					const projectId = (
+						loadedProjects.find( ( { id } ) => id === wanted ) ??
+						loadedProjects[ 0 ]
+					).id;
+					selectedId.current = projectId;
+					selectProject( projectId );
+					const [ loadedArticles, sections ] = await Promise.all( [
+						api.listArticles( projectId ),
+						api.listSections(),
+					] );
+					setArticles( loadedArticles );
+					setSections( sections );
+				}
+			} catch ( error ) {
+				setNotice( {
+					status: 'error',
+					message:
+						error instanceof Error
+							? error.message
+							: __(
+									'Nirdeshio could not load the workspace.',
+									'itsmanzur-docs'
+							  ),
+				} );
+			} finally {
+				setLoading( false );
 			}
-		} catch ( error ) {
-			setNotice( {
-				status: 'error',
-				message:
-					error instanceof Error
-						? error.message
-						: __(
-								'Nirdeshio could not load the workspace.',
-								'itsmanzur-docs'
-						  ),
-			} );
-		} finally {
-			setLoading( false );
-		}
-	}, [
-		selectProject,
-		setArticles,
-		setLoading,
-		setNotice,
-		setProjects,
-		setSections,
-	] );
+		},
+		[
+			selectProject,
+			setArticles,
+			setLoading,
+			setNotice,
+			setProjects,
+			setSections,
+		]
+	);
 
 	useEffect( () => {
 		void loadWorkspace();
@@ -172,7 +188,9 @@ export function App() {
 				fallback={
 					<div className="itsdz-loading" role="status">
 						<Spinner />
-						<span>{ __( 'Loading setup…', 'itsmanzur-docs' ) }</span>
+						<span>
+							{ __( 'Loading setup…', 'itsmanzur-docs' ) }
+						</span>
 					</div>
 				}
 			>
@@ -214,17 +232,20 @@ export function App() {
 					<Button
 						variant="primary"
 						onClick={ () => {
-							void completeOnboardingStep( { restart: true } ).then(
-								() => {
-									setOnboardingOpen( true );
-									navigate( 'onboarding' );
-								}
-							);
+							void completeOnboardingStep( {
+								restart: true,
+							} ).then( () => {
+								setOnboardingOpen( true );
+								navigate( 'onboarding' );
+							} );
 						} }
 					>
 						{ __( 'Open setup wizard', 'itsmanzur-docs' ) }
 					</Button>
-					<Button variant="secondary" onClick={ () => navigate( 'wizard' ) }>
+					<Button
+						variant="secondary"
+						onClick={ () => navigate( 'wizard' ) }
+					>
 						{ __( 'Create a project', 'itsmanzur-docs' ) }
 					</Button>
 				</div>
@@ -275,7 +296,10 @@ export function App() {
 			<div className="itsdz-workspace">
 				<nav
 					className="itsdz-app-nav"
-					aria-label={ __( 'Nirdeshio navigation', 'itsmanzur-docs' ) }
+					aria-label={ __(
+						'Nirdeshio navigation',
+						'itsmanzur-docs'
+					) }
 				>
 					{ (
 						[
@@ -361,7 +385,9 @@ export function App() {
 							key={ selectedProject.id }
 							project={ selectedProject }
 							onRerunWizard={ async () => {
-								await completeOnboardingStep( { restart: true } );
+								await completeOnboardingStep( {
+									restart: true,
+								} );
 								setOnboardingOpen( true );
 								navigate( 'onboarding' );
 							} }

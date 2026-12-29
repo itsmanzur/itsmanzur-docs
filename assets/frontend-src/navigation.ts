@@ -117,7 +117,8 @@ export function initNavigation( root: HTMLElement ) {
 		}
 
 		const label =
-			markdownButton.textContent ?? __( 'Copy as Markdown', 'itsmanzur-docs' );
+			markdownButton.textContent ??
+			__( 'Copy as Markdown', 'itsmanzur-docs' );
 
 		try {
 			// Loaded on demand so the converter stays out of the initial bundle.

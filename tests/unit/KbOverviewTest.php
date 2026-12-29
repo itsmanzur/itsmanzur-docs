@@ -150,8 +150,9 @@ final class KbOverviewTest extends TestCase {
 	/**
 	 * Build an article-shaped test object.
 	 *
-	 * @param int    $post_id Article ID.
-	 * @param string $status  Post status.
+	 * @param int    $post_id  Article ID.
+	 * @param string $status   Post status.
+	 * @param string $modified Last change in GMT.
 	 * @return object
 	 */
 	private function article( $post_id, $status, $modified = '2025-01-01 00:00:00' ) {

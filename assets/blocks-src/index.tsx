@@ -14,7 +14,11 @@ import {
 	TextareaControl,
 	ToggleControl,
 } from '@wordpress/components';
-import { RichText, useBlockProps, InspectorControls } from '@wordpress/block-editor';
+import {
+	RichText,
+	useBlockProps,
+	InspectorControls,
+} from '@wordpress/block-editor';
 import { registerBlockType, type BlockConfiguration } from '@wordpress/blocks';
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -80,8 +84,13 @@ const CALLOUT_VARIANTS = [
  * Load the available knowledge bases once per editor session.
  */
 function useKnowledgeBases() {
-	const [ options, setOptions ] = useState< { label: string; value: string }[] >( [
-		{ label: __( 'Select a knowledge base…', 'itsmanzur-docs' ), value: '0' },
+	const [ options, setOptions ] = useState<
+		{ label: string; value: string }[]
+	>( [
+		{
+			label: __( 'Select a knowledge base…', 'itsmanzur-docs' ),
+			value: '0',
+		},
 	] );
 
 	useEffect( () => {
@@ -93,7 +102,13 @@ function useKnowledgeBases() {
 					return;
 				}
 				setOptions( [
-					{ label: __( 'Select a knowledge base…', 'itsmanzur-docs' ), value: '0' },
+					{
+						label: __(
+							'Select a knowledge base…',
+							'itsmanzur-docs'
+						),
+						value: '0',
+					},
 					...items.map( ( kb ) => ( {
 						label: kb.title || __( '(untitled)', 'itsmanzur-docs' ),
 						value: String( kb.id ),
@@ -114,38 +129,57 @@ function useKnowledgeBases() {
 }
 
 registerBlockType( searchMetadata as unknown as BlockMetadata, {
-	edit: ( { attributes, setAttributes }: any ) => {
+	edit: function Edit( { attributes, setAttributes }: any ) {
 		const kbOptions = useKnowledgeBases();
 
 		return (
 			<>
 				<InspectorControls>
-					<PanelBody title={ __( 'Search settings', 'itsmanzur-docs' ) }>
+					<PanelBody
+						title={ __( 'Search settings', 'itsmanzur-docs' ) }
+					>
 						<SelectControl
 							label={ __( 'Knowledge base', 'itsmanzur-docs' ) }
 							value={ String( attributes.kb_id ) }
 							options={ kbOptions }
-							onChange={ ( value: string ) => setAttributes( { kb_id: Number( value ) } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { kb_id: Number( value ) } )
+							}
 						/>
 						<TextControl
 							label={ __( 'Placeholder', 'itsmanzur-docs' ) }
 							value={ attributes.placeholder }
-							onChange={ ( value: string ) => setAttributes( { placeholder: value } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { placeholder: value } )
+							}
 						/>
 						<TextControl
 							label={ __( 'Button text', 'itsmanzur-docs' ) }
 							value={ attributes.button_text }
-							onChange={ ( value: string ) => setAttributes( { button_text: value } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { button_text: value } )
+							}
 						/>
 					</PanelBody>
 				</InspectorControls>
 				<div { ...useBlockProps() }>
-					<div className="itsdz-editor-preview" style={ previewStyle }>
-						<strong>{ __( 'Nirdeshio Search', 'itsmanzur-docs' ) }</strong>
+					<div
+						className="itsdz-editor-preview"
+						style={ previewStyle }
+					>
+						<strong>
+							{ __( 'Nirdeshio Search', 'itsmanzur-docs' ) }
+						</strong>
 						<p>
 							{ attributes.kb_id
-								? __( 'A documentation search box renders here.', 'itsmanzur-docs' )
-								: __( 'Choose a knowledge base in the block sidebar.', 'itsmanzur-docs' ) }
+								? __(
+										'A documentation search box renders here.',
+										'itsmanzur-docs'
+								  )
+								: __(
+										'Choose a knowledge base in the block sidebar.',
+										'itsmanzur-docs'
+								  ) }
 						</p>
 					</div>
 				</div>
@@ -155,41 +189,72 @@ registerBlockType( searchMetadata as unknown as BlockMetadata, {
 } );
 
 registerBlockType( docsListMetadata as unknown as BlockMetadata, {
-	edit: ( { attributes, setAttributes }: any ) => {
+	edit: function Edit( { attributes, setAttributes }: any ) {
 		const kbOptions = useKnowledgeBases();
 
 		return (
 			<>
 				<InspectorControls>
-					<PanelBody title={ __( 'Article list settings', 'itsmanzur-docs' ) }>
+					<PanelBody
+						title={ __(
+							'Article list settings',
+							'itsmanzur-docs'
+						) }
+					>
 						<SelectControl
 							label={ __( 'Knowledge base', 'itsmanzur-docs' ) }
 							value={ String( attributes.kb_id ) }
 							options={ kbOptions }
-							onChange={ ( value: string ) => setAttributes( { kb_id: Number( value ) } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { kb_id: Number( value ) } )
+							}
 						/>
 						<TextControl
 							type="number"
-							label={ __( 'Number of articles', 'itsmanzur-docs' ) }
+							label={ __(
+								'Number of articles',
+								'itsmanzur-docs'
+							) }
 							value={ String( attributes.limit ) }
 							onChange={ ( value: string ) =>
-								setAttributes( { limit: Math.max( 1, Math.min( 50, Number( value ) || 5 ) ) } )
+								setAttributes( {
+									limit: Math.max(
+										1,
+										Math.min( 50, Number( value ) || 5 )
+									),
+								} )
 							}
 						/>
 						<ToggleControl
-							label={ __( 'Show section name', 'itsmanzur-docs' ) }
+							label={ __(
+								'Show section name',
+								'itsmanzur-docs'
+							) }
 							checked={ !! attributes.show_section }
-							onChange={ ( value: boolean ) => setAttributes( { show_section: value } ) }
+							onChange={ ( value: boolean ) =>
+								setAttributes( { show_section: value } )
+							}
 						/>
 					</PanelBody>
 				</InspectorControls>
 				<div { ...useBlockProps() }>
-					<div className="itsdz-editor-preview" style={ previewStyle }>
-						<strong>{ __( 'Nirdeshio Article List', 'itsmanzur-docs' ) }</strong>
+					<div
+						className="itsdz-editor-preview"
+						style={ previewStyle }
+					>
+						<strong>
+							{ __( 'Nirdeshio Article List', 'itsmanzur-docs' ) }
+						</strong>
 						<p>
 							{ attributes.kb_id
-								? __( 'The newest articles render here.', 'itsmanzur-docs' )
-								: __( 'Choose a knowledge base in the block sidebar.', 'itsmanzur-docs' ) }
+								? __(
+										'The newest articles render here.',
+										'itsmanzur-docs'
+								  )
+								: __(
+										'Choose a knowledge base in the block sidebar.',
+										'itsmanzur-docs'
+								  ) }
 						</p>
 					</div>
 				</div>
@@ -199,56 +264,102 @@ registerBlockType( docsListMetadata as unknown as BlockMetadata, {
 } );
 
 registerBlockType( popularMetadata as unknown as BlockMetadata, {
-	edit: ( { attributes, setAttributes }: any ) => {
+	edit: function Edit( { attributes, setAttributes }: any ) {
 		const kbOptions = useKnowledgeBases();
 
 		return (
 			<>
 				<InspectorControls>
-					<PanelBody title={ __( 'Ranking settings', 'itsmanzur-docs' ) }>
+					<PanelBody
+						title={ __( 'Ranking settings', 'itsmanzur-docs' ) }
+					>
 						<SelectControl
 							label={ __( 'Knowledge base', 'itsmanzur-docs' ) }
 							value={ String( attributes.kb_id ) }
 							options={ kbOptions }
-							onChange={ ( value: string ) => setAttributes( { kb_id: Number( value ) } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { kb_id: Number( value ) } )
+							}
 						/>
 						<SelectControl
 							label={ __( 'Order by', 'itsmanzur-docs' ) }
 							value={ attributes.order }
 							options={ [
-								{ label: __( 'Most viewed', 'itsmanzur-docs' ), value: 'popular' },
-								{ label: __( 'Most recent', 'itsmanzur-docs' ), value: 'recent' },
+								{
+									label: __(
+										'Most viewed',
+										'itsmanzur-docs'
+									),
+									value: 'popular',
+								},
+								{
+									label: __(
+										'Most recent',
+										'itsmanzur-docs'
+									),
+									value: 'recent',
+								},
 							] }
-							onChange={ ( value: string ) => setAttributes( { order: value } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { order: value } )
+							}
 						/>
 						<TextControl
 							type="number"
-							label={ __( 'Number of articles', 'itsmanzur-docs' ) }
+							label={ __(
+								'Number of articles',
+								'itsmanzur-docs'
+							) }
 							value={ String( attributes.limit ) }
 							onChange={ ( value: string ) =>
-								setAttributes( { limit: Math.max( 1, Math.min( 50, Number( value ) || 5 ) ) } )
+								setAttributes( {
+									limit: Math.max(
+										1,
+										Math.min( 50, Number( value ) || 5 )
+									),
+								} )
 							}
 						/>
 						{ attributes.order === 'popular' && (
 							<ToggleControl
-								label={ __( 'Show view counts', 'itsmanzur-docs' ) }
+								label={ __(
+									'Show view counts',
+									'itsmanzur-docs'
+								) }
 								checked={ !! attributes.show_views }
-								onChange={ ( value: boolean ) => setAttributes( { show_views: value } ) }
+								onChange={ ( value: boolean ) =>
+									setAttributes( { show_views: value } )
+								}
 							/>
 						) }
 					</PanelBody>
 				</InspectorControls>
 				<div { ...useBlockProps() }>
-					<div className="itsdz-editor-preview" style={ previewStyle }>
+					<div
+						className="itsdz-editor-preview"
+						style={ previewStyle }
+					>
 						<strong>
 							{ attributes.order === 'recent'
-								? __( 'Nirdeshio Recent Articles', 'itsmanzur-docs' )
-								: __( 'Nirdeshio Popular Articles', 'itsmanzur-docs' ) }
+								? __(
+										'Nirdeshio Recent Articles',
+										'itsmanzur-docs'
+								  )
+								: __(
+										'Nirdeshio Popular Articles',
+										'itsmanzur-docs'
+								  ) }
 						</strong>
 						<p>
 							{ attributes.kb_id
-								? __( 'The ranked article list renders here.', 'itsmanzur-docs' )
-								: __( 'Choose a knowledge base in the block sidebar.', 'itsmanzur-docs' ) }
+								? __(
+										'The ranked article list renders here.',
+										'itsmanzur-docs'
+								  )
+								: __(
+										'Choose a knowledge base in the block sidebar.',
+										'itsmanzur-docs'
+								  ) }
 						</p>
 					</div>
 				</div>
@@ -258,11 +369,15 @@ registerBlockType( popularMetadata as unknown as BlockMetadata, {
 } );
 
 registerBlockType( faqMetadata as unknown as BlockMetadata, {
-	edit: ( { attributes, setAttributes }: any ) => {
-		const items: FaqItem[] = Array.isArray( attributes.items ) ? attributes.items : [];
+	edit: function Edit( { attributes, setAttributes }: any ) {
+		const items: FaqItem[] = Array.isArray( attributes.items )
+			? attributes.items
+			: [];
 
 		const updateItem = ( index: number, patch: Partial< FaqItem > ) => {
-			const next = items.map( ( item, i ) => ( i === index ? { ...item, ...patch } : item ) );
+			const next = items.map( ( item, i ) =>
+				i === index ? { ...item, ...patch } : item
+			);
 			setAttributes( { items: next } );
 		};
 
@@ -273,16 +388,23 @@ registerBlockType( faqMetadata as unknown as BlockMetadata, {
 						<TextControl
 							label={ __( 'Heading', 'itsmanzur-docs' ) }
 							value={ attributes.heading }
-							onChange={ ( value: string ) => setAttributes( { heading: value } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { heading: value } )
+							}
 						/>
 						<ToggleControl
-							label={ __( 'Add FAQ structured data', 'itsmanzur-docs' ) }
+							label={ __(
+								'Add FAQ structured data',
+								'itsmanzur-docs'
+							) }
 							help={ __(
 								'Outputs FAQPage schema so questions can appear directly in search results.',
 								'itsmanzur-docs'
 							) }
 							checked={ !! attributes.schema }
-							onChange={ ( value: boolean ) => setAttributes( { schema: value } ) }
+							onChange={ ( value: boolean ) =>
+								setAttributes( { schema: value } )
+							}
 						/>
 					</PanelBody>
 				</InspectorControls>
@@ -290,38 +412,61 @@ registerBlockType( faqMetadata as unknown as BlockMetadata, {
 					<div className="itsdz-faq-editor">
 						{ items.length === 0 && (
 							<p className="itsdz-faq-editor-empty">
-								{ __( 'No questions yet. Add your first one below.', 'itsmanzur-docs' ) }
+								{ __(
+									'No questions yet. Add your first one below.',
+									'itsmanzur-docs'
+								) }
 							</p>
 						) }
 						{ items.map( ( item, index ) => (
 							// eslint-disable-next-line react/no-array-index-key
-							<div className="itsdz-faq-editor-item" style={ faqItemStyle } key={ index }>
+							<div
+								className="itsdz-faq-editor-item"
+								style={ faqItemStyle }
+								key={ index }
+							>
 								<TextControl
 									label={ __( 'Question', 'itsmanzur-docs' ) }
 									value={ item.question }
-									onChange={ ( value: string ) => updateItem( index, { question: value } ) }
+									onChange={ ( value: string ) =>
+										updateItem( index, { question: value } )
+									}
 								/>
 								<TextareaControl
 									label={ __( 'Answer', 'itsmanzur-docs' ) }
 									value={ item.answer }
 									rows={ 3 }
-									onChange={ ( value: string ) => updateItem( index, { answer: value } ) }
+									onChange={ ( value: string ) =>
+										updateItem( index, { answer: value } )
+									}
 								/>
 								<Button
 									variant="tertiary"
 									isDestructive
 									onClick={ () =>
-										setAttributes( { items: items.filter( ( _, i ) => i !== index ) } )
+										setAttributes( {
+											items: items.filter(
+												( _, i ) => i !== index
+											),
+										} )
 									}
 								>
-									{ __( 'Remove question', 'itsmanzur-docs' ) }
+									{ __(
+										'Remove question',
+										'itsmanzur-docs'
+									) }
 								</Button>
 							</div>
 						) ) }
 						<Button
 							variant="secondary"
 							onClick={ () =>
-								setAttributes( { items: [ ...items, { question: '', answer: '' } ] } )
+								setAttributes( {
+									items: [
+										...items,
+										{ question: '', answer: '' },
+									],
+								} )
 							}
 						>
 							{ __( 'Add question', 'itsmanzur-docs' ) }
@@ -334,26 +479,40 @@ registerBlockType( faqMetadata as unknown as BlockMetadata, {
 } );
 
 registerBlockType( glossaryMetadata as unknown as BlockMetadata, {
-	edit: ( { attributes, setAttributes }: any ) => {
+	edit: function Edit( { attributes, setAttributes }: any ) {
 		return (
 			<>
 				<InspectorControls>
-					<PanelBody title={ __( 'Glossary settings', 'itsmanzur-docs' ) }>
+					<PanelBody
+						title={ __( 'Glossary settings', 'itsmanzur-docs' ) }
+					>
 						<TextControl
 							label={ __( 'Heading', 'itsmanzur-docs' ) }
 							value={ attributes.heading }
-							onChange={ ( value: string ) => setAttributes( { heading: value } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { heading: value } )
+							}
 						/>
 						<ToggleControl
-							label={ __( 'Show alternative spellings', 'itsmanzur-docs' ) }
+							label={ __(
+								'Show alternative spellings',
+								'itsmanzur-docs'
+							) }
 							checked={ !! attributes.show_aliases }
-							onChange={ ( value: boolean ) => setAttributes( { show_aliases: value } ) }
+							onChange={ ( value: boolean ) =>
+								setAttributes( { show_aliases: value } )
+							}
 						/>
 					</PanelBody>
 				</InspectorControls>
 				<div { ...useBlockProps() }>
-					<div className="itsdz-editor-preview" style={ previewStyle }>
-						<strong>{ __( 'Nirdeshio Glossary', 'itsmanzur-docs' ) }</strong>
+					<div
+						className="itsdz-editor-preview"
+						style={ previewStyle }
+					>
+						<strong>
+							{ __( 'Nirdeshio Glossary', 'itsmanzur-docs' ) }
+						</strong>
 						<p>
 							{ __(
 								'Every glossary term and its definition renders here, sorted alphabetically.',
@@ -368,14 +527,18 @@ registerBlockType( glossaryMetadata as unknown as BlockMetadata, {
 } );
 
 registerBlockType( calloutMetadata as unknown as BlockMetadata, {
-	edit: ( { attributes, setAttributes }: any ) => {
+	edit: function Edit( { attributes, setAttributes }: any ) {
 		const variant =
-			CALLOUT_VARIANTS.find( ( item ) => item.value === attributes.variant ) ?? CALLOUT_VARIANTS[ 0 ];
+			CALLOUT_VARIANTS.find(
+				( item ) => item.value === attributes.variant
+			) ?? CALLOUT_VARIANTS[ 0 ];
 
 		return (
 			<>
 				<InspectorControls>
-					<PanelBody title={ __( 'Callout settings', 'itsmanzur-docs' ) }>
+					<PanelBody
+						title={ __( 'Callout settings', 'itsmanzur-docs' ) }
+					>
 						<SelectControl
 							label={ __( 'Type', 'itsmanzur-docs' ) }
 							value={ variant.value }
@@ -383,7 +546,9 @@ registerBlockType( calloutMetadata as unknown as BlockMetadata, {
 								label: `${ item.icon } ${ item.label }`,
 								value: item.value,
 							} ) ) }
-							onChange={ ( value: string ) => setAttributes( { variant: value } ) }
+							onChange={ ( value: string ) =>
+								setAttributes( { variant: value } )
+							}
 						/>
 					</PanelBody>
 				</InspectorControls>
@@ -394,13 +559,27 @@ registerBlockType( calloutMetadata as unknown as BlockMetadata, {
 				 * preview can never drift from what visitors actually see,
 				 * because it is the same CSS.
 				 */ }
-				<div { ...useBlockProps( { className: `itsdz-callout itsdz-callout-${ variant.value }` } ) }>
+				<div
+					{ ...useBlockProps( {
+						className: `itsdz-callout itsdz-callout-${ variant.value }`,
+					} ) }
+				>
 					<RichText
 						tagName="p"
 						value={ attributes.content }
-						onChange={ ( value: string ) => setAttributes( { content: value } ) }
-						placeholder={ __( 'Write your note here…', 'itsmanzur-docs' ) }
-						allowedFormats={ [ 'core/bold', 'core/italic', 'core/link', 'core/code' ] }
+						onChange={ ( value: string ) =>
+							setAttributes( { content: value } )
+						}
+						placeholder={ __(
+							'Write your note here…',
+							'itsmanzur-docs'
+						) }
+						allowedFormats={ [
+							'core/bold',
+							'core/italic',
+							'core/link',
+							'core/code',
+						] }
 					/>
 				</div>
 			</>

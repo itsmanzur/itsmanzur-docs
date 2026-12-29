@@ -94,7 +94,10 @@ function SortableArticle( {
 				className="itsdz-tree-check"
 				checked={ checked }
 				onChange={ ( event ) => onCheck( event.target.checked ) }
-				aria-label={ __( 'Select article for bulk action', 'itsmanzur-docs' ) }
+				aria-label={ __(
+					'Select article for bulk action',
+					'itsmanzur-docs'
+				) }
 			/>
 			<button
 				type="button"
@@ -107,7 +110,8 @@ function SortableArticle( {
 			</button>
 			<a className="itsdz-tree-select" href={ editUrl( article.id ) }>
 				<strong>
-					{ article.title || __( 'Untitled article', 'itsmanzur-docs' ) }
+					{ article.title ||
+						__( 'Untitled article', 'itsmanzur-docs' ) }
 					{ !! viewCount && (
 						<span
 							className="itsdz-view-badge"
@@ -309,7 +313,10 @@ export function DocsManager( { project }: ManagerProps ) {
 		try {
 			const duplicate = await api.createArticle( {
 				kb_id: project.id,
-				title: `${ article.title } ${ __( '(Copy)', 'itsmanzur-docs' ) }`,
+				title: `${ article.title } ${ __(
+					'(Copy)',
+					'itsmanzur-docs'
+				) }`,
 				content: article.content,
 				status: 'draft',
 				menu_order: articles.length,
@@ -427,7 +434,10 @@ export function DocsManager( { project }: ManagerProps ) {
 				message:
 					status === 'publish'
 						? __( 'Selected articles published.', 'itsmanzur-docs' )
-						: __( 'Selected articles set to draft.', 'itsmanzur-docs' ),
+						: __(
+								'Selected articles set to draft.',
+								'itsmanzur-docs'
+						  ),
 			} );
 		} catch ( error ) {
 			setNotice( {
@@ -493,7 +503,10 @@ export function DocsManager( { project }: ManagerProps ) {
 		if (
 			// eslint-disable-next-line no-alert
 			! window.confirm(
-				__( 'Are you sure you want to delete this article?', 'itsmanzur-docs' )
+				__(
+					'Are you sure you want to delete this article?',
+					'itsmanzur-docs'
+				)
 			)
 		) {
 			return;
@@ -585,7 +598,10 @@ export function DocsManager( { project }: ManagerProps ) {
 					</div>
 					<div className="itsdz-tree-search-bar">
 						<TextControl
-							placeholder={ __( 'Search tree…', 'itsmanzur-docs' ) }
+							placeholder={ __(
+								'Search tree…',
+								'itsmanzur-docs'
+							) }
 							value={ treeSearch }
 							onChange={ setTreeSearch }
 						/>
@@ -593,7 +609,10 @@ export function DocsManager( { project }: ManagerProps ) {
 					<div
 						className="itsdz-section-summary"
 						role="group"
-						aria-label={ __( 'Filter by section', 'itsmanzur-docs' ) }
+						aria-label={ __(
+							'Filter by section',
+							'itsmanzur-docs'
+						) }
 					>
 						<button
 							type="button"
@@ -628,14 +647,20 @@ export function DocsManager( { project }: ManagerProps ) {
 					{ selectedForBulk.length > 0 && (
 						<div className="itsdz-bulk-actions" role="group">
 							<SelectControl
-								label={ __( 'Move selected to', 'itsmanzur-docs' ) }
+								label={ __(
+									'Move selected to',
+									'itsmanzur-docs'
+								) }
 								value={ String( bulkSectionId ) }
 								onChange={ ( value ) =>
 									setBulkSectionId( Number( value ) )
 								}
 								options={ [
 									{
-										label: __( 'Unsectioned', 'itsmanzur-docs' ),
+										label: __(
+											'Unsectioned',
+											'itsmanzur-docs'
+										),
 										value: '0',
 									},
 									...sections.map( ( section ) => ( {

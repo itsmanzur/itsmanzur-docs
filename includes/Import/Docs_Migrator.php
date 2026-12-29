@@ -243,11 +243,15 @@ final class Docs_Migrator {
 			$paths = array();
 
 			foreach ( $this->post_terms['doc_category'][ $post_id ] ?? array() as $category_id ) {
-				$path = array();
+				$path  = array();
+				$id    = $category_id;
+				$depth = 0;
 
-				// The count check stops at a broken parent loop.
-				for ( $id = $category_id; isset( $categories[ $id ] ) && count( $path ) < 20; $id = (int) $categories[ $id ]->parent ) {
+				// The depth check stops at a broken parent loop.
+				while ( isset( $categories[ $id ] ) && $depth < 20 ) {
 					array_unshift( $path, $categories[ $id ]->name );
+					$id = (int) $categories[ $id ]->parent;
+					++$depth;
 				}
 
 				if ( $path ) {
@@ -317,11 +321,11 @@ final class Docs_Migrator {
 	 * A post with children becomes a section. Its own text, if any, becomes the
 	 * first article there, so nothing written is lost.
 	 *
-	 * @param int                  $post_id  Source post ID.
-	 * @param string[]             $path     Section path of the parent.
-	 * @param array<int, int[]>    $children Child IDs by parent.
-	 * @param string               $project  Project key.
-	 * @param string               $title    Project title.
+	 * @param int               $post_id  Source post ID.
+	 * @param string[]          $path     Section path of the parent.
+	 * @param array<int, int[]> $children Child IDs by parent.
+	 * @param string            $project  Project key.
+	 * @param string            $title    Project title.
 	 * @return void
 	 */
 	private function plan_node( $post_id, $path, $children, $project, $title ) {
@@ -428,8 +432,8 @@ final class Docs_Migrator {
 	 * @return bool
 	 */
 	private function copy_article( $source_id, $kb_id, $position, $section_ids ) {
-		$source = get_post( $source_id );
-		$copy   = array(
+		$source  = get_post( $source_id );
+		$copy    = array(
 			'menu_order'    => $position,
 			'meta_input'    => array(
 				'_itsdz_kb_id'    => $kb_id,

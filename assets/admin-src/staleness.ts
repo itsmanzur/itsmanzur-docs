@@ -24,8 +24,11 @@ export interface Staleness {
  * Prefers the explicit "last reviewed" date. Articles that have never been
  * reviewed fall back to their last-modified date, so the badge still says
  * something useful on content created before reviews were tracked.
+ * @param article
  */
-export function getStaleness( article: Pick< Article, 'last_reviewed' | 'modified' > ): Staleness | null {
+export function getStaleness(
+	article: Pick< Article, 'last_reviewed' | 'modified' >
+): Staleness | null {
 	const reviewed = article.last_reviewed
 		? Date.parse( `${ article.last_reviewed }T00:00:00Z` )
 		: NaN;
@@ -38,14 +41,22 @@ export function getStaleness( article: Pick< Article, 'last_reviewed' | 'modifie
 		return null;
 	}
 
-	const days = Math.max( 0, Math.floor( ( Date.now() - reference ) / DAY_IN_MS ) );
+	const days = Math.max(
+		0,
+		Math.floor( ( Date.now() - reference ) / DAY_IN_MS )
+	);
 	const isStale = days >= STALE_AFTER_DAYS;
 
 	let label: string;
 	if ( inferred ) {
 		label = sprintf(
 			/* translators: %d: number of days since the article was last edited. */
-			_n( 'Not reviewed — edited %d day ago', 'Not reviewed — edited %d days ago', days, 'itsmanzur-docs' ),
+			_n(
+				'Not reviewed — edited %d day ago',
+				'Not reviewed — edited %d days ago',
+				days,
+				'itsmanzur-docs'
+			),
 			days
 		);
 	} else if ( days === 0 ) {
@@ -53,7 +64,12 @@ export function getStaleness( article: Pick< Article, 'last_reviewed' | 'modifie
 	} else {
 		label = sprintf(
 			/* translators: %d: number of days since the article was last reviewed. */
-			_n( 'Reviewed %d day ago', 'Reviewed %d days ago', days, 'itsmanzur-docs' ),
+			_n(
+				'Reviewed %d day ago',
+				'Reviewed %d days ago',
+				days,
+				'itsmanzur-docs'
+			),
 			days
 		);
 	}

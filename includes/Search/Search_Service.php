@@ -301,7 +301,7 @@ final class Search_Service {
 			return array();
 		}
 
-		$expression             = '+' . implode( '* +', $required ) . '*';
+		$expression            = '+' . implode( '* +', $required ) . '*';
 		list( $score, $title ) = $this->title_score( $required );
 
 		// The MATCH score is only sorted by, never calculated with: InnoDB returns

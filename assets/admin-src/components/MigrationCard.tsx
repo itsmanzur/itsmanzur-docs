@@ -35,7 +35,10 @@ export function MigrationCard() {
 				),
 			} );
 		} catch ( error ) {
-			setNotice( { status: 'error', message: ( error as Error ).message } );
+			setNotice( {
+				status: 'error',
+				message: ( error as Error ).message,
+			} );
 		} finally {
 			setRunning( false );
 		}

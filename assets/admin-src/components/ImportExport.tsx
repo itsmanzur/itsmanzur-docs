@@ -71,7 +71,10 @@ export function ImportExport( { project }: { project: Project } ) {
 			await api.downloadExport( project.id );
 			setNotice( {
 				status: 'success',
-				message: __( 'Export downloaded successfully.', 'itsmanzur-docs' ),
+				message: __(
+					'Export downloaded successfully.',
+					'itsmanzur-docs'
+				),
 			} );
 		} catch ( error ) {
 			setNotice( {
@@ -94,7 +97,10 @@ export function ImportExport( { project }: { project: Project } ) {
 			};
 			if ( ! Array.isArray( payload.articles ) ) {
 				throw new Error(
-					__( 'This is not a valid Nirdeshio export file.', 'itsmanzur-docs' )
+					__(
+						'This is not a valid Nirdeshio export file.',
+						'itsmanzur-docs'
+					)
 				);
 			}
 			const result = await api.importArticles(
@@ -201,8 +207,18 @@ export function ImportExport( { project }: { project: Project } ) {
 		<div className="itsdz-transfer-container">
 			<div className="itsdz-settings-header">
 				<div>
-					<h1>{ __( 'Import & Export Documentation', 'itsmanzur-docs' ) }</h1>
-					<p>{ __( 'Backup your documentation project or restore content from a JSON export.', 'itsmanzur-docs' ) }</p>
+					<h1>
+						{ __(
+							'Import & Export Documentation',
+							'itsmanzur-docs'
+						) }
+					</h1>
+					<p>
+						{ __(
+							'Backup your documentation project or restore content from a JSON export.',
+							'itsmanzur-docs'
+						) }
+					</p>
 				</div>
 			</div>
 
@@ -210,8 +226,16 @@ export function ImportExport( { project }: { project: Project } ) {
 				<Card className="itsdz-settings-card">
 					<CardBody>
 						<div className="itsdz-settings-card-header">
-							<span className="dashicons dashicons-download" aria-hidden="true" />
-							<h2>{ __( 'Export Documentation', 'itsmanzur-docs' ) }</h2>
+							<span
+								className="dashicons dashicons-download"
+								aria-hidden="true"
+							/>
+							<h2>
+								{ __(
+									'Export Documentation',
+									'itsmanzur-docs'
+								) }
+							</h2>
 						</div>
 						<p className="itsdz-transfer-desc">
 							{ __(
@@ -226,8 +250,15 @@ export function ImportExport( { project }: { project: Project } ) {
 								disabled={ busy }
 							>
 								{ busy && <Spinner /> }{ ' ' }
-								<span className="dashicons dashicons-download" aria-hidden="true" style={ { marginInlineEnd: '6px' } } />
-								{ __( 'Download JSON Backup', 'itsmanzur-docs' ) }
+								<span
+									className="dashicons dashicons-download"
+									aria-hidden="true"
+									style={ { marginInlineEnd: '6px' } }
+								/>
+								{ __(
+									'Download JSON Backup',
+									'itsmanzur-docs'
+								) }
 							</Button>
 						</div>
 					</CardBody>
@@ -236,8 +267,16 @@ export function ImportExport( { project }: { project: Project } ) {
 				<Card className="itsdz-settings-card">
 					<CardBody>
 						<div className="itsdz-settings-card-header">
-							<span className="dashicons dashicons-upload" aria-hidden="true" />
-							<h2>{ __( 'Import Documentation', 'itsmanzur-docs' ) }</h2>
+							<span
+								className="dashicons dashicons-upload"
+								aria-hidden="true"
+							/>
+							<h2>
+								{ __(
+									'Import Documentation',
+									'itsmanzur-docs'
+								) }
+							</h2>
 						</div>
 						<p className="itsdz-transfer-desc">
 							{ __(
@@ -250,11 +289,18 @@ export function ImportExport( { project }: { project: Project } ) {
 								className="itsdz-file-button"
 								htmlFor="itsdz-import-file"
 							>
-								<span className="dashicons dashicons-upload" aria-hidden="true" style={ { marginInlineEnd: '6px' } } />
+								<span
+									className="dashicons dashicons-upload"
+									aria-hidden="true"
+									style={ { marginInlineEnd: '6px' } }
+								/>
 								<span>
 									{ busy
 										? __( 'Importing…', 'itsmanzur-docs' )
-										: __( 'Choose JSON File', 'itsmanzur-docs' ) }
+										: __(
+												'Choose JSON File',
+												'itsmanzur-docs'
+										  ) }
 								</span>
 								<input
 									id="itsdz-import-file"
@@ -276,8 +322,13 @@ export function ImportExport( { project }: { project: Project } ) {
 				<Card className="itsdz-settings-card">
 					<CardBody>
 						<div className="itsdz-settings-card-header">
-							<span className="dashicons dashicons-media-text" aria-hidden="true" />
-							<h2>{ __( 'Import Markdown', 'itsmanzur-docs' ) }</h2>
+							<span
+								className="dashicons dashicons-media-text"
+								aria-hidden="true"
+							/>
+							<h2>
+								{ __( 'Import Markdown', 'itsmanzur-docs' ) }
+							</h2>
 						</div>
 						<p className="itsdz-transfer-desc">
 							{ __(
@@ -293,7 +344,10 @@ export function ImportExport( { project }: { project: Project } ) {
 								<span>
 									{ busy
 										? __( 'Importing…', 'itsmanzur-docs' )
-										: __( 'Choose files', 'itsmanzur-docs' ) }
+										: __(
+												'Choose files',
+												'itsmanzur-docs'
+										  ) }
 								</span>
 								<input
 									id="itsdz-import-markdown"
@@ -319,7 +373,10 @@ export function ImportExport( { project }: { project: Project } ) {
 								<span>
 									{ busy
 										? __( 'Importing…', 'itsmanzur-docs' )
-										: __( 'Choose a folder', 'itsmanzur-docs' ) }
+										: __(
+												'Choose a folder',
+												'itsmanzur-docs'
+										  ) }
 								</span>
 								<input
 									id="itsdz-import-folder"

@@ -106,9 +106,12 @@ function initCodeCopy( container: HTMLElement ) {
 
 /**
  * Reading Progress Bar — shows scroll progress as a thin gradient bar at top.
+ * @param container
  */
 function initReadingProgress( container: HTMLElement ) {
-	const content = container.querySelector< HTMLElement >( '[data-itsdz-content]' );
+	const content = container.querySelector< HTMLElement >(
+		'[data-itsdz-content]'
+	);
 	if ( ! content ) {
 		return;
 	}
@@ -141,14 +144,19 @@ function initReadingProgress( container: HTMLElement ) {
 /**
  * Search Highlight — highlights query words in article content when
  * the page was reached via search (?itsdz_q=...).
+ * @param container
  */
 function initSearchHighlight( container: HTMLElement ) {
-	const query = new URLSearchParams( window.location.search ).get( 'itsdz_q' );
+	const query = new URLSearchParams( window.location.search ).get(
+		'itsdz_q'
+	);
 	if ( ! query ) {
 		return;
 	}
 
-	const content = container.querySelector< HTMLElement >( '[data-itsdz-content]' );
+	const content = container.querySelector< HTMLElement >(
+		'[data-itsdz-content]'
+	);
 	if ( ! content ) {
 		return;
 	}
@@ -189,6 +197,8 @@ function initSearchHighlight( container: HTMLElement ) {
 
 /**
  * Wrap regex matches in <mark> elements without reparsing text as HTML.
+ * @param node
+ * @param pattern
  */
 function highlightTextNode( node: Text, pattern: RegExp ) {
 	const text = node.nodeValue ?? '';
@@ -221,7 +231,9 @@ function highlightTextNode( node: Text, pattern: RegExp ) {
 	}
 
 	if ( lastIndex < text.length ) {
-		fragment.appendChild( document.createTextNode( text.slice( lastIndex ) ) );
+		fragment.appendChild(
+			document.createTextNode( text.slice( lastIndex ) )
+		);
 	}
 
 	node.parentNode?.replaceChild( fragment, node );

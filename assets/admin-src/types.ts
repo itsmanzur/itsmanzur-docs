@@ -161,9 +161,9 @@ interface WpMediaAttachment {
 }
 
 interface WpMediaFrame {
-	on( event: 'select', callback: () => void ): void;
-	open(): void;
-	state(): {
+	on: ( event: 'select', callback: () => void ) => void;
+	open: () => void;
+	state: () => {
 		get: ( key: 'selection' ) => {
 			first: () => { toJSON: () => WpMediaAttachment };
 		};

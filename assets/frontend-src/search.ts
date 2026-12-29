@@ -101,7 +101,10 @@ export function initSearch( root: HTMLElement ) {
 			empty.className = 'itsdz-search-empty';
 			empty.textContent = sprintf(
 				/* translators: %s: the search query that returned no results. */
-				__( 'No results for "%s". Try different keywords.', 'itsmanzur-docs' ),
+				__(
+					'No results for "%s". Try different keywords.',
+					'itsmanzur-docs'
+				),
 				query
 			);
 			results.appendChild( empty );
@@ -159,11 +162,7 @@ export function initSearch( root: HTMLElement ) {
 				throw new Error();
 			}
 			const payload = ( await response.json() ) as SearchResponse;
-			renderResults(
-				payload.results,
-				query,
-				payload.corrected || query
-			);
+			renderResults( payload.results, query, payload.corrected || query );
 			if ( query !== settledQuery ) {
 				reportSearch();
 				settleTimer = window.setTimeout( () => {

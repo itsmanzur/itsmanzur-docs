@@ -23,7 +23,14 @@ final class DocsMigratorTest extends \WP_UnitTestCase {
 	 * @return int
 	 */
 	private function doc( $title, $parent = 0, $args = array() ) {
-		return self::factory()->post->create( $args + array( 'post_type' => 'docs', 'post_title' => $title, 'post_parent' => $parent, 'post_content' => "Text of {$title}" ) );
+		return self::factory()->post->create(
+			$args + array(
+				'post_type'    => 'docs',
+				'post_title'   => $title,
+				'post_parent'  => $parent,
+				'post_content' => "Text of {$title}",
+			)
+		);
 	}
 
 	/**
@@ -33,7 +40,15 @@ final class DocsMigratorTest extends \WP_UnitTestCase {
 	 * @return array<string, string[]>
 	 */
 	private function outline( $title ) {
-		$kb     = current( get_posts( array( 'post_type' => 'itsdz_kb', 'title' => $title, 'post_status' => 'any' ) ) );
+		$kb     = current(
+			get_posts(
+				array(
+					'post_type'   => 'itsdz_kb',
+					'title'       => $title,
+					'post_status' => 'any',
+				)
+			)
+		);
 		$result = array();
 
 		foreach ( Documentation::get_groups( $kb->ID ) as $group ) {
@@ -49,19 +64,48 @@ final class DocsMigratorTest extends \WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_nested_docs_are_copied() {
-		register_post_type( 'docs', array( 'public' => true, 'hierarchical' => true, 'rewrite' => array( 'slug' => 'docs' ) ) );
+		register_post_type(
+			'docs',
+			array(
+				'public'       => true,
+				'hierarchical' => true,
+				'rewrite'      => array( 'slug' => 'docs' ),
+			)
+		);
 		$guide = $this->doc( 'User guide' );
 		$setup = $this->doc( 'Setup', $guide, array( 'post_content' => '' ) );
 		$this->doc( 'Second', $setup, array( 'menu_order' => 2 ) );
-		$first = $this->doc( 'First \\d "quoted"', $setup, array( 'menu_order' => 1, 'post_content' => wp_slash( 'Path C:\\new' ), 'post_title' => wp_slash( 'First \\d "quoted"' ) ) );
-		$this->doc( 'Unfinished', $setup, array( 'menu_order' => 3, 'post_status' => 'pending' ) );
+		$first = $this->doc(
+			'First \\d "quoted"',
+			$setup,
+			array(
+				'menu_order'   => 1,
+				'post_content' => wp_slash( 'Path C:\\new' ),
+				'post_title'   => wp_slash( 'First \\d "quoted"' ),
+			)
+		);
+		$this->doc(
+			'Unfinished',
+			$setup,
+			array(
+				'menu_order'  => 3,
+				'post_status' => 'pending',
+			)
+		);
 		$this->doc( 'Loose page', $guide );
 		$this->doc( 'Empty section', $guide, array( 'post_content' => ' ' ) );
 		$advanced = $this->doc( 'Advanced', $guide, array( 'menu_order' => 9 ) );
 		$this->doc( 'Hooks', $advanced );
 
 		$migrator = new Docs_Migrator();
-		$this->assertSame( array( 'source' => 'weDocs / EazyDocs', 'total' => 6, 'remaining' => 6 ), $migrator->status() );
+		$this->assertSame(
+			array(
+				'source'    => 'weDocs / EazyDocs',
+				'total'     => 6,
+				'remaining' => 6,
+			),
+			$migrator->status()
+		);
 
 		$this->assertSame( 4, $migrator->run( 4 ) );
 		$this->assertSame( 2, ( new Docs_Migrator() )->status()['remaining'] );
@@ -77,12 +121,26 @@ final class DocsMigratorTest extends \WP_UnitTestCase {
 			$this->outline( 'User guide' )
 		);
 
-		$copies = get_posts( array( 'post_type' => 'itsdz_doc', 'post_status' => 'any', 'numberposts' => -1 ) );
+		$copies = get_posts(
+			array(
+				'post_type'   => 'itsdz_doc',
+				'post_status' => 'any',
+				'numberposts' => -1,
+			)
+		);
 		$this->assertCount( 6, $copies );
 		$this->assertSame( array( 'draft' ), array_values( wp_list_pluck( wp_list_filter( $copies, array( 'post_title' => 'Unfinished' ) ), 'post_status' ) ) );
 
 		// Projects wait for review, and the source is untouched.
-		$this->assertCount( 1, get_posts( array( 'post_type' => 'itsdz_kb', 'post_status' => 'draft' ) ) );
+		$this->assertCount(
+			1,
+			get_posts(
+				array(
+					'post_type'   => 'itsdz_kb',
+					'post_status' => 'draft',
+				)
+			)
+		);
 		$this->assertSame( 'publish', get_post_status( $first ) );
 
 		$copy = current( wp_list_filter( $copies, array( 'post_title' => 'First \\d "quoted"' ) ) );
@@ -103,9 +161,26 @@ final class DocsMigratorTest extends \WP_UnitTestCase {
 			register_taxonomy( $taxonomy, 'docs', array( 'hierarchical' => 'doc_tag' !== $taxonomy ) );
 		}
 
-		$kb     = self::factory()->term->create( array( 'taxonomy' => 'knowledge_base', 'name' => 'Store help', 'description' => 'All about the store' ) );
-		$parent = self::factory()->term->create( array( 'taxonomy' => 'doc_category', 'name' => 'Orders' ) );
-		$child  = self::factory()->term->create( array( 'taxonomy' => 'doc_category', 'name' => 'Refunds', 'parent' => $parent ) );
+		$kb     = self::factory()->term->create(
+			array(
+				'taxonomy'    => 'knowledge_base',
+				'name'        => 'Store help',
+				'description' => 'All about the store',
+			)
+		);
+		$parent = self::factory()->term->create(
+			array(
+				'taxonomy' => 'doc_category',
+				'name'     => 'Orders',
+			)
+		);
+		$child  = self::factory()->term->create(
+			array(
+				'taxonomy' => 'doc_category',
+				'name'     => 'Refunds',
+				'parent'   => $parent,
+			)
+		);
 		$a      = $this->doc( 'A' );
 		$b      = $this->doc( 'B' );
 		$c      = $this->doc( 'C' );
@@ -128,11 +203,24 @@ final class DocsMigratorTest extends \WP_UnitTestCase {
 		$this->assertSame( 'BetterDocs', $migrator->status()['source'] );
 		$migrator->run( 25 );
 
-		$this->assertSame( array( 'Orders' => array( 'B', 'A' ), 'Refunds' => array( 'C' ) ), $this->outline( 'Store help' ) );
+		$this->assertSame(
+			array(
+				'Orders'  => array( 'B', 'A' ),
+				'Refunds' => array( 'C' ),
+			),
+			$this->outline( 'Store help' )
+		);
 		$this->assertSame( array( '' => array( 'No category' ) ), $this->outline( 'Documentation' ) );
 		$this->assertSame( 'Orders', get_term( get_term_by( 'name', 'Refunds', 'itsdz_section' )->parent )->name );
 
-		$copy = current( get_posts( array( 'post_type' => 'itsdz_doc', 'title' => 'A' ) ) );
+		$copy = current(
+			get_posts(
+				array(
+					'post_type' => 'itsdz_doc',
+					'title'     => 'A',
+				)
+			)
+		);
 		$this->assertSame( array( 'billing' ), wp_get_object_terms( $copy->ID, 'itsdz_tag', array( 'fields' => 'names' ) ) );
 		unset( $d );
 	}
@@ -144,7 +232,14 @@ final class DocsMigratorTest extends \WP_UnitTestCase {
 	 */
 	public function test_old_paths_are_remembered() {
 		$this->set_permalink_structure( '/%postname%/' );
-		register_post_type( 'docs', array( 'public' => true, 'hierarchical' => true, 'rewrite' => array( 'slug' => 'help' ) ) );
+		register_post_type(
+			'docs',
+			array(
+				'public'       => true,
+				'hierarchical' => true,
+				'rewrite'      => array( 'slug' => 'help' ),
+			)
+		);
 		$guide = $this->doc( 'Guide', 0, array( 'post_name' => 'guide' ) );
 		$page  = $this->doc( 'Page', $guide, array( 'post_name' => 'page' ) );
 		$url   = get_permalink( $page );

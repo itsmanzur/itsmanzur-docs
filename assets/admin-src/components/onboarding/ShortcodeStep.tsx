@@ -81,7 +81,10 @@ export function ShortcodeStep( {
 			{ pageUrl ? (
 				<p className="itsdz-onboarding-page-link">
 					<a href={ pageUrl } target="_blank" rel="noreferrer">
-						{ __( 'View the documentation page', 'itsmanzur-docs' ) }
+						{ __(
+							'View the documentation page',
+							'itsmanzur-docs'
+						) }
 					</a>
 				</p>
 			) : null }
@@ -90,10 +93,18 @@ export function ShortcodeStep( {
 					{ __( 'Back', 'itsmanzur-docs' ) }
 				</Button>
 				<div className="itsdz-onboarding-actions-end">
-					<Button variant="tertiary" onClick={ onSkip } disabled={ busy }>
+					<Button
+						variant="tertiary"
+						onClick={ onSkip }
+						disabled={ busy }
+					>
 						{ __( 'Skip remaining steps', 'itsmanzur-docs' ) }
 					</Button>
-					<Button variant="primary" onClick={ onNext } disabled={ busy }>
+					<Button
+						variant="primary"
+						onClick={ onNext }
+						disabled={ busy }
+					>
 						{ __( 'Continue', 'itsmanzur-docs' ) }
 					</Button>
 				</div>

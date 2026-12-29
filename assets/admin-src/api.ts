@@ -43,7 +43,10 @@ export const api = {
 			}
 
 			const pagesHeader = response.headers.get( 'X-WP-TotalPages' );
-			totalPages = Math.max( 1, Number.parseInt( pagesHeader || '1', 10 ) || 1 );
+			totalPages = Math.max(
+				1,
+				Number.parseInt( pagesHeader || '1', 10 ) || 1
+			);
 			articles.push( ...( ( await response.json() ) as Article[] ) );
 			page += 1;
 		} while ( page <= totalPages && page <= 50 );
@@ -120,9 +123,7 @@ export const api = {
 		apiFetch< Section >( {
 			path: '/wp/v2/itsdz_section',
 			method: 'POST',
-			data: parent
-				? { name, parent, ...extra }
-				: { name, ...extra },
+			data: parent ? { name, parent, ...extra } : { name, ...extra },
 		} ),
 	updateSection: ( id: number, data: Record< string, unknown > ) =>
 		apiFetch< Section >( {

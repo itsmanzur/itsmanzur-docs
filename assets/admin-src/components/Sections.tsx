@@ -79,7 +79,10 @@ export function Sections() {
 				message:
 					error instanceof Error
 						? error.message
-						: __( 'Section could not be created.', 'itsmanzur-docs' ),
+						: __(
+								'Section could not be created.',
+								'itsmanzur-docs'
+						  ),
 			} );
 		} finally {
 			setBusy( false );
@@ -119,8 +122,8 @@ export function Sections() {
 	};
 
 	const remove = async ( section: Section ) => {
-		// eslint-disable-next-line no-alert
 		if (
+			// eslint-disable-next-line no-alert
 			! window.confirm(
 				__(
 					'Delete this section? Articles stay published; they just become unsectioned.',
@@ -145,7 +148,10 @@ export function Sections() {
 				message:
 					error instanceof Error
 						? error.message
-						: __( 'Section could not be deleted.', 'itsmanzur-docs' ),
+						: __(
+								'Section could not be deleted.',
+								'itsmanzur-docs'
+						  ),
 			} );
 		} finally {
 			setBusy( false );
@@ -227,7 +233,10 @@ export function Sections() {
 							{ __( 'Add section', 'itsmanzur-docs' ) }
 						</Button>
 					</div>
-					<div className="itsdz-icon-presets" aria-label={ __( 'Icon presets', 'itsmanzur-docs' ) }>
+					<div
+						className="itsdz-icon-presets"
+						aria-label={ __( 'Icon presets', 'itsmanzur-docs' ) }
+					>
 						{ ICON_PRESETS.map( ( preset ) => (
 							<button
 								key={ preset }
@@ -257,7 +266,10 @@ export function Sections() {
 					const down = moveSection( sections, section, 1 );
 
 					return (
-						<Card key={ section.id } className="itsdz-settings-card">
+						<Card
+							key={ section.id }
+							className="itsdz-settings-card"
+						>
 							<CardBody>
 								<div
 									className="itsdz-section-edit-row"
@@ -281,7 +293,10 @@ export function Sections() {
 										}
 									/>
 									<SelectControl
-										label={ __( 'Parent', 'itsmanzur-docs' ) }
+										label={ __(
+											'Parent',
+											'itsmanzur-docs'
+										) }
 										value={ String( draft.parent ) }
 										options={ parentOptions.filter(
 											( option ) =>
@@ -326,7 +341,9 @@ export function Sections() {
 												),
 												section.name
 											) }
-											onClick={ () => up && void move( up ) }
+											onClick={ () =>
+												up && void move( up )
+											}
 											disabled={ busy || ! up }
 										/>
 										<Button

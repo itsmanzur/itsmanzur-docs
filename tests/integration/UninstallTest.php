@@ -20,7 +20,12 @@ final class UninstallTest extends \WP_UnitTestCase {
 		global $wpdb;
 
 		$kb_id   = self::factory()->post->create( array( 'post_type' => 'itsdz_kb' ) );
-		$article = self::factory()->post->create( array( 'post_type' => 'itsdz_doc', 'meta_input' => array( '_itsdz_kb_id' => $kb_id ) ) );
+		$article = self::factory()->post->create(
+			array(
+				'post_type'  => 'itsdz_doc',
+				'meta_input' => array( '_itsdz_kb_id' => $kb_id ),
+			)
+		);
 		$other   = self::factory()->post->create();
 		$section = self::factory()->term->create( array( 'taxonomy' => 'itsdz_section' ) );
 		wp_set_object_terms( $article, array( $section ), 'itsdz_section' );

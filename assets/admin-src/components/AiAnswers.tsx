@@ -39,7 +39,10 @@ export function AiAnswers( { projectId, settings, onSaved }: Props ) {
 		try {
 			onSaved( await api.updateSettings( payload ) );
 		} catch ( error ) {
-			setNotice( { status: 'error', message: ( error as Error ).message } );
+			setNotice( {
+				status: 'error',
+				message: ( error as Error ).message,
+			} );
 		} finally {
 			setSaving( false );
 		}

@@ -163,7 +163,10 @@ export function Reports( { project }: { project: Project } ) {
 			await api.deleteFeedback( id );
 			setReport( await api.getReport( project.id, days ) );
 		} catch ( error ) {
-			setNotice( { status: 'error', message: ( error as Error ).message } );
+			setNotice( {
+				status: 'error',
+				message: ( error as Error ).message,
+			} );
 		}
 	};
 
@@ -216,11 +219,14 @@ export function Reports( { project }: { project: Project } ) {
 							<dd>{ totalViews.toLocaleString() }</dd>
 						</div>
 						<div>
-							<dt>{ __( 'Found it helpful', 'itsmanzur-docs' ) }</dt>
+							<dt>
+								{ __( 'Found it helpful', 'itsmanzur-docs' ) }
+							</dt>
 							<dd>
 								{ votes
 									? `${ Math.round(
-											( report.feedback.helpful / votes ) *
+											( report.feedback.helpful /
+												votes ) *
 												100
 									  ) }%`
 									: '—' }
@@ -297,7 +303,10 @@ export function Reports( { project }: { project: Project } ) {
 							rows={ searchRows( report.searches.popular ) }
 						/>
 						<ReportTable
-							title={ __( 'Most read articles', 'itsmanzur-docs' ) }
+							title={ __(
+								'Most read articles',
+								'itsmanzur-docs'
+							) }
 							empty={ __( 'No views yet.', 'itsmanzur-docs' ) }
 							columns={ [
 								__( 'Article', 'itsmanzur-docs' ),
@@ -328,17 +337,19 @@ export function Reports( { project }: { project: Project } ) {
 								__( 'Not helpful', 'itsmanzur-docs' ),
 								__( 'Helpful', 'itsmanzur-docs' ),
 							] }
-							rows={ report.feedback.articles.map( ( article ) => ( {
-								key: article.id,
-								cells: [
-									<ArticleName
-										key="name"
-										article={ article }
-									/>,
-									article.not_helpful,
-									article.helpful,
-								],
-							} ) ) }
+							rows={ report.feedback.articles.map(
+								( article ) => ( {
+									key: article.id,
+									cells: [
+										<ArticleName
+											key="name"
+											article={ article }
+										/>,
+										article.not_helpful,
+										article.helpful,
+									],
+								} )
+							) }
 						/>
 					</div>
 
@@ -348,7 +359,9 @@ export function Reports( { project }: { project: Project } ) {
 							<ul className="itsdz-report-comments">
 								{ report.feedback.comments.map( ( item ) => (
 									<li key={ item.feedback_id }>
-										<blockquote>{ item.comment }</blockquote>
+										<blockquote>
+											{ item.comment }
+										</blockquote>
 										<footer>
 											<ArticleName article={ item } />
 											<time dateTime={ item.created_at }>

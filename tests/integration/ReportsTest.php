@@ -138,15 +138,37 @@ final class ReportsTest extends \WP_UnitTestCase {
 	public function test_searches_are_reported_without_visitor_data() {
 		global $wpdb;
 
-		$this->request( 'POST', 'track/search', array( 'kb_id' => $this->kb_id, 'q' => 'Install', 'article_id' => $this->article_id ) );
-		$this->request( 'POST', 'track/search', array( 'kb_id' => $this->kb_id, 'q' => 'Refund', 'article_id' => $this->article_id ) );
+		$this->request(
+			'POST',
+			'track/search',
+			array(
+				'kb_id'      => $this->kb_id,
+				'q'          => 'Install',
+				'article_id' => $this->article_id,
+			)
+		);
+		$this->request(
+			'POST',
+			'track/search',
+			array(
+				'kb_id'      => $this->kb_id,
+				'q'          => 'Refund',
+				'article_id' => $this->article_id,
+			)
+		);
 
 		$searches = $this->report()['searches'];
 
 		$this->assertSame( 2, $searches['total'] );
 		$this->assertSame( 1, $searches['empty_total'] );
 		$this->assertSame( array( 'refund' ), wp_list_pluck( $searches['no_results'], 'query' ) );
-		$this->assertSame( array( 'refund' => 0, 'install' => 1 ), wp_list_pluck( $searches['popular'], 'clicks', 'query' ) );
+		$this->assertSame(
+			array(
+				'refund'  => 0,
+				'install' => 1,
+			),
+			wp_list_pluck( $searches['popular'], 'clicks', 'query' )
+		);
 
 		$hashes = $wpdb->get_col( $wpdb->prepare( 'SELECT ip_hash FROM %i WHERE kb_id = %d', Migration_1_0_0::table_names()['search_log'], $this->kb_id ) );
 		$this->assertSame( array(), array_filter( $hashes ) );
@@ -177,12 +199,31 @@ final class ReportsTest extends \WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_feedback_comment_needs_the_vote_token() {
-		$vote = $this->request( 'POST', 'feedback', array( 'article_id' => $this->article_id, 'helpful' => false ) )->get_data();
+		$vote = $this->request(
+			'POST',
+			'feedback',
+			array(
+				'article_id' => $this->article_id,
+				'helpful'    => false,
+			)
+		)->get_data();
 
-		$forged = $this->request( 'POST', 'feedback/comment', array( 'id' => $vote['id'], 'token' => 'x', 'comment' => 'spam' ) );
+		$forged = $this->request(
+			'POST',
+			'feedback/comment',
+			array(
+				'id'      => $vote['id'],
+				'token'   => 'x',
+				'comment' => 'spam',
+			)
+		);
 		$this->assertSame( 400, $forged->get_status() );
 
-		$real = array( 'id' => $vote['id'], 'token' => $vote['token'], 'comment' => "It's <b>unclear</b>" );
+		$real = array(
+			'id'      => $vote['id'],
+			'token'   => $vote['token'],
+			'comment' => "It's <b>unclear</b>",
+		);
 		$this->assertSame( 200, $this->request( 'POST', 'feedback/comment', $real )->get_status() );
 		$this->assertSame( 409, $this->request( 'POST', 'feedback/comment', $real )->get_status() );
 

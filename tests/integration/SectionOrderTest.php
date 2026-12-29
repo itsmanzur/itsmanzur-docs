@@ -40,9 +40,24 @@ final class SectionOrderTest extends \WP_UnitTestCase {
 	 */
 	public function test_saved_order_drives_sidebar_and_adjacent_links() {
 		$kb_id = self::factory()->post->create( array( 'post_type' => 'itsdz_kb' ) );
-		$faq   = self::factory()->term->create( array( 'taxonomy' => 'itsdz_section', 'name' => 'FAQ' ) );
-		$start = self::factory()->term->create( array( 'taxonomy' => 'itsdz_section', 'name' => 'Start here' ) );
-		$added = self::factory()->term->create( array( 'taxonomy' => 'itsdz_section', 'name' => 'Added later' ) );
+		$faq   = self::factory()->term->create(
+			array(
+				'taxonomy' => 'itsdz_section',
+				'name'     => 'FAQ',
+			)
+		);
+		$start = self::factory()->term->create(
+			array(
+				'taxonomy' => 'itsdz_section',
+				'name'     => 'Start here',
+			)
+		);
+		$added = self::factory()->term->create(
+			array(
+				'taxonomy' => 'itsdz_section',
+				'name'     => 'Added later',
+			)
+		);
 
 		$faq_article   = $this->make_article( $kb_id, array( $faq ) );
 		$added_article = $this->make_article( $kb_id, array( $added ) );
@@ -78,7 +93,13 @@ final class SectionOrderTest extends \WP_UnitTestCase {
 		$request->set_body_params(
 			array(
 				'kb_id' => $kb_id,
-				'items' => array( array( 'id' => $article, 'menu_order' => 3, 'section_id' => $current[0] ) ),
+				'items' => array(
+					array(
+						'id'         => $article,
+						'menu_order' => 3,
+						'section_id' => $current[0],
+					),
+				),
 			)
 		);
 		$this->assertSame( 200, rest_do_request( $request )->get_status() );

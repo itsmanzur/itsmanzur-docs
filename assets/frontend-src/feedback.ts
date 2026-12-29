@@ -66,7 +66,10 @@ export function initFeedback( root: HTMLElement ) {
 		button.addEventListener( 'click', async () => {
 			buttons.forEach( ( item ) => ( item.disabled = true ) );
 			if ( status ) {
-				status.textContent = __( 'Sending feedback…', 'itsmanzur-docs' );
+				status.textContent = __(
+					'Sending feedback…',
+					'itsmanzur-docs'
+				);
 			}
 
 			try {

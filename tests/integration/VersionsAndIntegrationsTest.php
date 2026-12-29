@@ -39,10 +39,20 @@ final class VersionsAndIntegrationsTest extends \WP_UnitTestCase {
 	public function set_up() {
 		parent::set_up();
 
-		$this->kb_id = self::factory()->post->create( array( 'post_type' => 'itsdz_kb', 'post_title' => 'Guide & more' ) );
+		$this->kb_id = self::factory()->post->create(
+			array(
+				'post_type'  => 'itsdz_kb',
+				'post_title' => 'Guide & more',
+			)
+		);
 
 		foreach ( array( 'v9', 'v10' ) as $name ) {
-			$this->versions[ $name ] = self::factory()->term->create( array( 'taxonomy' => 'itsdz_version', 'name' => $name ) );
+			$this->versions[ $name ] = self::factory()->term->create(
+				array(
+					'taxonomy' => 'itsdz_version',
+					'name'     => $name,
+				)
+			);
 		}
 	}
 
@@ -64,7 +74,13 @@ final class VersionsAndIntegrationsTest extends \WP_UnitTestCase {
 	 * @return int
 	 */
 	private function make_article( $title, $version = '' ) {
-		$article_id = self::factory()->post->create( array( 'post_type' => 'itsdz_doc', 'post_title' => $title, 'meta_input' => array( '_itsdz_kb_id' => $this->kb_id ) ) );
+		$article_id = self::factory()->post->create(
+			array(
+				'post_type'  => 'itsdz_doc',
+				'post_title' => $title,
+				'meta_input' => array( '_itsdz_kb_id' => $this->kb_id ),
+			)
+		);
 
 		if ( $version ) {
 			wp_set_object_terms( $article_id, array( $this->versions[ $version ] ), 'itsdz_version' );
@@ -156,8 +172,19 @@ final class VersionsAndIntegrationsTest extends \WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_breadcrumb_schema() {
-		$parent  = self::factory()->term->create( array( 'taxonomy' => 'itsdz_section', 'name' => 'Setup' ) );
-		$child   = self::factory()->term->create( array( 'taxonomy' => 'itsdz_section', 'name' => 'Linux', 'parent' => $parent ) );
+		$parent  = self::factory()->term->create(
+			array(
+				'taxonomy' => 'itsdz_section',
+				'name'     => 'Setup',
+			)
+		);
+		$child   = self::factory()->term->create(
+			array(
+				'taxonomy' => 'itsdz_section',
+				'name'     => 'Linux',
+				'parent'   => $parent,
+			)
+		);
 		$article = $this->make_article( "It's </script> here" );
 		wp_set_object_terms( $article, array( $child ), 'itsdz_section' );
 		$this->go_to( get_permalink( $article ) );
@@ -243,7 +270,24 @@ final class VersionsAndIntegrationsTest extends \WP_UnitTestCase {
 		$widget = $manager->widgets['itsdz-documentation'];
 
 		$this->assertSame( array( 'display', 'kb_id', 'limit' ), array_keys( $widget->controls() ) );
-		$this->assertStringContainsString( 'Elementor article', $widget->output( array( 'display' => 'list', 'kb_id' => (string) $this->kb_id, 'limit' => 5 ) ) );
-		$this->assertStringContainsString( '<form', $widget->output( array( 'display' => 'unknown', 'kb_id' => (string) $this->kb_id ) ) );
+		$this->assertStringContainsString(
+			'Elementor article',
+			$widget->output(
+				array(
+					'display' => 'list',
+					'kb_id'   => (string) $this->kb_id,
+					'limit'   => 5,
+				)
+			)
+		);
+		$this->assertStringContainsString(
+			'<form',
+			$widget->output(
+				array(
+					'display' => 'unknown',
+					'kb_id'   => (string) $this->kb_id,
+				)
+			)
+		);
 	}
 }

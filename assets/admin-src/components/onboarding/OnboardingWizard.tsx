@@ -189,7 +189,9 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 		}
 
 		const created = await api.createProject( {
-			title: window.itsdzAdmin.siteName || __( 'Documentation', 'itsmanzur-docs' ),
+			title:
+				window.itsdzAdmin.siteName ||
+				__( 'Documentation', 'itsmanzur-docs' ),
 			status: 'publish',
 			meta: {
 				_itsdz_kb_layout_mode: 'canvas',
@@ -220,7 +222,9 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 
 			if ( termId ) {
 				const listed = await api.listSections();
-				const found = listed.find( ( section ) => section.id === termId );
+				const found = listed.find(
+					( section ) => section.id === termId
+				);
 
 				if ( found ) {
 					return found;
@@ -353,9 +357,15 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 					<h1>{ __( 'Set up Nirdeshio', 'itsmanzur-docs' ) }</h1>
 				</div>
 			</div>
-			<ol className="itsdz-stepper" aria-label={ __( 'Setup steps', 'itsmanzur-docs' ) }>
+			<ol
+				className="itsdz-stepper"
+				aria-label={ __( 'Setup steps', 'itsmanzur-docs' ) }
+			>
 				{ STEP_LABELS.map( ( label, index ) => (
-					<li key={ label } className={ stepClassName( index + 1, step ) }>
+					<li
+						key={ label }
+						className={ stepClassName( index + 1, step ) }
+					>
 						<span>{ index + 1 < step ? '✓' : index + 1 }</span>
 						{ label }
 					</li>
@@ -364,7 +374,10 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 			<Card className="itsdz-wizard-card itsdz-onboarding-card">
 				<CardBody>
 					{ error ? (
-						<Notice status="error" onRemove={ () => setError( '' ) }>
+						<Notice
+							status="error"
+							onRemove={ () => setError( '' ) }
+						>
 							{ error }
 						</Notice>
 					) : null }
