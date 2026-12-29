@@ -53,10 +53,12 @@ try {
 	}
 
 	// The package only needs the class loader, never the development tools.
-	execSync( 'composer dump-autoload --no-dev --optimize --quiet', {
-		cwd: stage,
-		stdio: 'inherit',
-	} );
+	execSync(
+		`${
+			process.env.ITSDZ_COMPOSER || 'composer'
+		} dump-autoload --no-dev --optimize --quiet`,
+		{ cwd: stage, stdio: 'inherit' }
+	);
 
 	const zip = new AdmZip();
 	const add = ( directory ) => {
