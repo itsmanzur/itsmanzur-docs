@@ -58,7 +58,7 @@ final class UninstallTest extends \WP_UnitTestCase {
 		itsdz_uninstall_site();
 		$GLOBALS['wp_taxonomies'] = $taxonomies;
 
-		$this->assertCount( 4, $dropped );
+		$this->assertCount( 5, $dropped );
 		$this->assertNull( get_post( $article ) );
 		$this->assertNull( get_post( $kb_id ) );
 		$this->assertNotNull( get_post( $other ) );

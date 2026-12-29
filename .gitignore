@@ -1,7 +1,7 @@
 /build/
 /node_modules/
 /vendor/
-/itsmanzur-docs.zip
+/*.zip
 /.phpunit.result.cache
 /.phpcs-cache
 /tools/composer.phar

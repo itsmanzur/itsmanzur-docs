@@ -207,7 +207,7 @@ final class KB_Controller extends REST_Controller {
 		/**
 		 * Cap the number of documentation projects a site may create.
 		 *
-		 * 0 (the default) means no cap. This is not a Free/Pro gate — it
+		 * 0 (the default) means no cap. Nirdeshio never limits projects itself. It
 		 * exists so a site owner (or another plugin) can impose a limit of
 		 * their own if they want one; nothing in Nirdeshio itself ever sets
 		 * this away from unlimited.
@@ -435,7 +435,7 @@ final class KB_Controller extends REST_Controller {
 			'counts'    => $counts,
 			'attention' => $attention,
 			'recent'    => $recent,
-			// A generic extension point: Nirdeshio Pro (or any other add-on)
+			// A generic extension point: Any add-on
 			// hooks this to add its own data — analytics today, whatever
 			// else later — without Free ever needing to know the shape, or
 			// even that "analytics" is a concept that exists.

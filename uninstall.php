@@ -50,7 +50,7 @@ function itsdz_uninstall_site() {
 		}
 	}
 
-	foreach ( array( 'search_index', 'search_log', 'feedback', 'views' ) as $table ) {
+	foreach ( array( 'search_index', 'search_log', 'feedback', 'views', 'product_links' ) as $table ) {
 		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'itsdz_' . $table ) );
 	}
 
