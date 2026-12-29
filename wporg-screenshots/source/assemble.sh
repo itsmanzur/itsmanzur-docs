@@ -1,10 +1,13 @@
 #!/bin/bash
-# asm.sh <run> <name>
-set -e; R=$1; n=$2; d=$R/$n; k=($(tr -d '[]' <$d/t.json | tr , ' ')); mkdir -p $R/out $d/s $d/h
-args=(); i=0
-for f in $d/0*.png; do b=$(basename $f .png); c=$(( k[i]*5 )); 
- if [[ $n == icon* ]]; then args+=(-delay $c $f); else echo "delay=$c/100" >$d/$b.txt; cp $d/$b.txt $d/h/; convert $f -filter Lanczos -resize 772x250! $d/h/$b.png; fi; i=$((i+1)); done
-if [[ $n == icon* ]]; then
- convert -loop 0 "${args[@]}" +dither -colors 128 $R/out/$n-256.raw.gif; gifsicle -O3 $R/out/$n-256.raw.gif -o $R/out/$n-256.gif
- convert -loop 0 "${args[@]}" -filter Lanczos -resize 128x128 +dither -colors 128 $R/out/$n-128.raw.gif; gifsicle -O3 $R/out/$n-128.raw.gif -o $R/out/$n-128.gif
-else apngasm $R/out/$n-1544.png $d/001.png -z1 >/dev/null; apngasm $R/out/$n-772.png $d/h/001.png -z1 >/dev/null; fi
+# Build the listing GIFs from rendered frames. Needs ImageMagick and gifsicle.
+#   node render.js /tmp/run && ./assemble.sh /tmp/run icon 256x256 && ./assemble.sh /tmp/run icon 128x128
+#   ./assemble.sh /tmp/run banner 1544x500 && ./assemble.sh /tmp/run banner 772x250
+# Upload only the GIFs. A PNG with the same name can be shown instead, without
+# animation, so the still versions stay in static/.
+set -e
+run=$1 name=$2 size=$3
+counts=($(tr -d '[]' < "$run/$name/t.json" | tr , ' '))
+args=() i=0
+for frame in "$run/$name"/0*.png; do args+=(-delay $((counts[i] * 5)) "$frame"); i=$((i + 1)); done
+convert -loop 0 "${args[@]}" -filter Lanczos -resize "$size!" +dither "$run/$name-$size.raw.gif"
+gifsicle -O3 --colors 256 "$run/$name-$size.raw.gif" -o "$run/$name-$size.gif"
