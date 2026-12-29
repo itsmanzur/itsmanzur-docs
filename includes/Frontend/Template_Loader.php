@@ -84,6 +84,10 @@ final class Template_Loader implements Service {
 
 		global $wp_query;
 
+		// Drop the article itself so no 404 template or feed can print it.
+		$wp_query->posts      = array();
+		$wp_query->post       = null;
+		$wp_query->post_count = 0;
 		$wp_query->set_404();
 		status_header( 404 );
 		nocache_headers();
@@ -127,7 +131,7 @@ final class Template_Loader implements Service {
 		}
 
 		if ( is_tax( Section_Taxonomy::TAXONOMY ) ) {
-			$kb = Documentation::get_published_kb();
+			$kb = Documentation::get_section_kb( get_queried_object_id() );
 
 			if ( $kb ) {
 				$parts['title'] = single_term_title( '', false );

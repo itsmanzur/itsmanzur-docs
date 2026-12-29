@@ -8,6 +8,7 @@
 namespace ItsDZ\Doczur\Taxonomies;
 
 use ItsDZ\Doczur\Core\Service;
+use ItsDZ\Doczur\Frontend\Rewrite_Manager;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 use ItsDZ\Doczur\Security\Capabilities;
@@ -146,5 +147,7 @@ final class Section_Taxonomy implements Service {
 				),
 			)
 		);
+
+		Rewrite_Manager::add_archive_rules( KB_Post_Type::rewrite_slug() . '/section', self::TAXONOMY );
 	}
 }

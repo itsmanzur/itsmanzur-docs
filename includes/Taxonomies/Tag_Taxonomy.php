@@ -8,6 +8,7 @@
 namespace ItsDZ\Doczur\Taxonomies;
 
 use ItsDZ\Doczur\Core\Service;
+use ItsDZ\Doczur\Frontend\Rewrite_Manager;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\Security\Capabilities;
 
@@ -68,5 +69,7 @@ final class Tag_Taxonomy implements Service {
 				),
 			)
 		);
+
+		Rewrite_Manager::add_archive_rules( 'docs/tag', self::TAXONOMY );
 	}
 }

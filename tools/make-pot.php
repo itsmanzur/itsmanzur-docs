@@ -486,7 +486,7 @@ function itsdz_pot_quote( $text ) {
  */
 function itsdz_pot_header( $root ) {
 	$plugin = file_get_contents( $root . '/itsmanzur-docs.php' );
-	$version = '1.1.1';
+	$version = '1.1.2';
 	if ( is_string( $plugin ) && preg_match( '/^\s*\*\s*Version:\s*(.+)$/m', $plugin, $match ) ) {
 		$version = trim( $match[1] );
 	}

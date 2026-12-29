@@ -20,7 +20,7 @@ require ITSDZ_PLUGIN_DIR . 'templates/partials/shell-start.php';
 		<div class="itsdz-hero-inner">
 			<p class="itsdz-eyebrow"><?php esc_html_e( 'Knowledge base', 'itsmanzur-docs' ); ?></p>
 			<h1><?php echo esc_html( get_the_title( $itsdz_kb ) ); ?></h1>
-			<?php if ( $itsdz_kb->post_content ) : ?>
+			<?php if ( $itsdz_kb->post_content && ! post_password_required( $itsdz_kb ) ) : ?>
 				<div class="itsdz-hero-copy"><?php echo wp_kses_post( wpautop( $itsdz_kb->post_content ) ); ?></div>
 			<?php else : ?>
 				<p class="itsdz-hero-copy"><?php esc_html_e( 'Find answers, setup guidance, and detailed product information.', 'itsmanzur-docs' ); ?></p>

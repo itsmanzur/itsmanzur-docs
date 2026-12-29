@@ -19,6 +19,8 @@
 }
 
 .itsdz-docs[data-color-mode="dark"] {
+	--itsdz-brand: #889bf2;
+	--itsdz-brand-strong: #889bf2;
 	--itsdz-bg: #10131a;
 	--itsdz-surface: #171c25;
 	--itsdz-surface-raised: #1d232e;
@@ -123,6 +125,7 @@ body:not(.itsdz-canvas-page) .itsdz-header-inner {
 
 .itsdz-header-brand-group {
 	display: flex;
+	min-width: 0;
 	align-items: center;
 	gap: 18px;
 }
@@ -169,6 +172,10 @@ body:not(.itsdz-canvas-page) .itsdz-header-inner {
 	box-shadow: 0 7px 18px color-mix(in srgb, var(--itsdz-brand) 30%, transparent);
 }
 
+.itsdz-docs[data-color-mode="dark"] .itsdz-site-mark {
+	color: var(--itsdz-bg);
+}
+
 .itsdz-site-logo {
 	width: 38px;
 	height: 38px;
@@ -184,6 +191,7 @@ body:not(.itsdz-canvas-page) .itsdz-header-inner {
 }
 
 .itsdz-header-actions {
+	flex: none;
 	margin-left: auto;
 }
 
@@ -193,6 +201,15 @@ body:not(.itsdz-canvas-page) .itsdz-header-inner {
 	align-items: center;
 	gap: 12px;
 	margin-inline-end: 4px;
+}
+
+.itsdz-header-inner > .itsdz-header-links {
+	justify-content: flex-end;
+	margin-inline: auto 14px;
+}
+
+.itsdz-header-inner > .itsdz-header-links + .itsdz-header-actions {
+	margin-left: 0;
 }
 
 .itsdz-header-links a {
@@ -1365,6 +1382,40 @@ body:not(.itsdz-canvas-page) .itsdz-header-inner {
 		display: block !important;
 	}
 
+	/* The links get their own scrollable row, so they can never push the menu,
+	   search, and color buttons out of the header or widen the page. */
+	.itsdz-header-inner,
+	body:not(.itsdz-canvas-page) .itsdz-header-inner {
+		flex-wrap: wrap;
+		height: auto;
+		min-height: 60px;
+	}
+
+	.itsdz-header-brand-group {
+		flex: 1 1 0;
+		padding-block: 10px;
+	}
+
+	.itsdz-header-inner > .itsdz-header-links {
+		order: 3;
+		flex: 0 0 100%;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		margin: 0;
+		padding-bottom: 10px;
+		overflow-x: auto;
+		white-space: nowrap;
+	}
+
+	.itsdz-breadcrumbs:has(.itsdz-breadcrumb-actions .itsdz-header-links) {
+		flex-wrap: wrap;
+	}
+
+	.itsdz-breadcrumb-actions {
+		flex: 0 1 auto;
+		flex-wrap: wrap;
+	}
+
 	.itsdz-sidebar {
 		position: fixed;
 		top: 0;
@@ -1416,8 +1467,21 @@ body:not(.itsdz-canvas-page) .itsdz-header-inner {
 @media (max-width: 640px) {
 
 	.itsdz-header-inner {
-		height: 60px;
 		padding: 0 14px;
+	}
+
+	.itsdz-header-brand-group {
+		gap: 6px;
+	}
+
+	.itsdz-site-brand {
+		min-width: 0;
+	}
+
+	.itsdz-site-brand > span:last-child {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.itsdz-search-trigger {

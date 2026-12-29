@@ -20,6 +20,7 @@ delete_option( 'itsdz_delete_data_on_uninstall' );
 delete_option( 'itsdz_db_version' );
 delete_option( 'itsdz_capabilities_version' );
 delete_option( 'itsdz_kb_slug_base' );
+delete_option( 'itsdz_kb_old_slug_bases' );
 delete_option( 'itsdz_rewrite_version' );
 delete_option( 'itsdz_rewrite_flush' );
 delete_option( 'itsdz_onboarding' );

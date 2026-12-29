@@ -14,6 +14,7 @@
 namespace ItsDZ\Doczur\Tests\Integration;
 
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
+use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 use ItsDZ\Doczur\Taxonomies\Glossary_Taxonomy;
 use ItsDZ\Doczur\Utils\Cache;
 use WP_UnitTestCase;
@@ -30,6 +31,17 @@ final class GlossaryCacheTest extends WP_UnitTestCase {
 	 * @return string
 	 */
 	private function render( $article_id ) {
+		// Articles are only public inside a published project.
+		if ( ! get_post_meta( $article_id, '_itsdz_kb_id', true ) ) {
+			$kb_id = self::factory()->post->create(
+				array(
+					'post_status' => 'publish',
+					'post_type'   => KB_Post_Type::POST_TYPE,
+				)
+			);
+			update_post_meta( $article_id, '_itsdz_kb_id', $kb_id );
+		}
+
 		$this->go_to( get_permalink( $article_id ) );
 
 		global $wp_query;

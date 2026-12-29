@@ -118,6 +118,7 @@ final class KB_Post_Type implements Service {
 		update_option( self::SLUG_OPTION, $slug, false );
 
 		if ( $current !== $slug ) {
+			Rewrite_Manager::remember_base( $current, $slug );
 			update_option( Rewrite_Manager::FLUSH_OPTION, '1', false );
 		}
 	}

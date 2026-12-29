@@ -257,7 +257,7 @@ final class Meta_Fields implements Service {
 			);
 		}
 
-		$encoded = wp_json_encode( $links );
+		$encoded = wp_json_encode( $links, JSON_UNESCAPED_UNICODE );
 
 		return is_string( $encoded ) ? $encoded : '[]';
 	}

@@ -59,9 +59,9 @@ final class Sample_Data {
 			$post_id = wp_insert_post(
 				array(
 					'menu_order'   => $order,
-					'post_content' => $article['content'],
+					'post_content' => wp_slash( $article['content'] ),
 					'post_status'  => 'publish',
-					'post_title'   => $article['title'],
+					'post_title'   => wp_slash( $article['title'] ),
 					'post_type'    => Article_Post_Type::POST_TYPE,
 				),
 				true
