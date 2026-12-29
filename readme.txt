@@ -214,12 +214,14 @@ All data is stored in your WordPress database. Nirdeshio creates five custom tab
 
 == Screenshots ==
 
-1. Knowledge base landing page — hero section with instant search trigger, section cards, and article list.
-2. Single documentation article — sidebar navigation, auto-generated table of contents, breadcrumbs, feedback widget, and related articles.
-3. Instant search modal — opens on Ctrl+K or by clicking the search button, results appear as you type.
-4. Setup Wizard — 5-step guided wizard for publishing your first documentation portal in under 5 minutes.
-5. Documentation Tree Builder — drag-and-drop article ordering, inline status toggles, and auto-save.
-6. Dark mode — automatically respects the visitor's system preference with a manual override toggle.
+1. Help center homepage — search box and section cards with icons.
+2. Article page — sidebar navigation, table of contents, breadcrumbs, callouts, and glossary terms.
+3. Instant search — opens with Ctrl+K and finds partial words as you type.
+4. Dark mode — follows the visitor's system preference, with a manual toggle.
+5. Documentation screen — drag-and-drop article ordering, status, views, and articles that need attention.
+6. Reports — views, searches, searches that found nothing, and feedback.
+7. Import and export — JSON backup, Markdown import, and moving from another plugin.
+8. Setup wizard — create your first documentation project in a few guided steps.
 
 == Changelog ==
 

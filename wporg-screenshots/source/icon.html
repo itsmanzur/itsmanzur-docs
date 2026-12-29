@@ -1,0 +1,10 @@
+<!doctype html><link rel=stylesheet href=base.css><style>svg{display:block;width:256px;height:256px}</style>
+<svg viewBox="0 0 256 256"><rect width="256" height="256" fill="#3858e9"/>
+<path d="M56 34H142L200 92V210a14 14 0 0 1-14 14H56a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14Z" fill="#fff"/>
+<g fill="none" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"><path id="n" d="M80 186V96L162 186" stroke="#1b2c8f"/><path id="u" d="M162 186V48" stroke="#ff5a3c"/><g id="h"><path d="M137 66L162 40L187 66" stroke="#ff5a3c"/></g></g></svg>
+<script src=lib.js></script><script>
+window.D=4.6;window.seek=t=>{
+ let a=0,b=1,ha=1,ua=0,ub=1,hs=1;
+ if(t>1.6){const r=io(p(t,1.6,2.2));a=cl(r*1.6);ua=cl(r*1.6-.6);ha=1-p(t,2.05,2.2);
+  if(t>=2.3){a=0;ua=0;b=io(p(t,2.3,3.1));ub=eo(p(t,3.05,3.45));const k=p(t,3.3,3.75);ha=k>0?1:0;hs=k>0?back(k):0}}
+ dash($('#n'),a,b);dash($('#u'),ua,ub);$('#h').style.opacity=ha;$('#h').style.transformOrigin='162px 60px';$('#h').style.transform=`scale(${hs})`};seek(0)</script>

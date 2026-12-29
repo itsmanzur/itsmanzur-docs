@@ -1,0 +1,4 @@
+@font-face{font-family:SG;font-weight:500;src:url(schibsted-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:SG;font-weight:700;src:url(schibsted-grotesk-latin-700-normal.woff2)}
+@font-face{font-family:SG;font-weight:800;src:url(schibsted-grotesk-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0}html,body{overflow:hidden}body{font-family:SG;position:relative}
