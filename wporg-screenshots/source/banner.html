@@ -1,0 +1,18 @@
+<!doctype html><link rel=stylesheet href=base.css><style>
+body{width:1544px;height:500px;background:#ffc933;color:#17203a}
+h1{position:absolute;left:84px;top:78px;font:800 92px/1 SG;letter-spacing:-3px}
+.s{position:absolute;left:88px;top:196px;font:500 35px/1.3 SG;width:520px}
+#A{position:absolute;left:910px;top:150px;width:600px;height:400px;background:#17203a;border-radius:26px 26px 0 0;padding:44px 48px;color:#fff}
+#A h2{font:800 42px/1 SG;letter-spacing:-1px;margin-bottom:34px}#A svg{display:block;overflow:visible}
+.q{position:absolute;background:#fff;border-radius:26px;font:700 29px/1 SG;padding:24px 30px;white-space:nowrap}
+.q:after{content:"";position:absolute;width:30px;height:26px;background:#fff;bottom:-20px;left:34px;clip-path:polygon(0 0,100% 0,0 100%)}
+#q1{left:700px;top:52px}#q2{left:1130px;top:52px}#q3{left:648px;top:300px}
+</style><h1>Nirdeshio</h1><div class=s>A free help center and knowledge base for WordPress</div>
+<div id=A><h2>Invite your team</h2><svg width="504" height="260" fill="none" stroke-width="20" stroke-linecap="round"><path d="M10 14H480" stroke="#fff"/><path d="M10 60H430" stroke="#fff"/><path d="M10 106H494" stroke="#ff6b4a"/><path d="M10 152H390" stroke="#fff"/><path d="M10 198H460" stroke="#fff"/></svg></div>
+<div class=q id=q1>How do I add people?</div><div class=q id=q2>Who can edit?</div><div class=q id=q3>Is there a limit?</div>
+<script src=lib.js></script><script>
+window.D=7;window.seek=t=>{const L=$$('#A path');let q=[1,1,1],l=[1,1,1,1,1],hd=1;
+ if(t>=2){const o=io(p(t,2,2.4));q=q.map(()=>1-o);l=l.map(()=>1-o);hd=1-o;
+  if(t>=2.5){q=[0,1,2].map(i=>t<2.6+i*.45?0:back(p(t,2.6+i*.45,2.95+i*.45)));hd=eo(p(t,3.9,4.2));l=l.map((_,i)=>io(p(t,4.1+i*.2,4.55+i*.2)))}}
+ ['#q1','#q2','#q3'].forEach((s,i)=>{const e=$(s);e.style.transformOrigin='40px 100%';at(e,q[i]>0?1:0,0,0,Math.max(q[i],.01))});
+ $('#A h2').style.opacity=hd;L.forEach((e,i)=>dash(e,0,l[i]))};seek(0)</script>

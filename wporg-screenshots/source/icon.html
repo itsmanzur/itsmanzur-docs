@@ -1,0 +1,10 @@
+<!doctype html><link rel=stylesheet href=base.css><style>svg{display:block;width:256px;height:256px}text{font:800 150px SG}</style>
+<svg viewBox="0 0 256 256"><rect width="256" height="256" fill="#ffc933"/>
+<path d="M58 34H198a16 16 0 0 1 16 16V178a16 16 0 0 1-16 16H118L74 232V194H58a16 16 0 0 1-16-16V50a16 16 0 0 1 16-16Z" fill="#17203a"/>
+<text id="q" x="128" y="166" text-anchor="middle" fill="#ffc933">?</text>
+<g id="l" stroke-linecap="round" stroke-width="18" fill="none"><path d="M74 78H182" stroke="#fff"/><path d="M74 114H182" stroke="#ff6b4a"/><path d="M74 150H140" stroke="#fff"/></g></svg>
+<script src=lib.js></script><script>
+window.D=2.4;window.seek=t=>{const L=$$('#l path'),q=$('#q');q.style.transformOrigin='128px 114px';
+ if(t<.8){q.style.opacity=0;L.forEach((e,i)=>dash(e,io(p(t,.45+i*.05,.7+i*.05)),1));return}
+ const k=back(p(t,.8,1)),o=p(t,1.3,1.42);q.style.opacity=t<.8?0:1-o;q.style.transform=`scale(${k*(1-.3*o)})`;
+ L.forEach((e,i)=>dash(e,0,io(p(t,1.42+i*.12,1.67+i*.12))))};seek(0)</script>
