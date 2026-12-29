@@ -10,6 +10,7 @@ namespace ItsDZ\Doczur\Frontend;
 use ItsDZ\Doczur\Analytics\View_Tracker;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
+use ItsDZ\Doczur\Security\KB_Access;
 use ItsDZ\Doczur\Taxonomies\Section_Taxonomy;
 
 defined( 'ABSPATH' ) || exit;
@@ -31,15 +32,16 @@ final class Documentation {
 	private static $articles = array();
 
 	/**
-	 * Resolve a published project.
+	 * Resolve a published project the current visitor may read.
 	 *
 	 * @param int $kb_id Project ID.
 	 * @return \WP_Post|null
 	 */
 	public static function get_kb( $kb_id ) {
-		$kb = get_post( $kb_id );
+		// get_post( 0 ) would return the current post.
+		$kb = $kb_id ? get_post( $kb_id ) : null;
 
-		return $kb && KB_Post_Type::POST_TYPE === $kb->post_type && 'publish' === $kb->post_status ? $kb : null;
+		return $kb && KB_Post_Type::POST_TYPE === $kb->post_type && 'publish' === $kb->post_status && KB_Access::can_view( $kb->ID ) ? $kb : null;
 	}
 
 	/**
@@ -282,20 +284,34 @@ final class Documentation {
 	}
 
 	/**
-	 * First published documentation project (Free has one).
+	 * Published projects the current visitor may read, newest first.
+	 *
+	 * @return \WP_Post[]
+	 */
+	public static function get_published_kbs() {
+		return array_values(
+			array_filter(
+				get_posts(
+					array(
+						'numberposts' => -1,
+						'post_status' => 'publish',
+						'post_type'   => KB_Post_Type::POST_TYPE,
+					)
+				),
+				static function ( $kb ) {
+					return KB_Access::can_view( $kb->ID );
+				}
+			)
+		);
+	}
+
+	/**
+	 * Default documentation project: the newest one the visitor may read.
 	 *
 	 * @return \WP_Post|null
 	 */
 	public static function get_published_kb() {
-		$posts = get_posts(
-			array(
-				'numberposts' => 1,
-				'post_status' => 'publish',
-				'post_type'   => KB_Post_Type::POST_TYPE,
-			)
-		);
-
-		return $posts ? $posts[0] : null;
+		return self::get_published_kbs()[0] ?? null;
 	}
 
 	/**
@@ -308,20 +324,7 @@ final class Documentation {
 	 * @return \WP_Post|null
 	 */
 	public static function get_section_kb( $section_id ) {
-		$default = self::get_published_kb();
-
-		if ( ! $default || self::get_section_articles( $default->ID, $section_id ) ) {
-			return $default;
-		}
-
-		$projects = get_posts(
-			array(
-				'exclude'     => array( $default->ID ),
-				'numberposts' => -1,
-				'post_status' => 'publish',
-				'post_type'   => KB_Post_Type::POST_TYPE,
-			)
-		);
+		$projects = self::get_published_kbs();
 
 		foreach ( $projects as $project ) {
 			if ( self::get_section_articles( $project->ID, $section_id ) ) {
@@ -329,7 +332,7 @@ final class Documentation {
 			}
 		}
 
-		return $default;
+		return $projects[0] ?? null;
 	}
 
 	/**

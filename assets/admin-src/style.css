@@ -2637,3 +2637,21 @@
 		padding: 24px;
 	}
 }
+
+.itsdz-role-list {
+	margin: 16px 0 0;
+}
+
+.itsdz-role-list legend {
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+
+.itsdz-role-list p {
+	margin: 0 0 10px;
+	color: var(--itsdz-muted);
+}
+
+.itsdz-role-list .components-base-control {
+	margin-bottom: 8px;
+}

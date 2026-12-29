@@ -8,6 +8,7 @@
  */
 
 use ItsDZ\Doczur\Frontend\Documentation;
+use ItsDZ\Doczur\Security\KB_Access;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -59,6 +60,9 @@ if ( 'theme' === $itsdz_layout_mode ) {
 	class="<?php echo esc_attr( implode( ' ', $itsdz_docs_classes ) ); ?>"
 	data-kb-id="<?php echo esc_attr( (string) $itsdz_kb_id ); ?>"
 	data-rest-url="<?php echo esc_url( rest_url( 'itsdz/v1/' ) ); ?>"
+	<?php if ( ! KB_Access::is_public( $itsdz_kb_id ) ) : ?>
+	data-rest-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
+	<?php endif; ?>
 	data-theme="<?php echo esc_attr( $itsdz_theme_mode ); ?>"
 >
 	<a class="itsdz-skip-link" href="#itsdz-main"><?php esc_html_e( 'Skip to documentation', 'itsmanzur-docs' ); ?></a>

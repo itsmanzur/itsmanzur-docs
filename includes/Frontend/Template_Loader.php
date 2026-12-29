@@ -10,6 +10,7 @@ namespace ItsDZ\Doczur\Frontend;
 use ItsDZ\Doczur\Core\Service;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
+use ItsDZ\Doczur\Security\KB_Access;
 use ItsDZ\Doczur\Taxonomies\Section_Taxonomy;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,7 +25,7 @@ final class Template_Loader implements Service {
 	 * @return void
 	 */
 	public function register() {
-		add_action( 'template_redirect', array( $this, 'guard_article' ), 1 );
+		add_action( 'template_redirect', array( $this, 'guard_content' ), 1 );
 		add_filter( 'template_include', array( $this, 'select_template' ), 99 );
 		add_filter( 'document_title_parts', array( $this, 'document_title' ) );
 		add_filter( 'the_content', array( $this, 'inject_lazy_images' ) );
@@ -73,13 +74,41 @@ final class Template_Loader implements Service {
 	}
 
 	/**
-	 * Prevent a published article from exposing an unpublished or missing KB.
+	 * Stop visitors from opening content whose project they may not read.
 	 *
 	 * @return void
 	 */
-	public function guard_article() {
-		if ( ! is_singular( Article_Post_Type::POST_TYPE ) || Documentation::get_article_kb( get_queried_object_id() ) ) {
+	public function guard_content() {
+		$post_id = get_queried_object_id();
+
+		if ( is_tax( Section_Taxonomy::TAXONOMY ) ) {
+			$kb    = Documentation::get_section_kb( $post_id );
+			$kb_id = $kb ? $kb->ID : 0;
+		} elseif ( is_singular( KB_Post_Type::POST_TYPE ) ) {
+			$kb_id = $post_id;
+		} elseif ( is_singular( Article_Post_Type::POST_TYPE ) ) {
+			$kb_id = absint( get_post_meta( $post_id, '_itsdz_kb_id', true ) );
+		} else {
 			return;
+		}
+
+		if ( ! KB_Access::is_public( $kb_id ) ) {
+			// Page caches must never store a restricted page.
+			nocache_headers();
+			defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
+		}
+
+		if ( is_tax() ) {
+			return;
+		}
+
+		if ( KB_Access::can_view( $kb_id ) && ( is_singular( KB_Post_Type::POST_TYPE ) || Documentation::get_kb( $kb_id ) ) ) {
+			return;
+		}
+
+		if ( ! is_user_logged_in() && 'publish' === get_post_status( $kb_id ) && 'publish' === get_post_status( $post_id ) ) {
+			wp_safe_redirect( wp_login_url( (string) get_permalink( $post_id ) ) );
+			exit;
 		}
 
 		global $wp_query;

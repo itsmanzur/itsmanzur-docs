@@ -7,6 +7,8 @@
 
 namespace ItsDZ\Doczur\REST;
 
+use ItsDZ\Doczur\Security\Capabilities;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -53,6 +55,10 @@ final class Settings_Controller extends REST_Controller {
 						'show_powered_by'          => array(
 							'type' => 'boolean',
 						),
+						'manager_roles'            => array(
+							'type'  => 'array',
+							'items' => array( 'type' => 'string' ),
+						),
 					),
 				),
 			)
@@ -69,6 +75,9 @@ final class Settings_Controller extends REST_Controller {
 			array(
 				'delete_data_on_uninstall' => (bool) get_option( self::DELETE_DATA_OPTION, false ),
 				'show_powered_by'          => (bool) get_option( self::SHOW_POWERED_BY_OPTION, false ),
+				'can_manage_site'          => current_user_can( 'manage_options' ),
+				'manager_roles'            => Capabilities::manager_roles(),
+				'reader_roles'             => array_map( 'translate_user_role', wp_roles()->role_names ),
 			)
 		);
 	}
@@ -77,9 +86,21 @@ final class Settings_Controller extends REST_Controller {
 	 * Update the settings.
 	 *
 	 * @param \WP_REST_Request $request Request object.
-	 * @return \WP_REST_Response
+	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function update_settings( $request ) {
+		$roles = $request->get_param( 'manager_roles' );
+
+		// Editors may manage documentation, but not who else can or whether
+		// everything is erased with the plugin.
+		if ( ( null !== $roles || null !== $request->get_param( 'delete_data_on_uninstall' ) ) && ! current_user_can( 'manage_options' ) ) {
+			return new \WP_Error( 'itsdz_rest_forbidden', __( 'Only a site administrator can change this setting.', 'itsmanzur-docs' ), array( 'status' => 403 ) );
+		}
+
+		if ( null !== $roles ) {
+			Capabilities::set_manager_roles( $roles );
+		}
+
 		if ( null !== $request->get_param( 'delete_data_on_uninstall' ) ) {
 			update_option( self::DELETE_DATA_OPTION, (bool) $request->get_param( 'delete_data_on_uninstall' ), false );
 		}

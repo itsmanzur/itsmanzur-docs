@@ -573,6 +573,7 @@ final class KB_Controller extends REST_Controller {
 			'_itsdz_kb_show_related',
 			'_itsdz_kb_show_print',
 			'_itsdz_kb_show_share',
+			'_itsdz_kb_access',
 			'_itsdz_kb_custom_css',
 			'_itsdz_kb_header_links',
 			'_itsdz_kb_active_version',

@@ -13,7 +13,8 @@ import { __, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import { api } from '../api';
 import { store } from '../store';
-import type { HeaderLink, Project } from '../types';
+import type { HeaderLink, Project, SiteSettings } from '../types';
+import { AudienceField, ManagerRoles } from './AccessSettings';
 import { getOnboardingStatus } from './onboarding/onboardingApi';
 
 function parseLinks( raw: string | undefined ): HeaderLink[] {
@@ -92,6 +93,11 @@ export function Settings( {
 	const [ showShare, setShowShare ] = useState(
 		asFlag( project.meta._itsdz_kb_show_share )
 	);
+	const [ access, setAccess ] = useState(
+		project.meta._itsdz_kb_access || 'public'
+	);
+	const [ siteSettings, setSiteSettings ] =
+		useState< SiteSettings | null >( null );
 	const [ showPrint, setShowPrint ] = useState(
 		asFlag( project.meta._itsdz_kb_show_print )
 	);
@@ -156,6 +162,7 @@ export function Settings( {
 		api.getSettings()
 			.then( ( result ) => {
 				if ( ! cancelled ) {
+					setSiteSettings( result );
 					setDeleteDataOnUninstall( result.delete_data_on_uninstall );
 					setShowPoweredBy( result.show_powered_by );
 				}
@@ -343,6 +350,7 @@ export function Settings( {
 					_itsdz_kb_show_related: showRelated ? '1' : '0',
 					_itsdz_kb_show_print: showPrint ? '1' : '0',
 					_itsdz_kb_show_share: showShare ? '1' : '0',
+					_itsdz_kb_access: access,
 					_itsdz_kb_custom_css: customCss,
 					_itsdz_kb_header_links: JSON.stringify(
 						headerLinks.filter(
@@ -654,6 +662,33 @@ export function Settings( {
 					</CardBody>
 				</Card>
 
+				{ siteSettings && (
+					<Card className="itsdz-settings-card">
+						<CardBody>
+							<div className="itsdz-settings-card-header">
+								<span
+									className="dashicons dashicons-lock"
+									aria-hidden="true"
+								/>
+								<h2>
+									{ __( 'Access', 'itsmanzur-docs' ) }
+								</h2>
+							</div>
+							<AudienceField
+								value={ access }
+								roles={ siteSettings.reader_roles }
+								onChange={ setAccess }
+							/>
+							{ siteSettings.can_manage_site && (
+								<ManagerRoles
+									settings={ siteSettings }
+									onSaved={ setSiteSettings }
+								/>
+							) }
+						</CardBody>
+					</Card>
+				) }
+
 				<Card className="itsdz-settings-card">
 					<CardBody>
 						<div className="itsdz-settings-card-header">
@@ -797,7 +832,10 @@ export function Settings( {
 								'itsmanzur-docs'
 							) }
 							checked={ deleteDataOnUninstall }
-							disabled={ deleteDataSaving }
+							disabled={
+								deleteDataSaving ||
+								! siteSettings?.can_manage_site
+							}
 							onChange={ ( checked: boolean ) =>
 								void toggleDeleteDataOnUninstall( checked )
 							}

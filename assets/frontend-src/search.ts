@@ -1,4 +1,5 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { requestHeaders } from './request';
 import { report } from './tracking';
 
 interface SearchResult {
@@ -140,7 +141,10 @@ export function initSearch( root: HTMLElement ) {
 			url.searchParams.set( 'kb_id', root.dataset.kbId || '0' );
 			url.searchParams.set( 'q', query );
 			url.searchParams.set( 'limit', '10' );
-			const response = await fetch( url, { signal: controller.signal } );
+			const response = await fetch( url, {
+				headers: requestHeaders( root ),
+				signal: controller.signal,
+			} );
 			if ( ! response.ok ) {
 				throw new Error();
 			}

@@ -12,6 +12,8 @@ export interface ProjectMeta {
 	_itsdz_kb_show_related: '0' | '1';
 	_itsdz_kb_show_print: '0' | '1';
 	_itsdz_kb_show_share: '0' | '1';
+	/** `public`, `members`, or `roles:` followed by role slugs. */
+	_itsdz_kb_access: string;
 	_itsdz_kb_custom_css: string;
 	_itsdz_kb_header_links: string;
 	_itsdz_kb_active_version: number;
@@ -96,6 +98,21 @@ export interface Report {
 		popular: ReportSearch[];
 		no_results: ReportSearch[];
 	};
+}
+
+export interface SiteSettings {
+	delete_data_on_uninstall: boolean;
+	show_powered_by: boolean;
+	/** Whether the current user may change site-wide permissions. */
+	can_manage_site: boolean;
+	manager_roles: {
+		slug: string;
+		name: string;
+		can_manage: boolean;
+		locked: boolean;
+	}[];
+	/** Role names by slug. */
+	reader_roles: Record< string, string >;
 }
 
 export interface HeaderLink {

@@ -1,3 +1,5 @@
+import { requestHeaders } from './request';
+
 /**
  * Send a small background report that survives leaving the page.
  *
@@ -12,9 +14,8 @@ export function report(
 ) {
 	void fetch( `${ root.dataset.restUrl }track/${ endpoint }`, {
 		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
+		headers: requestHeaders( root ),
 		body: JSON.stringify( data ),
-		credentials: 'omit',
 		keepalive: true,
 	} ).catch( () => undefined );
 }

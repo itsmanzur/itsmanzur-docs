@@ -1,14 +1,9 @@
 import apiFetch from '@wordpress/api-fetch';
 import { sortSections } from './sections';
-import type { Article, Project, Report, Section } from './types';
+import type { Article, Project, Report, Section, SiteSettings } from './types';
 
 apiFetch.use( apiFetch.createNonceMiddleware( window.itsdzAdmin.restNonce ) );
 apiFetch.use( apiFetch.createRootURLMiddleware( window.itsdzAdmin.restRoot ) );
-
-type DoczurSettings = {
-	delete_data_on_uninstall: boolean;
-	show_powered_by: boolean;
-};
 
 export const api = {
 	listProjects: () => apiFetch< Project[] >( { path: '/itsdz/v1/kb' } ),
@@ -151,11 +146,15 @@ export const api = {
 			data: { kb_id: kbId, articles },
 		} ),
 	getSettings: () =>
-		apiFetch< DoczurSettings >( {
+		apiFetch< SiteSettings >( {
 			path: '/itsdz/v1/settings',
 		} ),
-	updateSettings: ( payload: Partial< DoczurSettings > ) =>
-		apiFetch< DoczurSettings >( {
+	updateSettings: ( payload: {
+		delete_data_on_uninstall?: boolean;
+		show_powered_by?: boolean;
+		manager_roles?: string[];
+	} ) =>
+		apiFetch< SiteSettings >( {
 			path: '/itsdz/v1/settings',
 			method: 'PUT',
 			data: payload,

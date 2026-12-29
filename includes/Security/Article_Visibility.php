@@ -1,6 +1,6 @@
 <?php
 /**
- * Public visibility boundary for documentation articles.
+ * Visibility boundary for documentation projects and articles.
  *
  * WordPress only looks at an article's own status, so a published article
  * inside a draft project would otherwise be readable through core surfaces the
@@ -20,7 +20,10 @@ use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Hides articles whose project is not published from everyone but managers.
+ * Hides content the visitor may not read from every core surface.
+ *
+ * Articles need a published project, and restricted projects are only shown to
+ * their audience. Documentation managers always see everything.
  */
 final class Article_Visibility implements Service {
 	/**
@@ -29,46 +32,69 @@ final class Article_Visibility implements Service {
 	 * @return void
 	 */
 	public function register() {
-		add_filter( 'posts_where', array( $this, 'filter_query' ), 10 );
+		add_filter( 'posts_where', array( $this, 'filter_query' ), 10, 2 );
 		add_filter( 'rest_request_before_callbacks', array( $this, 'guard_rest_item' ), 10, 3 );
 		add_filter( 'oembed_request_post_id', array( $this, 'guard_oembed' ) );
 	}
 
 	/**
-	 * Whether the current visitor may see this article's project.
+	 * Whether the current visitor may see this article or project.
 	 *
-	 * @param int $article_id Article ID.
+	 * @param int $post_id Article or project ID.
 	 * @return bool
 	 */
-	public static function can_view( $article_id ) {
-		return self::is_manager() || null !== Documentation::get_article_kb( $article_id );
+	public static function can_view( $post_id ) {
+		if ( self::is_manager() ) {
+			return true;
+		}
+
+		return null !== ( KB_Post_Type::POST_TYPE === get_post_type( $post_id ) ? Documentation::get_kb( $post_id ) : Documentation::get_article_kb( $post_id ) );
 	}
 
 	/**
-	 * Exclude articles of unpublished projects from post queries.
+	 * Exclude unpublished and restricted projects and their articles from queries.
 	 *
 	 * Runs on the finished WHERE clause, so it covers every WP_Query that can
 	 * return articles, whether by explicit type, `any`, or a taxonomy archive.
 	 *
-	 * @param string $where SQL WHERE clause.
+	 * @param string         $where SQL WHERE clause.
+	 * @param \WP_Query|null $query Query being built.
 	 * @return string
 	 */
-	public function filter_query( $where ) {
+	public function filter_query( $where, $query = null ) {
 		global $wpdb;
 
-		if ( ! str_contains( $where, Article_Post_Type::POST_TYPE ) || self::is_manager() ) {
+		$has_articles = str_contains( $where, Article_Post_Type::POST_TYPE );
+
+		if ( ( ! $has_articles && ! str_contains( $where, KB_Post_Type::POST_TYPE ) ) || self::is_manager() ) {
 			return $where;
 		}
 
-		return $where . $wpdb->prepare(
-			' AND ( %i.post_type <> %s OR EXISTS (
+		// A page opened directly is handled by Template_Loader, which can offer
+		// the login form instead of a plain 404.
+		$hidden = $query instanceof \WP_Query && $query->is_main_query() && $query->is_singular() ? array() : KB_Access::hidden_ids();
+		$hidden = implode( ',', array_map( 'absint', $hidden ) );
+
+		if ( $hidden ) {
+			$where .= " AND {$wpdb->posts}.ID NOT IN ({$hidden})";
+		}
+
+		if ( ! $has_articles ) {
+			return $where;
+		}
+
+		$hidden = $hidden ? " AND itsdz_kb.ID NOT IN ({$hidden})" : '';
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- A list of integers.
+		$where .= $wpdb->prepare(
+			" AND ( %i.post_type <> %s OR EXISTS (
 				SELECT 1 FROM %i AS itsdz_pm
 				INNER JOIN %i AS itsdz_kb ON itsdz_kb.ID = CAST( itsdz_pm.meta_value AS UNSIGNED )
 				WHERE itsdz_pm.post_id = %i.ID
 					AND itsdz_pm.meta_key = %s
 					AND itsdz_kb.post_type = %s
-					AND itsdz_kb.post_status = %s
-			) )',
+					AND itsdz_kb.post_status = %s{$hidden}
+			) )",
 			$wpdb->posts,
 			Article_Post_Type::POST_TYPE,
 			$wpdb->postmeta,
@@ -78,10 +104,13 @@ final class Article_Visibility implements Service {
 			KB_Post_Type::POST_TYPE,
 			'publish'
 		);
+		// phpcs:enable
+
+		return $where;
 	}
 
 	/**
-	 * Answer 404 when a hidden article is requested by ID over core REST.
+	 * Answer 404 when a hidden article or project is requested by ID over core REST.
 	 *
 	 * @param mixed            $response Result to send, or null to continue.
 	 * @param array            $handler  Matched route handler.
@@ -91,7 +120,7 @@ final class Article_Visibility implements Service {
 	public function guard_rest_item( $response, $handler, $request ) {
 		unset( $handler );
 
-		if ( is_wp_error( $response ) || ! preg_match( '#^/wp/v2/' . Article_Post_Type::POST_TYPE . '/(\d+)#', $request->get_route(), $matches ) ) {
+		if ( is_wp_error( $response ) || ! preg_match( '#^/wp/v2/(?:' . Article_Post_Type::POST_TYPE . '|' . KB_Post_Type::POST_TYPE . ')/(\d+)#', $request->get_route(), $matches ) ) {
 			return $response;
 		}
 
@@ -103,13 +132,13 @@ final class Article_Visibility implements Service {
 	}
 
 	/**
-	 * Refuse oEmbed data for hidden articles.
+	 * Refuse oEmbed data for hidden articles and projects.
 	 *
 	 * @param int $post_id Resolved post ID.
 	 * @return int
 	 */
 	public function guard_oembed( $post_id ) {
-		return Article_Post_Type::POST_TYPE === get_post_type( $post_id ) && ! self::can_view( $post_id ) ? 0 : $post_id;
+		return in_array( get_post_type( $post_id ), array( Article_Post_Type::POST_TYPE, KB_Post_Type::POST_TYPE ), true ) && ! self::can_view( $post_id ) ? 0 : $post_id;
 	}
 
 	/**

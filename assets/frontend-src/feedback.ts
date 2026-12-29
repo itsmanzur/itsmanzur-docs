@@ -1,4 +1,5 @@
 import { __ } from '@wordpress/i18n';
+import { requestHeaders } from './request';
 
 export function initFeedback( root: HTMLElement ) {
 	const feedback = root.querySelector< HTMLElement >(
@@ -40,7 +41,7 @@ export function initFeedback( root: HTMLElement ) {
 		try {
 			const response = await fetch( `${ restUrl }feedback/comment`, {
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+				headers: requestHeaders( root ),
 				body: JSON.stringify( { ...vote, comment } ),
 			} );
 
@@ -71,7 +72,7 @@ export function initFeedback( root: HTMLElement ) {
 			try {
 				const response = await fetch( `${ restUrl }feedback`, {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
+					headers: requestHeaders( root ),
 					body: JSON.stringify( {
 						article_id: Number( feedback.dataset.articleId ),
 						helpful: button.dataset.helpful === 'true',

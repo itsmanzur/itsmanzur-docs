@@ -230,6 +230,26 @@ if ( ! function_exists( 'flush_rewrite_rules' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_cache_get_last_changed' ) ) {
+	/**
+	 * Stub of the cache version lookup.
+	 *
+	 * @return string
+	 */
+	function wp_cache_get_last_changed() {
+		return '0';
+	}
+
+	/**
+	 * Cache stub: unit tests have no restricted projects.
+	 *
+	 * @return array
+	 */
+	function wp_cache_get() {
+		return array();
+	}
+}
+
 if ( ! function_exists( 'get_post_meta' ) ) {
 	/**
 	 * Resolve isolated test post meta.

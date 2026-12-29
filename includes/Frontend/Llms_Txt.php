@@ -18,6 +18,7 @@ namespace ItsDZ\Doczur\Frontend;
 
 use ItsDZ\Doczur\Core\Service;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
+use ItsDZ\Doczur\Security\KB_Access;
 use ItsDZ\Doczur\Utils\Cache;
 
 defined( 'ABSPATH' ) || exit;
@@ -64,6 +65,22 @@ final class Llms_Txt implements Service {
 		add_action( 'save_post_' . KB_Post_Type::POST_TYPE, array( $this, 'flush_cache' ) );
 		add_action( 'save_post_itsdz_doc', array( $this, 'flush_cache' ) );
 		add_action( 'deleted_post', array( $this, 'flush_cache' ) );
+		add_action( 'added_post_meta', array( $this, 'flush_on_access_change' ), 10, 3 );
+		add_action( 'updated_post_meta', array( $this, 'flush_on_access_change' ), 10, 3 );
+	}
+
+	/**
+	 * Drop the cached documents when a project's audience changes.
+	 *
+	 * @param int    $meta_id  Meta ID.
+	 * @param int    $post_id  Post ID.
+	 * @param string $meta_key Meta key.
+	 * @return void
+	 */
+	public function flush_on_access_change( $meta_id, $post_id, $meta_key ) {
+		if ( KB_Access::META_KEY === $meta_key ) {
+			$this->flush_cache();
+		}
 	}
 
 	/**
@@ -204,6 +221,11 @@ final class Llms_Txt implements Service {
 		}
 
 		foreach ( $projects as $project ) {
+			// The document is cached for everyone, so it only lists public projects.
+			if ( ! KB_Access::is_public( $project->ID ) ) {
+				continue;
+			}
+
 			$lines[] = '## ' . $this->clean( get_the_title( $project ) );
 			$lines[] = '';
 
