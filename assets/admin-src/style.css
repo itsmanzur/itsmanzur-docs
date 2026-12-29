@@ -163,6 +163,29 @@
 	max-width: 260px;
 }
 
+/* On phones the project name needs a row of its own to stay readable. */
+@media (max-width: 600px) {
+	.itsdz-topbar {
+		flex-wrap: wrap;
+		gap: 10px;
+		height: auto;
+		padding: 12px 14px;
+	}
+
+	.itsdz-project-switcher {
+		width: 100%;
+	}
+
+	.itsdz-project-switcher > :first-child {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.itsdz-project-switcher select {
+		max-width: 100%;
+	}
+}
+
 .itsdz-reports .itsdz-settings-header {
 	display: flex;
 	align-items: flex-end;
@@ -2624,6 +2647,7 @@
 }
 
 @media (max-width: 780px) {
+
 	.itsdz-onboarding-welcome,
 	.itsdz-onboarding-split,
 	.itsdz-onboarding-nav-grid,

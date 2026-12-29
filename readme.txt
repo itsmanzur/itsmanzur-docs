@@ -2,8 +2,8 @@
 Contributors: itsmanzur
 Tags: documentation, knowledge base, docs, help center, product docs
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.1.2
+Tested up to: 7.2
+Stable tag: 1.2.0
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,26 +22,34 @@ Most documentation plugins load heavy JavaScript, conflict with popular themes, 
 * **Zero theme conflict** — Every frontend element is scoped under `.itsdz-docs`, so Nirdeshio never leaks styles into your theme.
 * **Ultra-light frontend** — Less than 30 KB of JavaScript (gzipped). The search modal loads on-demand only when the user opens it.
 * **No jQuery** — Built with modern Vanilla TypeScript and React for the admin.
-* **Performance-first** — Views are buffered and written to the database in batches every 5 minutes, not on every page load.
+* **Works with page caching** — Views, searches, and feedback are counted from the browser, so cached pages count too.
+* **Everything included** — There is no paid version and nothing is locked.
 
-= Free Features =
+= Features =
 
 * Documentation projects (knowledge bases) — no cap, create as many as you need
 * Unlimited sections (3 levels deep), unlimited articles
 * **Sections manager** — a dedicated screen to create, rename, re-nest, icon, and delete sections without touching individual articles
 * Drag-and-drop article ordering
 * Gutenberg block editor support + shortcodes
-* **Instant full-text search** (MySQL FULLTEXT — no `LIKE %keyword%`)
+* **Instant search** — finds partial words, forgives typing mistakes, works in any language, and can be used entirely from the keyboard
+* **AI answers (optional)** — readers ask a question and get a short answer with links to the articles it came from. Uses your own AI provider through the AI client in WordPress 7.0. Off until you turn it on
+* **Versions** — label articles v1, v2 and readers get a version switcher. Older versions show a notice
+* **Restricted projects** — open a project to everyone, signed-in users, or selected roles
+* **Documentation managers** — let editors or other roles manage documentation without making them administrators
+* **Reports** — most read articles, what readers search for, searches without results, and feedback comments
+* **Move from another plugin** — copy projects, categories, tags, and order from BetterDocs, with redirects from the old article addresses
+* **Elementor widget** and content settings for **WPML** and **Polylang**
 * Auto-generated table of contents, breadcrumbs, Previous / Next navigation
 * Related articles
 * Light / dark mode (respects system preference, user-toggleable)
 * Print-friendly layout
 * Mobile slide-out navigation
-* "Was this helpful?" feedback system
+* "Was this helpful?" feedback, with an optional comment on what was missing
 * Reading time estimate, author byline, and last-updated date
 * Content freshness tracking — log a review date per article and spot stale docs at a glance
 * **WordPress dashboard widget** — see draft, stale, and unsectioned article counts without leaving your Dashboard
-* Basic view counter (buffered, performance-safe)
+* View counts per article
 * Two layout modes: **canvas** (full-page, no theme header/footer) and **theme** (integrates with your active theme)
 * Three template styles: **Clean**, **Modern**, **Compact**
 * Custom brand color per knowledge base
@@ -50,11 +58,11 @@ Most documentation plugins load heavy JavaScript, conflict with popular themes, 
 * **Header links** — add up to 4 custom links (e.g. "Contact support", "Changelog") to the documentation header
 * **Custom CSS per project** — fine-tune the look of a specific knowledge base without a child theme
 * Import / export (JSON)
-* **Markdown import** — drop in a `.md` file and it lands as a draft article, ready to review and publish
+* **Markdown import** — import many `.md` files or a whole folder at once. Folders become sections
 * One-click sample content — publishes a complete demo knowledge base so you can see the result before writing anything, and removes it just as easily
 * **Glossary** — define your product's terminology once; the first mention of each term in an article is highlighted with a tooltip definition, and the full list can be embedded anywhere
 * Translation-ready, RTL support
-* SEO plugin compatible (Yoast SEO, Rank Math, AIOSEO)
+* Article and breadcrumb structured data, compatible with Yoast SEO, Rank Math, and AIOSEO
 
 = AI-Ready Documentation =
 
@@ -90,30 +98,33 @@ Glossary auto-highlighting never touches links, headings or code samples, and ca
 
 `add_filter( 'itsdz_glossary_autolink', '__return_false' );`
 
-= Nirdeshio Pro =
-
-**Available now**, as a separate add-on plugin (requires this free plugin to be active):
-
-* WooCommerce integration — link articles to products; linked products automatically get a "Documentation" tab listing them
-
-**Coming soon to Nirdeshio Pro:**
-
-* Knowledge base switcher UI for managing many projects at once
-* Product versioning (v1.x / v2.x switcher with version-specific URLs)
-* Advanced analytics dashboard (health score, no-result searches, exit rate)
-* Access control (role-based, password-protected, buyer-gated docs)
-* Additional templates + visual customizer
-* Contributor workflow (review, approval, scheduled publishing)
-* Importers for BetterDocs, EazyDocs, weDocs, Echo Knowledge Base, Markdown, CSV
-* AI assistant (outline generator, draft from existing content, FAQ generator)
-
 = Privacy =
 
-Nirdeshio does not send any data to external servers. The "Was this helpful?" feedback and view counts are stored locally in your WordPress database. IP addresses are stored as irreversible hashes (SHA-256) for rate-limiting purposes only.
+Nirdeshio sends nothing to external servers unless you turn on AI answers (see "External services").
 
-Optional setup analytics are **off by default**. If you check “Help improve Nirdeshio by sharing anonymous setup analytics” during the onboarding wizard, Nirdeshio stores only a step number and a timestamp in your local database so you can see setup drop-off in Settings. No personal data, IP address, email, or documentation content is recorded, and nothing is sent to Nirdeshio or any other remote server.
+What is stored in your own database:
+
+* **Views** — a number per article and day. Nothing about the visitor.
+* **Searches** — the words searched, the number of results, and the article opened, kept for 180 days. Nothing about the visitor.
+* **Feedback** — the vote, an optional comment, and an irreversible hash of the IP address that prevents repeated votes. You can delete comments under Reports.
+
+IP addresses are otherwise used only as short-lived hashes to limit repeated requests. Behind a CDN or proxy, use the `itsdz_client_ip` filter to provide the visitor's real address.
+
+Setup analytics are **off by default**. If you check "Help improve Nirdeshio" in the wizard, a step number and time are stored in your own database. Nothing is sent to anyone.
 
 When uninstalling, data is deleted only if you opt in to data removal in the plugin settings. By default, your content and settings are preserved.
+
+= External services =
+
+**AI answers** are off by default and need WordPress 7.0 or newer. They work only after an administrator connects an AI provider under Settings → Connectors and turns the feature on for a project.
+
+When a reader then presses "Ask AI", their question and the text of the few articles that match it are sent to the provider you connected, to write the answer. Nothing is sent while typing. No name, email, or IP address of the reader is included. Nirdeshio never sees or stores your API key.
+
+The provider's own terms and privacy policy apply, and it may charge you. For the providers WordPress lists by default:
+
+* Anthropic: [terms](https://www.anthropic.com/legal/commercial-terms), [privacy](https://www.anthropic.com/legal/privacy)
+* Google: [terms](https://ai.google.dev/gemini-api/terms), [privacy](https://policies.google.com/privacy)
+* OpenAI: [terms](https://openai.com/policies/services-agreement/), [privacy](https://openai.com/policies/privacy-policy/)
 
 = Source Code =
 
@@ -150,12 +161,12 @@ No — in fact, we designed Nirdeshio specifically to avoid the performance prob
 
 * Assets load **only on documentation pages** (conditional enqueue).
 * The search modal JavaScript is loaded **on-demand**, only when the user opens the search.
-* Page views are written to the database in **5-minute batches**, never on every request.
+* Views are counted by a small background request after the page has loaded.
 * The frontend bundle is under **30 KB gzipped**.
 
 = How is Nirdeshio search different from the built-in WordPress search? =
 
-Nirdeshio uses a dedicated search index table with MySQL **FULLTEXT** indexing. It never runs `LIKE %keyword%` queries against `wp_posts`, which are slow and load your entire database. Searches are also cached in the object cache (Redis / Memcached if available, transients otherwise).
+Nirdeshio uses a dedicated search index table with MySQL **FULLTEXT** indexing. Your posts table is never scanned. When the exact words are not found, it also looks inside words and tries the closest spelling. Searches are cached in the object cache (Redis / Memcached if available, transients otherwise).
 
 = Can I use Nirdeshio with the Classic Editor? =
 
@@ -173,9 +184,21 @@ Yes. Nirdeshio is fully internationalized (i18n). All strings use the `itsmanzur
 
 Yes. The compiled CSS includes an automatically generated RTL stylesheet (`style-frontend-rtl.css`) loaded by WordPress when an RTL language is active.
 
-= How many knowledge bases can I have in the free version? =
+= Is there a paid version? =
 
-As many as you like — there is no limit in the free version.
+No. Every feature is included, and you can create as many knowledge bases, sections, and articles as you like.
+
+= How do I move from BetterDocs? =
+
+Go to **Nirdeshio → Import / Export** while the BetterDocs content is still in your database. Your original articles are copied, not changed, so you can compare before you deactivate anything. Once the old plugin is off, its article addresses redirect to the new ones.
+
+= What do AI answers cost? =
+
+Nirdeshio charges nothing. Your AI provider bills you for each new answer. You set the most new answers per day (100 by default) and may name a cheaper model. Repeated questions reuse the saved answer.
+
+= Can AI answers reveal private articles? =
+
+No. Only articles the reader could open anyway are used. Drafts, password-protected articles, and projects the reader has no access to are never sent.
 
 = Where is my data stored? =
 
@@ -192,7 +215,21 @@ All data is stored in your WordPress database. Nirdeshio creates four custom tab
 
 == Changelog ==
 
-= 1.1.2 =
+= 1.2.0 =
+**New**
+
+* Search finds partial words, corrects typing mistakes, works in languages without spaces, and highlights the words in the opened article.
+* Optional AI answers with links to their sources, using your own provider through WordPress 7.0.
+* Reports: views over time, popular articles, searches with and without results, and feedback comments.
+* Restricted projects for signed-in users or selected roles.
+* Choose which roles may manage documentation.
+* Version switcher for readers, with a default version and a notice on other versions.
+* Copy documentation from BetterDocs, with redirects from the old addresses.
+* Import many Markdown files or a folder at once, including tables and front matter.
+* Drag sections into any order. Previous and Next follow the sidebar.
+* Switch between projects from every Nirdeshio screen.
+* Elementor widget, WPML and Polylang settings, and breadcrumb structured data.
+
 **Security**
 
 * Published articles inside a draft project are no longer readable through the WordPress REST API, site search, feeds, sitemaps, or oEmbed.
@@ -200,13 +237,17 @@ All data is stored in your WordPress database. Nirdeshio creates four custom tab
 
 **Fixes**
 
+* Views are counted on cached pages, and simultaneous views are no longer lost.
 * Backslashes in article and project text (code samples, Windows paths, PHP namespaces) are no longer removed when you save, change status, or import.
 * Header link labels in Bengali and other non-Latin scripts, or with quotation marks, are saved correctly. Labels damaged by an earlier version need to be typed once more.
 * Section and tag pages no longer return "not found".
 * Saving Settings no longer changes your documentation URL. When you do change the URL base, old links redirect to the new address.
+* The setup wizard works for a second project that reuses a section name.
+* Reading time is correct in Bengali, Chinese, Japanese, and other scripts.
 * Header links no longer cover the menu button on phones.
 * Links and the active sidebar item are readable in dark mode, including with a custom brand color.
 * Section icons are visible to logged-out visitors.
+* Uninstalling with "Delete all data" now removes everything, on every site of a network.
 
 = 1.1.1 =
 **New: Onboarding wizard**
@@ -310,8 +351,8 @@ All data is stored in your WordPress database. Nirdeshio creates four custom tab
 
 == Upgrade Notice ==
 
-= 1.1.2 =
-Security update: fixes unpublished and password-protected documentation being readable by visitors. Also fixes lost backslashes, broken section pages, and changing URLs. Update recommended.
+= 1.2.0 =
+Security update: fixes unpublished and password-protected documentation being readable by visitors. Also adds better search, reports, restricted projects, versions, and optional AI answers.
 
 = 1.1.1 =
 Adds a skippable first-run setup wizard, the [nirdeshio_docs] shortcode, and an optional local-only setup analytics toggle. Existing documentation is not changed.

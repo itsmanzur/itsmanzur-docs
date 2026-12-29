@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Nirdeshio
  * Description:       Product documentation, knowledge base, and help center for WordPress.
- * Version:           1.1.2
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            ItsDZ
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ITSDZ_VERSION', '1.1.2' );
+define( 'ITSDZ_VERSION', '1.2.0' );
 define( 'ITSDZ_DB_VERSION', '1.1.0' );
 define( 'ITSDZ_PLUGIN_FILE', __FILE__ );
 define( 'ITSDZ_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
