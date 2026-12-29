@@ -177,12 +177,14 @@ final class Transfer_Controller extends REST_Controller {
 
 		foreach ( $articles as $index => $article ) {
 			$post_id = wp_insert_post(
-				array(
-					'menu_order'   => isset( $article['menu_order'] ) ? absint( $article['menu_order'] ) : 0,
-					'post_content' => isset( $article['content'] ) && is_scalar( $article['content'] ) ? wp_kses_post( $article['content'] ) : '',
-					'post_status'  => 'draft',
-					'post_title'   => sanitize_text_field( $article['title'] ),
-					'post_type'    => Article_Post_Type::POST_TYPE,
+				wp_slash(
+					array(
+						'menu_order'   => isset( $article['menu_order'] ) ? absint( $article['menu_order'] ) : 0,
+						'post_content' => isset( $article['content'] ) && is_scalar( $article['content'] ) ? wp_kses_post( $article['content'] ) : '',
+						'post_status'  => 'draft',
+						'post_title'   => sanitize_text_field( $article['title'] ),
+						'post_type'    => Article_Post_Type::POST_TYPE,
+					)
 				),
 				true
 			);
@@ -198,7 +200,7 @@ final class Transfer_Controller extends REST_Controller {
 			}
 
 			if ( ! empty( $article['tags'] ) && is_array( $article['tags'] ) ) {
-				wp_set_object_terms( $post_id, $this->sanitize_term_names( $article['tags'] ), 'itsdz_tag' );
+				wp_set_object_terms( $post_id, wp_slash( $this->sanitize_term_names( $article['tags'] ) ), 'itsdz_tag' );
 			}
 
 			$created[] = $post_id;
@@ -299,12 +301,12 @@ final class Transfer_Controller extends REST_Controller {
 				continue;
 			}
 
-			$existing = term_exists( $name, 'itsdz_section', $parent );
+			$existing = term_exists( wp_slash( $name ), 'itsdz_section', $parent );
 
 			if ( $existing ) {
 				$term_id = is_array( $existing ) ? absint( $existing['term_id'] ) : absint( $existing );
 			} else {
-				$inserted = wp_insert_term( $name, 'itsdz_section', array( 'parent' => $parent ) );
+				$inserted = wp_insert_term( wp_slash( $name ), 'itsdz_section', array( 'parent' => $parent ) );
 
 				if ( is_wp_error( $inserted ) ) {
 					$term_id = absint( $inserted->get_error_data( 'term_exists' ) );

@@ -298,6 +298,40 @@ final class Documentation {
 	}
 
 	/**
+	 * Published project a section archive belongs to.
+	 *
+	 * Sections are shared by all projects. Prefer the default project, then any
+	 * published project that has articles in the section.
+	 *
+	 * @param int $section_id Section term ID.
+	 * @return \WP_Post|null
+	 */
+	public static function get_section_kb( $section_id ) {
+		$default = self::get_published_kb();
+
+		if ( ! $default || self::get_section_articles( $default->ID, $section_id ) ) {
+			return $default;
+		}
+
+		$projects = get_posts(
+			array(
+				'exclude'     => array( $default->ID ),
+				'numberposts' => -1,
+				'post_status' => 'publish',
+				'post_type'   => KB_Post_Type::POST_TYPE,
+			)
+		);
+
+		foreach ( $projects as $project ) {
+			if ( self::get_section_articles( $project->ID, $section_id ) ) {
+				return $project;
+			}
+		}
+
+		return $default;
+	}
+
+	/**
 	 * Popular published articles for empty-search suggestions.
 	 *
 	 * @param int $kb_id Project ID.

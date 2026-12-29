@@ -10,7 +10,7 @@ use ItsDZ\Doczur\Frontend\Documentation;
 defined( 'ABSPATH' ) || exit;
 
 $itsdz_term = get_queried_object();
-$itsdz_kb   = Documentation::get_published_kb();
+$itsdz_kb   = $itsdz_term instanceof WP_Term ? Documentation::get_section_kb( $itsdz_term->term_id ) : null;
 
 if ( ! $itsdz_term instanceof WP_Term || ! $itsdz_kb instanceof WP_Post ) {
 	return;

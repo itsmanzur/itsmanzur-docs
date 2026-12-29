@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nirdeshio 1.1.1\n"
+"Project-Id-Version: Nirdeshio 1.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/itsmanzur-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-05T03:03:21+00:00\n"
+"POT-Creation-Date: 2026-12-29T01:46:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: tools/make-pot.php\n"
 "X-Domain: itsmanzur-docs\n"
@@ -121,8 +121,8 @@ msgstr ""
 msgid "API keys, api-key"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:13
 #: assets/admin-src/components/Settings.tsx:627
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:13
 msgid "Accordion"
 msgstr ""
 
@@ -134,8 +134,8 @@ msgstr ""
 msgid "Add FAQ structured data"
 msgstr ""
 
+#: includes/PostTypes/KB_Post_Type.php:137
 #: includes/PostTypes/Article_Post_Type.php:44
-#: includes/PostTypes/KB_Post_Type.php:136
 msgid "Add New"
 msgstr ""
 
@@ -143,11 +143,11 @@ msgstr ""
 msgid "Add New Documentation Article"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:137
+#: includes/PostTypes/KB_Post_Type.php:138
 msgid "Add New Documentation Project"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:52
+#: includes/Taxonomies/Tag_Taxonomy.php:53
 msgid "Add New Documentation Tag"
 msgstr ""
 
@@ -155,7 +155,7 @@ msgstr ""
 msgid "Add New Glossary Term"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:133
+#: includes/Taxonomies/Section_Taxonomy.php:134
 msgid "Add New Section"
 msgstr ""
 
@@ -171,7 +171,7 @@ msgstr ""
 msgid "Add link"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:55
+#: includes/Taxonomies/Tag_Taxonomy.php:56
 msgid "Add or remove documentation tags"
 msgstr ""
 
@@ -217,11 +217,11 @@ msgstr ""
 msgid "All Documentation Articles"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:141
+#: includes/PostTypes/KB_Post_Type.php:142
 msgid "All Documentation Projects"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:49
+#: includes/Taxonomies/Tag_Taxonomy.php:50
 msgid "All Documentation Tags"
 msgstr ""
 
@@ -229,7 +229,7 @@ msgstr ""
 msgid "All Glossary Terms"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:128
+#: includes/Taxonomies/Section_Taxonomy.php:129
 msgid "All Sections"
 msgstr ""
 
@@ -362,10 +362,10 @@ msgstr ""
 msgid "Auto-create a page with this shortcode"
 msgstr ""
 
+#: assets/admin-src/components/SetupWizard.tsx:410
 #: assets/admin-src/components/onboarding/NavStyleStep.tsx:120
 #: assets/admin-src/components/onboarding/SectionStep.tsx:99
 #: assets/admin-src/components/onboarding/ShortcodeStep.tsx:90
-#: assets/admin-src/components/SetupWizard.tsx:410
 msgid "Back"
 msgstr ""
 
@@ -398,8 +398,8 @@ msgstr ""
 msgid "Branding & Color Accent"
 msgstr ""
 
-#: templates/article.php:44
 #: templates/section.php:29
+#: templates/article.php:44
 msgid "Breadcrumb"
 msgstr ""
 
@@ -479,7 +479,7 @@ msgstr ""
 msgid "Choose a starting look"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:56
+#: includes/Taxonomies/Tag_Taxonomy.php:57
 msgid "Choose from the most used documentation tags"
 msgstr ""
 
@@ -567,10 +567,10 @@ msgstr ""
 msgid "Complete"
 msgstr ""
 
+#: assets/admin-src/components/SetupWizard.tsx:425
 #: assets/admin-src/components/onboarding/NavStyleStep.tsx:127
 #: assets/admin-src/components/onboarding/SectionStep.tsx:110
 #: assets/admin-src/components/onboarding/ShortcodeStep.tsx:97
-#: assets/admin-src/components/SetupWizard.tsx:425
 msgid "Continue"
 msgstr ""
 
@@ -745,8 +745,8 @@ msgstr ""
 msgid "Docs"
 msgstr ""
 
-#: includes/REST/Onboarding_Controller.php:214
 #: templates/partials/navigation.php:21
+#: includes/REST/Onboarding_Controller.php:214
 #: assets/admin-src/app/App.tsx:253
 #: assets/admin-src/components/onboarding/OnboardingWizard.tsx:196
 msgid "Documentation"
@@ -848,11 +848,11 @@ msgstr ""
 msgid "Edit Documentation Article"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:139
+#: includes/PostTypes/KB_Post_Type.php:140
 msgid "Edit Documentation Project"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:50
+#: includes/Taxonomies/Tag_Taxonomy.php:51
 msgid "Edit Documentation Tag"
 msgstr ""
 
@@ -860,7 +860,7 @@ msgstr ""
 msgid "Edit Glossary Term"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:131
+#: includes/Taxonomies/Section_Taxonomy.php:132
 msgid "Edit Section"
 msgstr ""
 
@@ -876,11 +876,11 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:75
+#: includes/Taxonomies/Section_Taxonomy.php:76
 msgid "Enter a Dashicons class (e.g. dashicons-book, dashicons-category, dashicons-vault)."
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:93
+#: includes/Taxonomies/Section_Taxonomy.php:94
 msgid "Enter a Dashicons class name (e.g. dashicons-book, dashicons-category, dashicons-hammer)."
 msgstr ""
 
@@ -1195,6 +1195,10 @@ msgstr ""
 msgid "Invalid REST nonce."
 msgstr ""
 
+#: includes/Security/Article_Visibility.php:102
+msgid "Invalid post ID."
+msgstr ""
+
 #: assets/admin-src/components/HelpGuide.tsx:198
 msgid "Keep documentation useful over time."
 msgstr ""
@@ -1333,9 +1337,9 @@ msgstr ""
 msgid "Modern"
 msgstr ""
 
-#: templates/kb.php:58
-#: templates/partials/nav-nodes.php:18
 #: templates/partials/navigation.php:33
+#: templates/partials/nav-nodes.php:18
+#: templates/kb.php:58
 msgid "More articles"
 msgstr ""
 
@@ -1381,8 +1385,8 @@ msgstr ""
 msgid "Narrower, denser sidebar for large docs."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:37
 #: assets/admin-src/components/Settings.tsx:852
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:37
 msgid "Navigation"
 msgstr ""
 
@@ -1420,11 +1424,11 @@ msgstr ""
 msgid "New Documentation Article"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:138
+#: includes/PostTypes/KB_Post_Type.php:139
 msgid "New Documentation Project"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:53
+#: includes/Taxonomies/Tag_Taxonomy.php:54
 msgid "New Documentation Tag Name"
 msgstr ""
 
@@ -1436,7 +1440,7 @@ msgstr ""
 msgid "New Section"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:134
+#: includes/Taxonomies/Section_Taxonomy.php:135
 msgid "New Section Name"
 msgstr ""
 
@@ -1533,8 +1537,8 @@ msgstr ""
 msgid "Nirdeshio: add at least one question to the FAQ."
 msgstr ""
 
-#: includes/Frontend/Renderers.php:250
 #: includes/Frontend/Shortcode.php:326
+#: includes/Frontend/Renderers.php:250
 msgid "Nirdeshio: knowledge base not found or not published."
 msgstr ""
 
@@ -1586,11 +1590,11 @@ msgstr ""
 msgid "No documentation project yet. Open Nirdeshio to create one."
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:144
+#: includes/PostTypes/KB_Post_Type.php:145
 msgid "No documentation projects found in Trash."
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:143
+#: includes/PostTypes/KB_Post_Type.php:144
 msgid "No documentation projects found."
 msgstr ""
 
@@ -1606,9 +1610,9 @@ msgstr ""
 msgid "No published articles found in this knowledge base."
 msgstr ""
 
-#: includes/Frontend/Renderers.php:256
 #: includes/Frontend/Shortcode.php:260
 #: includes/Frontend/Shortcode.php:334
+#: includes/Frontend/Renderers.php:256
 msgid "No published articles found."
 msgstr ""
 
@@ -1728,8 +1732,8 @@ msgstr ""
 msgid "Open documentation builder"
 msgstr ""
 
-#: templates/article.php:66
 #: templates/partials/shell-start.php:106
+#: templates/article.php:66
 msgid "Open documentation navigation"
 msgstr ""
 
@@ -1802,11 +1806,11 @@ msgstr ""
 msgid "Parent"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:129
+#: includes/Taxonomies/Section_Taxonomy.php:130
 msgid "Parent Section"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:130
+#: includes/Taxonomies/Section_Taxonomy.php:131
 msgid "Parent Section:"
 msgstr ""
 
@@ -1842,7 +1846,7 @@ msgstr ""
 msgid "Plugin activation failed"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:48
+#: includes/Taxonomies/Tag_Taxonomy.php:49
 msgid "Popular Documentation Tags"
 msgstr ""
 
@@ -1951,8 +1955,8 @@ msgstr ""
 msgid "Quick answers"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:19
 #: assets/admin-src/components/Settings.tsx:636
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:19
 msgid "Rail"
 msgstr ""
 
@@ -1964,8 +1968,8 @@ msgstr ""
 msgid "Re-run setup wizard"
 msgstr ""
 
-#: templates/article.php:185
 #: templates/section.php:51
+#: templates/article.php:185
 msgid "Read article"
 msgstr ""
 
@@ -2125,11 +2129,11 @@ msgstr ""
 msgid "Search Documentation Articles"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:142
+#: includes/PostTypes/KB_Post_Type.php:143
 msgid "Search Documentation Projects"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:47
+#: includes/Taxonomies/Tag_Taxonomy.php:48
 msgid "Search Documentation Tags"
 msgstr ""
 
@@ -2141,7 +2145,7 @@ msgstr ""
 msgid "Search Highlight"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:127
+#: includes/Taxonomies/Section_Taxonomy.php:128
 msgid "Search Sections"
 msgstr ""
 
@@ -2149,10 +2153,10 @@ msgstr ""
 msgid "Search articles…"
 msgstr ""
 
-#: templates/article.php:68
-#: templates/partials/shell-end.php:33
 #: templates/partials/shell-start.php:108
 #: templates/partials/shell-start.php:110
+#: templates/partials/shell-end.php:33
+#: templates/article.php:68
 msgid "Search documentation"
 msgstr ""
 
@@ -2195,8 +2199,8 @@ msgstr ""
 
 #: includes/Utils/Sample_Data.php:330
 #: assets/admin-src/components/HelpGuide.tsx:398
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:36
 #: assets/admin-src/components/Settings.tsx:851
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:36
 #: assets/editor-panel-src/DoczurPanel.tsx:153
 msgid "Section"
 msgstr ""
@@ -2205,11 +2209,11 @@ msgstr ""
 msgid "Section %d"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:90
+#: includes/Taxonomies/Section_Taxonomy.php:91
 msgid "Section Icon"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:73
+#: includes/Taxonomies/Section_Taxonomy.php:74
 msgid "Section Icon (Dashicon class)"
 msgstr ""
 
@@ -2245,11 +2249,11 @@ msgstr ""
 msgid "Section: a group such as Installation or FAQ."
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:135
+#: includes/Taxonomies/Section_Taxonomy.php:136
 #: assets/admin-src/app/App.tsx:258
-#: assets/admin-src/components/onboarding/SectionStep.tsx:75
 #: assets/admin-src/components/Sections.tsx:166
 #: assets/admin-src/components/SetupWizard.tsx:397
+#: assets/admin-src/components/onboarding/SectionStep.tsx:75
 msgid "Sections"
 msgstr ""
 
@@ -2311,7 +2315,7 @@ msgstr ""
 msgid "Sending feedback…"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:54
+#: includes/Taxonomies/Tag_Taxonomy.php:55
 msgid "Separate documentation tags with commas"
 msgstr ""
 
@@ -2387,8 +2391,8 @@ msgstr ""
 msgid "Share via Email"
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:38
 #: assets/admin-src/components/Settings.tsx:853
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:38
 msgid "Shortcode"
 msgstr ""
 
@@ -2518,7 +2522,7 @@ msgstr ""
 msgid "Tag articles with a version label such as v1.0. Create new versions instantly using the + New version button in the editor."
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:57
+#: includes/Taxonomies/Tag_Taxonomy.php:58
 #: assets/editor-panel-src/DoczurPanel.tsx:220
 msgid "Tags"
 msgstr ""
@@ -2547,7 +2551,7 @@ msgstr ""
 msgid "The documentation project could not be created."
 msgstr ""
 
-#: includes/REST/KB_Controller.php:304
+#: includes/REST/KB_Controller.php:321
 msgid "The documentation project could not be deleted."
 msgstr ""
 
@@ -2656,8 +2660,8 @@ msgstr ""
 msgid "Tip — a shortcut or best practice."
 msgstr ""
 
-#: templates/article.php:71
 #: templates/partials/shell-start.php:114
+#: templates/article.php:71
 msgid "Toggle color mode"
 msgstr ""
 
@@ -2681,8 +2685,8 @@ msgstr ""
 msgid "Total recorded views for the article."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/NavStyleStep.tsx:25
 #: assets/admin-src/components/Settings.tsx:645
+#: assets/admin-src/components/onboarding/NavStyleStep.tsx:25
 msgid "Tree"
 msgstr ""
 
@@ -2746,7 +2750,7 @@ msgstr ""
 msgid "Untitled section"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:51
+#: includes/Taxonomies/Tag_Taxonomy.php:52
 msgid "Update Documentation Tag"
 msgstr ""
 
@@ -2754,7 +2758,7 @@ msgstr ""
 msgid "Update Glossary Term"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:132
+#: includes/Taxonomies/Section_Taxonomy.php:133
 msgid "Update Section"
 msgstr ""
 
@@ -2836,7 +2840,7 @@ msgstr ""
 msgid "View Documentation Article"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:140
+#: includes/PostTypes/KB_Post_Type.php:141
 msgid "View Documentation Project"
 msgstr ""
 
@@ -2857,8 +2861,8 @@ msgstr ""
 msgid "View live documentation"
 msgstr ""
 
-#: templates/partials/nav-nodes.php:30
 #: templates/partials/navigation.php:41
+#: templates/partials/nav-nodes.php:30
 msgid "View section"
 msgstr ""
 
@@ -2894,8 +2898,8 @@ msgstr ""
 msgid "We will prepare a useful starter structure for your product."
 msgstr ""
 
-#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:35
 #: assets/admin-src/components/Settings.tsx:850
+#: assets/admin-src/components/onboarding/OnboardingWizard.tsx:35
 msgid "Welcome"
 msgstr ""
 
@@ -3111,7 +3115,7 @@ msgctxt "add new from admin bar"
 msgid "Documentation Article"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:135
+#: includes/PostTypes/KB_Post_Type.php:136
 msgctxt "add new from admin bar"
 msgid "Documentation Project"
 msgstr ""
@@ -3121,7 +3125,7 @@ msgctxt "admin menu"
 msgid "Articles"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:134
+#: includes/PostTypes/KB_Post_Type.php:135
 msgctxt "admin menu"
 msgid "Nirdeshio"
 msgstr ""
@@ -3193,9 +3197,9 @@ msgid "docs"
 msgstr ""
 
 #: includes/Frontend/Blocks/article-list/block.json:1
-#: includes/Frontend/Blocks/faq/block.json:1
-#: includes/Frontend/Blocks/popular-docs/block.json:1
 #: includes/Frontend/Blocks/search/block.json:1
+#: includes/Frontend/Blocks/popular-docs/block.json:1
+#: includes/Frontend/Blocks/faq/block.json:1
 msgctxt "block keyword"
 msgid "documentation"
 msgstr ""
@@ -3301,7 +3305,7 @@ msgctxt "post type general name"
 msgid "Documentation Articles"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:132
+#: includes/PostTypes/KB_Post_Type.php:133
 msgctxt "post type general name"
 msgid "Documentation Projects"
 msgstr ""
@@ -3311,12 +3315,12 @@ msgctxt "post type singular name"
 msgid "Documentation Article"
 msgstr ""
 
-#: includes/PostTypes/KB_Post_Type.php:133
+#: includes/PostTypes/KB_Post_Type.php:134
 msgctxt "post type singular name"
 msgid "Documentation Project"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:45
+#: includes/Taxonomies/Tag_Taxonomy.php:46
 msgctxt "taxonomy general name"
 msgid "Documentation Tags"
 msgstr ""
@@ -3326,7 +3330,7 @@ msgctxt "taxonomy general name"
 msgid "Glossary Terms"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:125
+#: includes/Taxonomies/Section_Taxonomy.php:126
 msgctxt "taxonomy general name"
 msgid "Sections"
 msgstr ""
@@ -3336,7 +3340,7 @@ msgctxt "taxonomy general name"
 msgid "Versions"
 msgstr ""
 
-#: includes/Taxonomies/Tag_Taxonomy.php:46
+#: includes/Taxonomies/Tag_Taxonomy.php:47
 msgctxt "taxonomy singular name"
 msgid "Documentation Tag"
 msgstr ""
@@ -3346,7 +3350,7 @@ msgctxt "taxonomy singular name"
 msgid "Glossary Term"
 msgstr ""
 
-#: includes/Taxonomies/Section_Taxonomy.php:126
+#: includes/Taxonomies/Section_Taxonomy.php:127
 msgctxt "taxonomy singular name"
 msgid "Section"
 msgstr ""

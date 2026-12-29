@@ -143,7 +143,9 @@ final class Llms_Txt implements Service {
 	 * @return string
 	 */
 	public function get_document( $variant ) {
-		$key    = 'llms_txt:' . $variant . ':' . Cache::generation( 'llms', 0 );
+		// The version is part of the key so an update never serves a document
+		// that an older release built with weaker visibility rules.
+		$key    = 'llms_txt:' . ITSDZ_VERSION . ':' . $variant . ':' . Cache::generation( 'llms', 0 );
 		$cached = Cache::get( $key );
 
 		if ( is_string( $cached ) && '' !== $cached ) {
@@ -205,14 +207,21 @@ final class Llms_Txt implements Service {
 			$lines[] = '## ' . $this->clean( get_the_title( $project ) );
 			$lines[] = '';
 
-			$summary = $this->clean( wp_strip_all_tags( $project->post_content ) );
+			$summary = '' === $project->post_password ? $this->clean( wp_strip_all_tags( $project->post_content ) ) : '';
 
 			if ( '' !== $summary ) {
 				$lines[] = wp_trim_words( $summary, 40, '…' );
 				$lines[] = '';
 			}
 
-			$articles = array_slice( Documentation::get_articles( $project->ID ), 0, self::MAX_ARTICLES );
+			// Password-protected articles are not public, so they are left out.
+			$articles = array_filter(
+				Documentation::get_articles( $project->ID ),
+				static function ( $article ) {
+					return '' === $article->post_password;
+				}
+			);
+			$articles = array_slice( $articles, 0, self::MAX_ARTICLES );
 
 			if ( empty( $articles ) ) {
 				$lines[] = '(No published articles.)';

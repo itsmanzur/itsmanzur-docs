@@ -180,7 +180,7 @@ final class Article_Controller extends REST_Controller {
 			return $term_validation;
 		}
 
-		$post_id = wp_insert_post( $this->post_data( $request ), true );
+		$post_id = wp_insert_post( wp_slash( $this->post_data( $request ) ), true );
 
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
@@ -224,7 +224,7 @@ final class Article_Controller extends REST_Controller {
 
 		$data       = $this->post_data( $request, $post );
 		$data['ID'] = $post->ID;
-		$result     = wp_update_post( $data, true );
+		$result     = wp_update_post( wp_slash( $data ), true );
 
 		if ( is_wp_error( $result ) ) {
 			return $result;
@@ -322,7 +322,7 @@ final class Article_Controller extends REST_Controller {
 		return array(
 			'id'            => $post->ID,
 			'kb_id'         => absint( get_post_meta( $post->ID, '_itsdz_kb_id', true ) ),
-			'title'         => get_the_title( $post ),
+			'title'         => $post->post_title, // Raw: the admin edits and re-saves this value.
 			'content'       => $post->post_content,
 			'slug'          => $post->post_name,
 			'status'        => $post->post_status,
@@ -372,7 +372,7 @@ final class Article_Controller extends REST_Controller {
 
 		foreach ( $aliases as $param => $key ) {
 			if ( null !== $request->get_param( $param ) ) {
-				update_post_meta( $post_id, $key, $request->get_param( $param ) );
+				update_post_meta( $post_id, $key, wp_slash( $request->get_param( $param ) ) );
 			}
 		}
 	}

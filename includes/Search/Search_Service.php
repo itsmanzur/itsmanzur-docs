@@ -98,7 +98,7 @@ final class Search_Service {
 	 * Hydrate rows while enforcing the final public-content boundary.
 	 *
 	 * This check is intentionally independent of index state so a stale or
-	 * manually corrupted index can never expose draft/private content.
+	 * manually corrupted index can never expose draft, private, or password-protected content.
 	 *
 	 * @param array<int, object> $rows  Search index rows.
 	 * @param int                $kb_id Public project ID.
@@ -110,7 +110,7 @@ final class Search_Service {
 		foreach ( $rows as $row ) {
 			$article = get_post( (int) $row->article_id );
 
-			if ( ! $article || Article_Post_Type::POST_TYPE !== $article->post_type || 'publish' !== $article->post_status || absint( get_post_meta( $article->ID, '_itsdz_kb_id', true ) ) !== $kb_id ) {
+			if ( ! $article || Article_Post_Type::POST_TYPE !== $article->post_type || 'publish' !== $article->post_status || '' !== $article->post_password || absint( get_post_meta( $article->ID, '_itsdz_kb_id', true ) ) !== $kb_id ) {
 				continue;
 			}
 

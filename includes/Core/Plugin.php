@@ -34,6 +34,7 @@ use ItsDZ\Doczur\REST\Search_Controller;
 use ItsDZ\Doczur\REST\Settings_Controller;
 use ItsDZ\Doczur\REST\Transfer_Controller;
 use ItsDZ\Doczur\Search\Indexer;
+use ItsDZ\Doczur\Security\Article_Visibility;
 use ItsDZ\Doczur\Security\Capabilities;
 use ItsDZ\Doczur\Security\Content_Sanitizer;
 use ItsDZ\Doczur\Taxonomies\Glossary_Taxonomy;
@@ -114,6 +115,7 @@ final class Plugin {
 		$services = array(
 			new Capabilities(),
 			new Content_Sanitizer(),
+			new Article_Visibility(),
 			new KB_Post_Type(),
 			new Article_Post_Type(),
 			new Section_Taxonomy(),

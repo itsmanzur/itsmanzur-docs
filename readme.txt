@@ -3,7 +3,7 @@ Contributors: itsmanzur
 Tags: documentation, knowledge base, docs, help center, product docs
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -192,6 +192,22 @@ All data is stored in your WordPress database. Nirdeshio creates four custom tab
 
 == Changelog ==
 
+= 1.1.2 =
+**Security**
+
+* Published articles inside a draft project are no longer readable through the WordPress REST API, site search, feeds, sitemaps, or oEmbed.
+* Password-protected articles are no longer included in documentation search, `/llms.txt`, or `/llms-full.txt`.
+
+**Fixes**
+
+* Backslashes in article and project text (code samples, Windows paths, PHP namespaces) are no longer removed when you save, change status, or import.
+* Header link labels in Bengali and other non-Latin scripts, or with quotation marks, are saved correctly. Labels damaged by an earlier version need to be typed once more.
+* Section and tag pages no longer return "not found".
+* Saving Settings no longer changes your documentation URL. When you do change the URL base, old links redirect to the new address.
+* Header links no longer cover the menu button on phones.
+* Links and the active sidebar item are readable in dark mode, including with a custom brand color.
+* Section icons are visible to logged-out visitors.
+
 = 1.1.1 =
 **New: Onboarding wizard**
 
@@ -293,6 +309,9 @@ All data is stored in your WordPress database. Nirdeshio creates four custom tab
 * REST API (`itsdz/v1`) for admin and public endpoints.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Security update: fixes unpublished and password-protected documentation being readable by visitors. Also fixes lost backslashes, broken section pages, and changing URLs. Update recommended.
 
 = 1.1.1 =
 Adds a skippable first-run setup wizard, the [nirdeshio_docs] shortcode, and an optional local-only setup analytics toggle. Existing documentation is not changed.

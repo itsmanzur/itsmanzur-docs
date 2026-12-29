@@ -98,8 +98,8 @@ if ( 'theme' === $itsdz_layout_mode ) {
 						</a>
 					</div>
 				<?php endif; ?>
+				<?php require ITSDZ_PLUGIN_DIR . 'templates/partials/header-links.php'; ?>
 				<div class="itsdz-header-actions">
-					<?php require ITSDZ_PLUGIN_DIR . 'templates/partials/header-links.php'; ?>
 					<?php if ( ! $itsdz_is_landing ) : ?>
 						<button class="itsdz-icon-button itsdz-mobile-nav-button" type="button" data-itsdz-nav-toggle aria-controls="itsdz-sidebar" aria-expanded="false">
 							<span class="itsdz-icon-menu" aria-hidden="true"></span>

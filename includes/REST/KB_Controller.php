@@ -244,13 +244,30 @@ final class KB_Controller extends REST_Controller {
 			}
 		}
 
-		$post_id = wp_insert_post( $this->post_data( $request ), true );
+		$data = $this->post_data( $request );
+		$meta = $request->get_param( 'meta' );
+
+		// The URL base is shared by every project, so only the first project may
+		// choose it. For later projects the wizard's slug names the project.
+		if ( is_array( $meta ) && array_key_exists( '_itsdz_kb_slug_base', $meta ) ) {
+			$slug = is_scalar( $meta['_itsdz_kb_slug_base'] ) ? sanitize_title( (string) $meta['_itsdz_kb_slug_base'] ) : '';
+
+			if ( '' === $slug || $this->has_projects() ) {
+				unset( $meta['_itsdz_kb_slug_base'] );
+
+				if ( '' !== $slug ) {
+					$data['post_name'] = $slug;
+				}
+			}
+		}
+
+		$post_id = wp_insert_post( wp_slash( $data ), true );
 
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
 		}
 
-		$this->update_meta( $post_id, $request->get_param( 'meta' ) );
+		$this->update_meta( $post_id, $meta );
 
 		$response = rest_ensure_response( $this->prepare_item( get_post( $post_id ) ) );
 		$response->set_status( 201 );
@@ -273,7 +290,7 @@ final class KB_Controller extends REST_Controller {
 
 		$data       = $this->post_data( $request, $post );
 		$data['ID'] = $post->ID;
-		$result     = wp_update_post( $data, true );
+		$result     = wp_update_post( wp_slash( $data ), true );
 
 		if ( is_wp_error( $result ) ) {
 			return $result;
@@ -470,12 +487,28 @@ final class KB_Controller extends REST_Controller {
 	public function prepare_item( $post ) {
 		return array(
 			'id'      => $post->ID,
-			'title'   => get_the_title( $post ),
+			'title'   => $post->post_title, // Raw: the admin edits and re-saves this value.
 			'content' => $post->post_content,
 			'slug'    => $post->post_name,
 			'status'  => $post->post_status,
 			'url'     => get_permalink( $post ),
 			'meta'    => $this->get_meta( $post->ID ),
+		);
+	}
+
+	/**
+	 * Whether any documentation project already exists.
+	 *
+	 * @return bool
+	 */
+	private function has_projects() {
+		return (bool) get_posts(
+			array(
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'post_status'    => array( 'draft', 'publish', 'pending', 'private' ),
+				'post_type'      => KB_Post_Type::POST_TYPE,
+			)
 		);
 	}
 
@@ -509,7 +542,7 @@ final class KB_Controller extends REST_Controller {
 
 		foreach ( array_keys( $this->get_meta( $post_id ) ) as $key ) {
 			if ( array_key_exists( $key, $meta ) ) {
-				update_post_meta( $post_id, $key, $meta[ $key ] );
+				update_post_meta( $post_id, $key, wp_slash( $meta[ $key ] ) );
 			}
 		}
 
@@ -547,6 +580,10 @@ final class KB_Controller extends REST_Controller {
 		foreach ( $keys as $key ) {
 			$meta[ $key ] = get_post_meta( $post_id, $key, true );
 		}
+
+		// The URL base is one site-wide option. Report the live value rather than
+		// the copy saved with this project, which can be empty or outdated.
+		$meta['_itsdz_kb_slug_base'] = KB_Post_Type::rewrite_slug();
 
 		return $meta;
 	}

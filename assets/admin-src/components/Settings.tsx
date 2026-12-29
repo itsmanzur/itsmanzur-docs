@@ -58,7 +58,7 @@ export function Settings( {
 	const { setProjects, setNotice } = useDispatch( store );
 	const [ name, setName ] = useState( project.title );
 	const [ slug, setSlug ] = useState(
-		project.meta._itsdz_kb_slug_base || project.slug
+		project.meta._itsdz_kb_slug_base || 'docs'
 	);
 	const [ color, setColor ] = useState(
 		project.meta._itsdz_kb_brand_color || '#3858e9'
@@ -328,7 +328,7 @@ export function Settings( {
 				title: name,
 				content: intro,
 				meta: {
-					_itsdz_kb_slug_base: slug,
+					_itsdz_kb_slug_base: slug || 'docs',
 					_itsdz_kb_brand_color: color,
 					_itsdz_kb_theme_mode: themeMode,
 					_itsdz_kb_template: template,

@@ -149,7 +149,7 @@ final class Indexer implements Service {
 		$article = get_post( absint( $article_id ) );
 		$kb_id   = absint( get_post_meta( $article_id, '_itsdz_kb_id', true ) );
 
-		if ( ! $article || Article_Post_Type::POST_TYPE !== $article->post_type || 'publish' !== $article->post_status || is_wp_error( Content_Validator::get_kb( $kb_id, true ) ) ) {
+		if ( ! $article || Article_Post_Type::POST_TYPE !== $article->post_type || 'publish' !== $article->post_status || '' !== $article->post_password || is_wp_error( Content_Validator::get_kb( $kb_id, true ) ) ) {
 			$this->delete_article( $article_id, $kb_id );
 
 			return false;
