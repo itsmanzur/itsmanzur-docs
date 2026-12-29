@@ -10,6 +10,7 @@ namespace ItsDZ\Doczur\Frontend;
 use ItsDZ\Doczur\Analytics\View_Tracker;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
+use ItsDZ\Doczur\Taxonomies\Section_Taxonomy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -120,7 +121,7 @@ final class Documentation {
 				if ( null === $right['term'] ) {
 					return -1;
 				}
-				return strcasecmp( $left['term']->name, $right['term']->name );
+				return Section_Taxonomy::compare( $left['term'], $right['term'] );
 			}
 		);
 
@@ -188,7 +189,7 @@ final class Documentation {
 			usort(
 				$nodes,
 				static function ( $left, $right ) {
-					return strcasecmp( $left['term']->name, $right['term']->name );
+					return Section_Taxonomy::compare( $left['term'], $right['term'] );
 				}
 			);
 
@@ -398,14 +399,15 @@ final class Documentation {
 	}
 
 	/**
-	 * Find previous and next articles in project order.
+	 * Find previous and next articles in the order the sidebar shows them.
 	 *
 	 * @param int $kb_id     Project ID.
 	 * @param int $article_id Current article ID.
 	 * @return array{previous: \WP_Post|null, next: \WP_Post|null}
 	 */
 	public static function get_adjacent( $kb_id, $article_id ) {
-		$articles = self::get_articles( $kb_id );
+		$tree     = 'tree' === get_post_meta( absint( $kb_id ), '_itsdz_kb_nav_style', true );
+		$articles = self::flatten( $tree ? self::get_nav_tree( $kb_id ) : self::get_groups( $kb_id ) );
 		$ids      = wp_list_pluck( $articles, 'ID' );
 		$position = array_search( absint( $article_id ), $ids, true );
 
@@ -420,6 +422,26 @@ final class Documentation {
 			'previous' => $position > 0 ? $articles[ $position - 1 ] : null,
 			'next'     => isset( $articles[ $position + 1 ] ) ? $articles[ $position + 1 ] : null,
 		);
+	}
+
+	/**
+	 * List the articles of navigation nodes from top to bottom.
+	 *
+	 * @param array<int, array<string, mixed>> $nodes Navigation nodes or groups.
+	 * @return \WP_Post[]
+	 */
+	private static function flatten( $nodes ) {
+		$articles = array();
+
+		foreach ( $nodes as $node ) {
+			array_push( $articles, ...$node['articles'] );
+
+			if ( ! empty( $node['children'] ) ) {
+				array_push( $articles, ...self::flatten( $node['children'] ) );
+			}
+		}
+
+		return $articles;
 	}
 
 	/**

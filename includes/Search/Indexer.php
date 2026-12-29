@@ -13,6 +13,7 @@ use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 use ItsDZ\Doczur\Utils\Cache;
 use ItsDZ\Doczur\Utils\Content_Validator;
+use ItsDZ\Doczur\Utils\Text;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,6 +21,16 @@ defined( 'ABSPATH' ) || exit;
  * Keeps the FULLTEXT table synchronized with public articles.
  */
 final class Indexer implements Service {
+	/**
+	 * Background hook that re-indexes articles in batches.
+	 */
+	const REBUILD_HOOK = 'itsdz_rebuild_index';
+
+	/**
+	 * Articles re-indexed per background run.
+	 */
+	const REBUILD_BATCH = 100;
+
 	/**
 	 * Register indexing hooks.
 	 *
@@ -33,6 +44,51 @@ final class Indexer implements Service {
 		add_action( 'added_post_meta', array( $this, 'handle_meta_change' ), 10, 4 );
 		add_action( 'updated_post_meta', array( $this, 'handle_meta_change' ), 10, 4 );
 		add_action( 'deleted_post_meta', array( $this, 'handle_meta_change' ), 10, 4 );
+		add_action( self::REBUILD_HOOK, array( $this, 'rebuild_batch' ) );
+	}
+
+	/**
+	 * Re-index every article in the background.
+	 *
+	 * @param int $after_id Continue after this article ID.
+	 * @return void
+	 */
+	public static function schedule_rebuild( $after_id = 0 ) {
+		$args = array( absint( $after_id ) );
+
+		if ( ! wp_next_scheduled( self::REBUILD_HOOK, $args ) ) {
+			wp_schedule_single_event( time() + 5, self::REBUILD_HOOK, $args );
+		}
+	}
+
+	/**
+	 * Re-index one batch and queue the next.
+	 *
+	 * @param int $after_id Last article ID already handled.
+	 * @return void
+	 */
+	public function rebuild_batch( $after_id = 0 ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$ids = $wpdb->get_col(
+			$wpdb->prepare(
+				'SELECT ID FROM %i WHERE post_type = %s AND post_status = %s AND ID > %d ORDER BY ID ASC LIMIT %d',
+				$wpdb->posts,
+				Article_Post_Type::POST_TYPE,
+				'publish',
+				absint( $after_id ),
+				self::REBUILD_BATCH
+			)
+		);
+
+		foreach ( $ids as $article_id ) {
+			$this->index_article( (int) $article_id );
+		}
+
+		if ( count( $ids ) === self::REBUILD_BATCH ) {
+			self::schedule_rebuild( (int) end( $ids ) );
+		}
 	}
 
 	/**
@@ -158,14 +214,13 @@ final class Indexer implements Service {
 		$table = Migration_1_0_0::table_names()['search_index'];
 		// The current relation is needed to invalidate both cache namespaces.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$old_kb_id  = (int) $wpdb->get_var(
+		$old_kb_id = (int) $wpdb->get_var(
 			$wpdb->prepare( 'SELECT kb_id FROM %i WHERE article_id = %d', $table, $article_id )
 		);
-		$keywords   = $this->get_keywords( $article_id );
-		$content    = wp_strip_all_tags( strip_shortcodes( $article->post_content ), true );
-		$word_count = str_word_count( $content );
+		$keywords  = $this->get_keywords( $article_id );
+		$content   = wp_strip_all_tags( strip_shortcodes( $article->post_content ), true );
 
-		update_post_meta( $article_id, '_itsdz_reading_time', max( 1, (int) ceil( $word_count / 200 ) ) );
+		update_post_meta( $article_id, '_itsdz_reading_time', Text::reading_time( $content ) );
 
 		$query = $wpdb->prepare(
 			'INSERT INTO %i (article_id, kb_id, title, content_plain, keywords, weight, updated_at)

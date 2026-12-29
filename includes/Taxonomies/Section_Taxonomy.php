@@ -25,6 +25,29 @@ final class Section_Taxonomy implements Service {
 	const TAXONOMY = 'itsdz_section';
 
 	/**
+	 * Term meta holding the section's position, starting at 1.
+	 */
+	const ORDER_META = '_itsdz_section_order';
+
+	/**
+	 * Compare two sections: chosen order first, then unordered ones by name.
+	 *
+	 * @param \WP_Term $left  First section.
+	 * @param \WP_Term $right Second section.
+	 * @return int
+	 */
+	public static function compare( $left, $right ) {
+		$left_order  = absint( get_term_meta( $left->term_id, self::ORDER_META, true ) );
+		$right_order = absint( get_term_meta( $right->term_id, self::ORDER_META, true ) );
+
+		if ( $left_order === $right_order ) {
+			return strnatcasecmp( $left->name, $right->name );
+		}
+
+		return ( $left_order ? $left_order : PHP_INT_MAX ) <=> ( $right_order ? $right_order : PHP_INT_MAX );
+	}
+
+	/**
 	 * Register WordPress hooks.
 	 *
 	 * @return void
@@ -58,6 +81,18 @@ final class Section_Taxonomy implements Service {
 				'type'              => 'string',
 				'single'            => true,
 				'sanitize_callback' => 'sanitize_text_field',
+				'show_in_rest'      => true,
+			)
+		);
+
+		register_term_meta(
+			self::TAXONOMY,
+			self::ORDER_META,
+			array(
+				'type'              => 'integer',
+				'single'            => true,
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
 				'show_in_rest'      => true,
 			)
 		);

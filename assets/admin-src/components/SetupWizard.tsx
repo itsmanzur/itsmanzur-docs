@@ -57,7 +57,7 @@ const STARTERS: Record< string, string[] > = {
 };
 
 interface Props {
-	onComplete: () => Promise< void >;
+	onComplete: ( projectId: number ) => Promise< void >;
 	onCancel?: () => void;
 }
 
@@ -89,7 +89,7 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 		setSaving( true );
 		setError( '' );
 		try {
-			await api.createProject( {
+			const project = await api.createProject( {
 				title: name,
 				status: 'publish',
 				meta: {
@@ -105,9 +105,18 @@ export function SetupWizard( { onComplete, onCancel }: Props ) {
 				sections
 					.map( ( section ) => section.trim() )
 					.filter( Boolean )
-					.map( ( section ) => api.createSection( section ) )
+					.map( ( section ) =>
+						// Sections are shared, so a second project may reuse one.
+						api
+							.createSection( section )
+							.catch( ( caught: { code?: string } ) => {
+								if ( 'term_exists' !== caught.code ) {
+									throw caught;
+								}
+							} )
+					)
 			);
-			await onComplete();
+			await onComplete( project.id );
 		} catch ( caught ) {
 			setError(
 				caught instanceof Error

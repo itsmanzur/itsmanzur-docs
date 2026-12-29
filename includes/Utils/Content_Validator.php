@@ -95,13 +95,17 @@ final class Content_Validator {
 		$allowed_html['tbody']        = array( 'class' => true );
 		$allowed_html['tr']           = array( 'class' => true );
 		$allowed_html['th']           = array(
-			'class' => true,
-			'scope' => true,
+			'class'   => true,
+			'colspan' => true,
+			'rowspan' => true,
+			'scope'   => true,
+			'style'   => true,
 		);
 		$allowed_html['td']           = array(
 			'class'   => true,
 			'colspan' => true,
 			'rowspan' => true,
+			'style'   => true,
 		);
 		$allowed_html['div']['class'] = true;
 		$allowed_html['div']['style'] = true;
@@ -110,7 +114,7 @@ final class Content_Validator {
 
 		if ( str_contains( $sanitized, '<iframe' ) ) {
 			$sanitized = (string) preg_replace_callback(
-				'/<iframe([^>]+)>/i',
+				'/<iframe([^>]+)>(.*?<\/iframe>)?/is',
 				static function ( $matches ) {
 					$attrs_string = $matches[1];
 					if ( preg_match( '/\bsrc=["\'\s]*([^"\'\s>]+)/i', $attrs_string, $src_matches ) ) {
@@ -120,10 +124,10 @@ final class Content_Validator {
 						if ( $host ) {
 							$host = strtolower( $host );
 							if ( ! preg_match( '/^(?:[a-z0-9-]+\.)*(?:youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|player\.vimeo\.com|loom\.com|fast\.wistia\.(?:net|com)|wistia\.com)$/', $host ) ) {
-								return '<!-- Removed unsafe iframe -->';
+								return '';
 							}
 						} else {
-							return '<!-- Removed invalid iframe -->';
+							return '';
 						}
 					}
 					return $matches[0];

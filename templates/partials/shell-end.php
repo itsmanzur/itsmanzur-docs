@@ -31,12 +31,15 @@ defined( 'ABSPATH' ) || exit;
 			<div class="itsdz-search-box">
 				<span class="itsdz-icon-search itsdz-icon-lg" aria-hidden="true"></span>
 				<label class="screen-reader-text" id="itsdz-search-title" for="itsdz-search-input"><?php esc_html_e( 'Search documentation', 'itsmanzur-docs' ); ?></label>
-				<input id="itsdz-search-input" type="search" autocomplete="off" placeholder="<?php esc_attr_e( 'Search articles…', 'itsmanzur-docs' ); ?>" data-itsdz-search-input>
+				<input id="itsdz-search-input" type="search" autocomplete="off" placeholder="<?php esc_attr_e( 'Search articles…', 'itsmanzur-docs' ); ?>" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="itsdz-search-results" data-itsdz-search-input>
 				<button type="button" data-itsdz-search-close aria-label="<?php esc_attr_e( 'Close search', 'itsmanzur-docs' ); ?>">Esc</button>
 			</div>
 			<p class="itsdz-search-status" role="status" aria-live="polite" data-itsdz-search-status><?php esc_html_e( 'Type at least two characters to search.', 'itsmanzur-docs' ); ?></p>
 			<div
 				class="itsdz-search-results"
+				id="itsdz-search-results"
+				role="listbox"
+				aria-label="<?php esc_attr_e( 'Search results', 'itsmanzur-docs' ); ?>"
 				data-itsdz-search-results
 				data-itsdz-popular="<?php echo esc_attr( (string) wp_json_encode( Documentation::get_popular_links( $itsdz_kb_id ) ) ); ?>"
 			></div>

@@ -59,6 +59,18 @@ final class Rate_Limiter {
 	public function get_ip_hash() {
 		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
 
+		/**
+		 * Filter the visitor IP address used for rate limiting.
+		 *
+		 * Behind a CDN or reverse proxy every visitor can share one address and
+		 * therefore one limit. Return the address from the proxy's own header,
+		 * for example `$_SERVER['HTTP_CF_CONNECTING_IP']`. Only do so when all
+		 * traffic passes through that proxy, because visitors can forge headers.
+		 *
+		 * @param string $ip Remote address, or `unknown`.
+		 */
+		$ip = (string) apply_filters( 'itsdz_client_ip', $ip );
+
 		if ( 'unknown' !== $ip && ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
 			$ip = 'unknown';
 		}

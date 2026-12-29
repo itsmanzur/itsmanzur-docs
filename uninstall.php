@@ -2,48 +2,91 @@
 /**
  * Nirdeshio uninstall handler.
  *
- * Data is intentionally preserved unless the site owner explicitly opts in to
- * deletion. The cleanup implementation will be introduced with the data model.
+ * Data is preserved unless the site owner opted in to deletion in Settings.
  *
  * @package ItsDZ\Doczur
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-$itsdz_delete_data = (bool) get_option( 'itsdz_delete_data_on_uninstall', false );
+/**
+ * Delete everything Nirdeshio stored on the current site.
+ *
+ * @return void
+ */
+function itsdz_uninstall_site() {
+	global $wpdb;
 
-if ( ! $itsdz_delete_data ) {
-	return;
+	if ( ! get_option( 'itsdz_delete_data_on_uninstall', false ) ) {
+		return;
+	}
+
+	// The plugin is not loaded here, so WordPress must be told about its
+	// taxonomies before it can clean up terms and their relationships.
+	$taxonomies = array( 'itsdz_section', 'itsdz_tag', 'itsdz_version', 'itsdz_glossary' );
+
+	foreach ( $taxonomies as $taxonomy ) {
+		register_taxonomy( $taxonomy, 'itsdz_doc' );
+	}
+
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery
+	$post_ids = $wpdb->get_col( $wpdb->prepare( 'SELECT ID FROM %i WHERE post_type IN (%s, %s)', $wpdb->posts, 'itsdz_doc', 'itsdz_kb' ) );
+
+	foreach ( $post_ids as $post_id ) {
+		wp_delete_post( (int) $post_id, true );
+	}
+
+	foreach ( $taxonomies as $taxonomy ) {
+		$term_ids = get_terms(
+			array(
+				'fields'     => 'ids',
+				'hide_empty' => false,
+				'taxonomy'   => $taxonomy,
+			)
+		);
+
+		foreach ( is_array( $term_ids ) ? $term_ids : array() as $term_id ) {
+			wp_delete_term( $term_id, $taxonomy );
+		}
+	}
+
+	foreach ( array( 'search_index', 'search_log', 'feedback', 'views' ) as $table ) {
+		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'itsdz_' . $table ) );
+	}
+
+	$options = $wpdb->get_col(
+		$wpdb->prepare(
+			'SELECT option_name FROM %i WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s',
+			$wpdb->options,
+			$wpdb->esc_like( 'itsdz_' ) . '%',
+			$wpdb->esc_like( '_transient_itsdz_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_itsdz_' ) . '%'
+		)
+	);
+	// phpcs:enable
+
+	foreach ( $options as $option ) {
+		delete_option( $option );
+	}
+
+	delete_metadata( 'user', 0, 'itsdz_onboarding_notice_dismisses', '', true );
+
+	foreach ( wp_roles()->role_objects as $role ) {
+		$role->remove_cap( 'itsdz_manage_docs' );
+	}
 }
 
-delete_option( 'itsdz_delete_data_on_uninstall' );
-delete_option( 'itsdz_db_version' );
-delete_option( 'itsdz_capabilities_version' );
-delete_option( 'itsdz_kb_slug_base' );
-delete_option( 'itsdz_kb_old_slug_bases' );
-delete_option( 'itsdz_rewrite_version' );
-delete_option( 'itsdz_rewrite_flush' );
-delete_option( 'itsdz_onboarding' );
-delete_metadata( 'user', 0, 'itsdz_onboarding_notice_dismisses', '', true );
-delete_transient( 'itsdz_migration_check' );
-
-global $wpdb;
-
-$itsdz_tables = array(
-	$wpdb->prefix . 'itsdz_search_index',
-	$wpdb->prefix . 'itsdz_search_log',
-	$wpdb->prefix . 'itsdz_feedback',
-	$wpdb->prefix . 'itsdz_views',
-);
-
-foreach ( $itsdz_tables as $itsdz_table ) {
-	// Table names are generated internally and escaped as identifiers.
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching
-	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $itsdz_table ) );
-}
-
-$itsdz_roles = wp_roles();
-
-foreach ( $itsdz_roles->role_objects as $itsdz_role ) {
-	$itsdz_role->remove_cap( 'itsdz_manage_docs' );
+if ( is_multisite() ) {
+	foreach ( get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	) as $itsdz_site_id ) {
+		switch_to_blog( $itsdz_site_id );
+		itsdz_uninstall_site();
+		restore_current_blog();
+	}
+} else {
+	itsdz_uninstall_site();
 }

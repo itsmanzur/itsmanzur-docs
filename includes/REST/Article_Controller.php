@@ -298,13 +298,23 @@ final class Article_Controller extends REST_Controller {
 		}
 
 		foreach ( $validated as $item ) {
-			wp_update_post(
-				array(
-					'ID'         => $item['id'],
-					'menu_order' => $item['menu_order'],
-				)
-			);
-			wp_set_object_terms( $item['id'], $item['section_id'] ? array( $item['section_id'] ) : array(), 'itsdz_section' );
+			// Untouched articles keep their "last edited" date.
+			if ( (int) get_post_field( 'menu_order', $item['id'] ) !== $item['menu_order'] ) {
+				wp_update_post(
+					array(
+						'ID'         => $item['id'],
+						'menu_order' => $item['menu_order'],
+					)
+				);
+			}
+
+			// Only a real move replaces sections, so an article filed under
+			// several sections keeps them all when it is merely reordered.
+			$current = wp_get_object_terms( $item['id'], 'itsdz_section', array( 'fields' => 'ids' ) );
+
+			if ( ( $current ? (int) $current[0] : 0 ) !== $item['section_id'] ) {
+				wp_set_object_terms( $item['id'], $item['section_id'] ? array( $item['section_id'] ) : array(), 'itsdz_section' );
+			}
 		}
 
 		return rest_ensure_response( array( 'updated' => count( $validated ) ) );

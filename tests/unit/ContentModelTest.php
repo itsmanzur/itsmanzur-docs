@@ -153,7 +153,7 @@ final class ContentModelTest extends TestCase {
 		$kb_meta      = $GLOBALS['itsdz_test_post_meta'][ KB_Post_Type::POST_TYPE ];
 		$article_meta = $GLOBALS['itsdz_test_post_meta'][ Article_Post_Type::POST_TYPE ];
 
-		$this->assertCount( 15, $kb_meta );
+		$this->assertCount( 16, $kb_meta );
 		$this->assertCount( 4, $article_meta );
 		$this->assertSame( 'integer', $article_meta['_itsdz_kb_id']['type'] );
 		$this->assertTrue( $article_meta['_itsdz_kb_id']['show_in_rest'] );

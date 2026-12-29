@@ -92,7 +92,7 @@ if ( 'theme' === $itsdz_layout_mode ) {
 							<?php if ( $itsdz_logo_id ) : ?>
 								<?php echo wp_get_attachment_image( $itsdz_logo_id, 'thumbnail', false, array( 'class' => 'itsdz-site-logo' ) ); ?>
 							<?php else : ?>
-								<span class="itsdz-site-mark" aria-hidden="true">N</span>
+								<span class="itsdz-site-mark" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( trim( get_the_title( $itsdz_kb ) ), 0, 1 ) ) ); ?></span>
 							<?php endif; ?>
 							<span><?php echo esc_html( get_the_title( $itsdz_kb ) ); ?></span>
 						</a>

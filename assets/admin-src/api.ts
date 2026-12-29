@@ -1,5 +1,6 @@
 import apiFetch from '@wordpress/api-fetch';
-import type { Article, Project, Section } from './types';
+import { sortSections } from './sections';
+import type { Article, Project, Report, Section } from './types';
 
 apiFetch.use( apiFetch.createNonceMiddleware( window.itsdzAdmin.restNonce ) );
 apiFetch.use( apiFetch.createRootURLMiddleware( window.itsdzAdmin.restRoot ) );
@@ -30,7 +31,7 @@ export const api = {
 		let totalPages = 1;
 
 		do {
-			const response = await apiFetch< Response >( {
+			const response = await apiFetch< Response, false >( {
 				path: `/itsdz/v1/articles?kb_id=${ kbId }&page=${ page }&per_page=${ perPage }`,
 				parse: false,
 			} );
@@ -77,9 +78,33 @@ export const api = {
 				} ) ),
 			},
 		} ),
-	listSections: () =>
-		apiFetch< Section[] >( {
-			path: '/wp/v2/itsdz_section?per_page=100&orderby=name&order=asc&context=edit',
+	async listSections() {
+		const sections: Section[] = [];
+		let batch: Section[];
+
+		do {
+			batch = await apiFetch< Section[] >( {
+				path: `/wp/v2/itsdz_section?per_page=100&offset=${ sections.length }&orderby=name&order=asc&context=edit`,
+			} );
+			sections.push( ...batch );
+		} while ( batch.length === 100 );
+
+		return sortSections( sections );
+	},
+	reorderSections: ( ids: number[] ) =>
+		apiFetch< { updated: number } >( {
+			path: '/itsdz/v1/sections/reorder',
+			method: 'POST',
+			data: { ids },
+		} ),
+	getReport: ( kbId: number, days: number ) =>
+		apiFetch< Report >( {
+			path: `/itsdz/v1/analytics/report?kb_id=${ kbId }&days=${ days }`,
+		} ),
+	deleteFeedback: ( id: number ) =>
+		apiFetch< { deleted: boolean } >( {
+			path: `/itsdz/v1/analytics/feedback/${ id }`,
+			method: 'DELETE',
 		} ),
 	createSection: (
 		name: string,

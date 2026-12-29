@@ -79,7 +79,7 @@ function stepClassName( number: number, current: number ) {
 export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 	const [ step, setStep ] = useState( 1 );
 	const [ analyticsOptIn, setAnalyticsOptIn ] = useState( false );
-	const [ sectionName, setSectionName ] = useState(
+	const [ sectionName, setSectionName ] = useState< string >(
 		__( 'Getting Started', 'itsmanzur-docs' )
 	);
 	const [ importSample, setImportSample ] = useState( true );

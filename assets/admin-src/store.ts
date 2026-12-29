@@ -3,6 +3,8 @@ import type { Article, Project, Section } from './types';
 
 export const STORE_NAME = 'itsdz/store';
 
+const PROJECT_KEY = 'itsdz-project';
+
 interface State {
 	projects: Project[];
 	articles: Article[];
@@ -16,7 +18,8 @@ const DEFAULT_STATE: State = {
 	projects: [],
 	articles: [],
 	sections: [],
-	selectedProjectId: null,
+	selectedProjectId:
+		Number( window.localStorage.getItem( PROJECT_KEY ) ) || null,
 	loading: true,
 	notice: null,
 };
@@ -53,10 +56,10 @@ export const store = createReduxStore( STORE_NAME, {
 			type: 'SET_SECTIONS',
 			sections,
 		} ),
-		selectProject: ( projectId: number | null ) => ( {
-			type: 'SELECT_PROJECT',
-			projectId,
-		} ),
+		selectProject: ( projectId: number ) => {
+			window.localStorage.setItem( PROJECT_KEY, String( projectId ) );
+			return { type: 'SELECT_PROJECT', projectId };
+		},
 		setLoading: ( loading: boolean ) => ( {
 			type: 'SET_LOADING',
 			loading,

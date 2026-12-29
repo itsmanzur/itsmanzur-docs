@@ -89,6 +89,9 @@ export function Settings( {
 	const [ showRelated, setShowRelated ] = useState(
 		asFlag( project.meta._itsdz_kb_show_related )
 	);
+	const [ showShare, setShowShare ] = useState(
+		asFlag( project.meta._itsdz_kb_show_share )
+	);
 	const [ showPrint, setShowPrint ] = useState(
 		asFlag( project.meta._itsdz_kb_show_print )
 	);
@@ -339,6 +342,7 @@ export function Settings( {
 					_itsdz_kb_show_feedback: showFeedback ? '1' : '0',
 					_itsdz_kb_show_related: showRelated ? '1' : '0',
 					_itsdz_kb_show_print: showPrint ? '1' : '0',
+					_itsdz_kb_show_share: showShare ? '1' : '0',
 					_itsdz_kb_custom_css: customCss,
 					_itsdz_kb_header_links: JSON.stringify(
 						headerLinks.filter(
@@ -675,6 +679,11 @@ export function Settings( {
 							label={ __( 'Print button', 'itsmanzur-docs' ) }
 							checked={ showPrint }
 							onChange={ setShowPrint }
+						/>
+						<CheckboxControl
+							label={ __( 'Share links', 'itsmanzur-docs' ) }
+							checked={ showShare }
+							onChange={ setShowShare }
 						/>
 					</CardBody>
 				</Card>

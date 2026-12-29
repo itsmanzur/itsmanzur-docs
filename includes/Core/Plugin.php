@@ -12,7 +12,7 @@ use ItsDZ\Doczur\Admin\Editor_Panel_Assets;
 use ItsDZ\Doczur\Admin\Assets as Admin_Assets;
 use ItsDZ\Doczur\Admin\Dashboard_Widget;
 use ItsDZ\Doczur\Admin\Onboarding;
-use ItsDZ\Doczur\Analytics\View_Tracker;
+use ItsDZ\Doczur\Analytics\Search_Log;
 use ItsDZ\Doczur\Core\Migrations\Migrator;
 use ItsDZ\Doczur\Frontend\Assets as Frontend_Assets;
 use ItsDZ\Doczur\Frontend\Blocks;
@@ -32,7 +32,9 @@ use ItsDZ\Doczur\REST\Onboarding_Controller;
 use ItsDZ\Doczur\REST\Sample_Data_Controller;
 use ItsDZ\Doczur\REST\Search_Controller;
 use ItsDZ\Doczur\REST\Settings_Controller;
+use ItsDZ\Doczur\REST\Section_Controller;
 use ItsDZ\Doczur\REST\Transfer_Controller;
+use ItsDZ\Doczur\REST\Tracking_Controller;
 use ItsDZ\Doczur\Search\Indexer;
 use ItsDZ\Doczur\Security\Article_Visibility;
 use ItsDZ\Doczur\Security\Capabilities;
@@ -125,12 +127,14 @@ final class Plugin {
 			new Meta_Fields(),
 			new Migrator(),
 			new Indexer(),
-			new View_Tracker(),
+			new Search_Log(),
 			new KB_Controller(),
 			new Article_Controller(),
 			new Search_Controller(),
 			new Feedback_Controller(),
+			new Section_Controller(),
 			new Transfer_Controller(),
+			new Tracking_Controller(),
 			new Analytics_Controller(),
 			new Sample_Data_Controller(),
 			new Settings_Controller(),

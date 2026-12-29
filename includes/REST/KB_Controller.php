@@ -458,7 +458,8 @@ final class KB_Controller extends REST_Controller {
 		$last_reviewed = get_post_meta( $article->ID, '_itsdz_last_reviewed', true );
 
 		if ( '' === $last_reviewed ) {
-			return 'never_reviewed';
+			// A recent edit counts as a review, so new articles are not flagged.
+			return substr( (string) $article->post_modified_gmt, 0, 10 ) < $threshold ? 'never_reviewed' : null;
 		}
 
 		if ( $last_reviewed < $threshold ) {
@@ -571,6 +572,7 @@ final class KB_Controller extends REST_Controller {
 			'_itsdz_kb_show_feedback',
 			'_itsdz_kb_show_related',
 			'_itsdz_kb_show_print',
+			'_itsdz_kb_show_share',
 			'_itsdz_kb_custom_css',
 			'_itsdz_kb_header_links',
 			'_itsdz_kb_active_version',

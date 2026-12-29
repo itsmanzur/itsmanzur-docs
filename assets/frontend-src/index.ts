@@ -1,7 +1,9 @@
 import './style.css';
+import { __ } from '@wordpress/i18n';
 import { initFeedback } from './feedback';
-import { initNavigation } from './navigation';
+import { copyToClipboard, initNavigation } from './navigation';
 import { initToc } from './toc';
+import { initTracking } from './tracking';
 
 export const FRONTEND_ROOT_CLASS = 'itsdz-docs';
 
@@ -13,6 +15,7 @@ if ( root ) {
 	initNavigation( root );
 	initToc( root );
 	initFeedback( root );
+	initTracking( root );
 	initCodeCopy( root );
 	initReadingProgress( root );
 	initSearchHighlight( root );
@@ -52,7 +55,7 @@ if ( root ) {
 	const preQuery = new URLSearchParams( window.location.search ).get(
 		'itsdz_q'
 	);
-	if ( preQuery ) {
+	if ( preQuery && ! root.querySelector( '[data-itsdz-content]' ) ) {
 		openSearch();
 		// After the search module loads and the modal is visible, pre-fill the
 		// input and fire an 'input' event so the search executes immediately.
@@ -80,16 +83,19 @@ function initCodeCopy( container: HTMLElement ) {
 		const btn = document.createElement( 'button' );
 		btn.type = 'button';
 		btn.className = 'itsdz-code-copy-btn';
-		btn.textContent = 'Copy';
-		btn.ariaLabel = 'Copy code to clipboard';
+		btn.textContent = __( 'Copy', 'itsmanzur-docs' );
+		btn.setAttribute(
+			'aria-label',
+			__( 'Copy code to clipboard', 'itsmanzur-docs' )
+		);
 		btn.addEventListener( 'click', () => {
 			const codeNode = pre.querySelector( 'code' );
 			const text = codeNode ? codeNode.innerText : pre.innerText;
-			void navigator.clipboard.writeText( text ).then( () => {
-				btn.textContent = '✓ Copied!';
+			void copyToClipboard( text ).then( () => {
+				btn.textContent = __( 'Copied', 'itsmanzur-docs' );
 				btn.classList.add( 'is-copied' );
 				window.setTimeout( () => {
-					btn.textContent = 'Copy';
+					btn.textContent = __( 'Copy', 'itsmanzur-docs' );
 					btn.classList.remove( 'is-copied' );
 				}, 2000 );
 			} );

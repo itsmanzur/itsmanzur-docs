@@ -11,6 +11,7 @@ export interface ProjectMeta {
 	_itsdz_kb_show_feedback: '0' | '1';
 	_itsdz_kb_show_related: '0' | '1';
 	_itsdz_kb_show_print: '0' | '1';
+	_itsdz_kb_show_share: '0' | '1';
 	_itsdz_kb_custom_css: string;
 	_itsdz_kb_header_links: string;
 	_itsdz_kb_active_version: number;
@@ -53,6 +54,47 @@ export interface Section {
 	description?: string;
 	meta?: {
 		_itsdz_section_icon?: string;
+		_itsdz_section_order?: number;
+	};
+}
+
+export interface ReportArticle {
+	id: number;
+	title: string;
+	/** Empty when the article no longer exists. */
+	edit_url: string;
+}
+
+interface ReportSearch {
+	query: string;
+	count: number;
+	results: number;
+	clicks: number;
+}
+
+export interface Report {
+	from: string;
+	daily_views: { day: string; views: number }[];
+	top_articles: ( ReportArticle & { views: number } )[];
+	feedback: {
+		helpful: number;
+		not_helpful: number;
+		articles: ( ReportArticle & {
+			helpful: number;
+			not_helpful: number;
+		} )[];
+		comments: ( ReportArticle & {
+			feedback_id: number;
+			helpful: boolean;
+			comment: string;
+			created_at: string;
+		} )[];
+	};
+	searches: {
+		total: number;
+		empty_total: number;
+		popular: ReportSearch[];
+		no_results: ReportSearch[];
 	};
 }
 

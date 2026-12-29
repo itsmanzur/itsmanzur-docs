@@ -6,6 +6,7 @@
  */
 
 use ItsDZ\Doczur\Frontend\Documentation;
+use ItsDZ\Doczur\Security\Capabilities;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,6 +33,7 @@ $itsdz_show_author = (bool) apply_filters( 'itsdz_show_article_author', true, $i
 $itsdz_show_feedback = Documentation::ui_flag( $itsdz_kb->ID, '_itsdz_kb_show_feedback' );
 $itsdz_show_related  = Documentation::ui_flag( $itsdz_kb->ID, '_itsdz_kb_show_related' );
 $itsdz_show_print    = Documentation::ui_flag( $itsdz_kb->ID, '_itsdz_kb_show_print' );
+$itsdz_show_share    = Documentation::ui_flag( $itsdz_kb->ID, '_itsdz_kb_show_share' );
 $itsdz_show_toc      = Documentation::ui_flag( $itsdz_kb->ID, '_itsdz_kb_show_toc' );
 $itsdz_header_links  = Documentation::header_links( $itsdz_kb->ID );
 
@@ -131,7 +133,7 @@ require ITSDZ_PLUGIN_DIR . 'templates/partials/shell-start.php';
 				</div>
 			</header>
 
-			<div class="itsdz-article-content" data-itsdz-content>
+			<div class="itsdz-article-content" data-itsdz-content<?php echo current_user_can( Capabilities::MANAGE_DOCS ) ? '' : ' data-itsdz-track="' . esc_attr( (string) $itsdz_article->ID ) . '"'; ?>>
 				<?php
 				setup_postdata( $itsdz_article );
 				the_content();
@@ -164,16 +166,23 @@ require ITSDZ_PLUGIN_DIR . 'templates/partials/shell-start.php';
 					<button type="button" data-helpful="true"><?php esc_html_e( 'Yes', 'itsmanzur-docs' ); ?></button>
 					<button type="button" data-helpful="false"><?php esc_html_e( 'Not yet', 'itsmanzur-docs' ); ?></button>
 				</div>
+				<form class="itsdz-feedback-form" data-itsdz-feedback-form hidden>
+					<label for="itsdz-feedback-comment"><?php esc_html_e( 'What was missing or unclear?', 'itsmanzur-docs' ); ?></label>
+					<textarea id="itsdz-feedback-comment" rows="3" maxlength="1000" required></textarea>
+					<button type="submit"><?php esc_html_e( 'Send', 'itsmanzur-docs' ); ?></button>
+				</form>
 				<p class="itsdz-feedback-status" role="status" aria-live="polite" data-itsdz-feedback-status></p>
 			</section>
 			<?php endif; ?>
 
+			<?php if ( $itsdz_show_share ) : ?>
 			<div class="itsdz-article-share" aria-label="<?php esc_attr_e( 'Share article', 'itsmanzur-docs' ); ?>">
 				<span><?php esc_html_e( 'Share article:', 'itsmanzur-docs' ); ?></span>
 				<a href="https://twitter.com/intent/tweet?text=<?php echo rawurlencode( get_the_title( $itsdz_article ) ); ?>&amp;url=<?php echo rawurlencode( get_permalink( $itsdz_article ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on Twitter or X', 'itsmanzur-docs' ); ?>">X / Twitter</a>
 				<a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo rawurlencode( get_permalink( $itsdz_article ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on LinkedIn', 'itsmanzur-docs' ); ?>">LinkedIn</a>
-				<a href="mailto:?subject=<?php echo rawurlencode( get_the_title( $itsdz_article ) ); ?>&amp;body=<?php echo rawurlencode( get_permalink( $itsdz_article ) ); ?>" aria-label="<?php esc_attr_e( 'Share via Email', 'itsmanzur-docs' ); ?>">Email</a>
+				<a href="mailto:?subject=<?php echo rawurlencode( get_the_title( $itsdz_article ) ); ?>&amp;body=<?php echo rawurlencode( get_permalink( $itsdz_article ) ); ?>" aria-label="<?php esc_attr_e( 'Share via Email', 'itsmanzur-docs' ); ?>"><?php esc_html_e( 'Email', 'itsmanzur-docs' ); ?></a>
 			</div>
+			<?php endif; ?>
 
 			<?php if ( $itsdz_show_related && $itsdz_related ) : ?>
 				<section class="itsdz-related" aria-labelledby="itsdz-related-title">

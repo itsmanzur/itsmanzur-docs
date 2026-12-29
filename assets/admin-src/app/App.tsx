@@ -1,6 +1,6 @@
-import { Button, Notice, Spinner } from '@wordpress/components';
+import { Button, Notice, SelectControl, Spinner } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
-import { lazy, Suspense, useCallback, useEffect, useState } from '@wordpress/element';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { api } from '../api';
 import { store } from '../store';
@@ -8,6 +8,7 @@ import { DocsManager } from '../components/DocsManager';
 import { Glossary } from '../components/Glossary';
 import { HelpGuide } from '../components/HelpGuide';
 import { ImportExport } from '../components/ImportExport';
+import { Reports } from '../components/Reports';
 import { Sections } from '../components/Sections';
 import { Settings } from '../components/Settings';
 import { SetupWizard } from '../components/SetupWizard';
@@ -26,6 +27,7 @@ type View =
 	| 'sections'
 	| 'glossary'
 	| 'settings'
+	| 'reports'
 	| 'transfer'
 	| 'guide'
 	| 'wizard'
@@ -38,6 +40,7 @@ const viewFromHash = (): View => {
 		'sections',
 		'glossary',
 		'settings',
+		'reports',
 		'transfer',
 		'guide',
 		'wizard',
@@ -73,7 +76,9 @@ export function App() {
 		setNotice,
 	} = useDispatch( store );
 
-	const loadWorkspace = useCallback( async () => {
+	const selectedId = useRef( selectedProjectId );
+
+	const loadWorkspace = useCallback( async ( preferredId?: number ) => {
 		setLoading( true );
 		try {
 			const [ loadedProjects, onboarding ] = await Promise.all( [
@@ -87,7 +92,12 @@ export function App() {
 			}
 
 			if ( loadedProjects.length ) {
-				const projectId = selectedProjectId ?? loadedProjects[ 0 ].id;
+				const wanted = preferredId ?? selectedId.current;
+				const projectId = (
+					loadedProjects.find( ( { id } ) => id === wanted ) ??
+					loadedProjects[ 0 ]
+				).id;
+				selectedId.current = projectId;
 				selectProject( projectId );
 				const [ loadedArticles, sections ] = await Promise.all( [
 					api.listArticles( projectId ),
@@ -112,7 +122,6 @@ export function App() {
 		}
 	}, [
 		selectProject,
-		selectedProjectId,
 		setArticles,
 		setLoading,
 		setNotice,
@@ -178,8 +187,8 @@ export function App() {
 	if ( view === 'wizard' ) {
 		return (
 			<SetupWizard
-				onComplete={ async () => {
-					await loadWorkspace();
+				onComplete={ async ( projectId ) => {
+					await loadWorkspace( projectId );
 					navigate( 'docs' );
 				} }
 				onCancel={
@@ -239,6 +248,28 @@ export function App() {
 						v{ window.itsdzAdmin.pluginVersion }
 					</span>
 				</div>
+				<div className="itsdz-project-switcher">
+					<SelectControl
+						label={ __( 'Project', 'itsmanzur-docs' ) }
+						labelPosition="side"
+						value={ String( selectedProject.id ) }
+						options={ projects.map( ( project ) => ( {
+							label:
+								project.title ||
+								__( '(no title)', 'itsmanzur-docs' ),
+							value: String( project.id ),
+						} ) ) }
+						onChange={ ( value ) =>
+							void loadWorkspace( Number( value ) )
+						}
+					/>
+					<Button
+						variant="secondary"
+						onClick={ () => navigate( 'wizard' ) }
+					>
+						{ __( 'New project', 'itsmanzur-docs' ) }
+					</Button>
+				</div>
 			</header>
 
 			<div className="itsdz-workspace">
@@ -262,6 +293,11 @@ export function App() {
 								'glossary',
 								__( 'Glossary', 'itsmanzur-docs' ),
 								'dashicons-book-alt',
+							],
+							[
+								'reports',
+								__( 'Reports', 'itsmanzur-docs' ),
+								'dashicons-chart-bar',
 							],
 							[
 								'settings',
@@ -301,19 +337,6 @@ export function App() {
 							{ label }
 						</Button>
 					) ) }
-					<Button disabled className="itsdz-pro-nav">
-						<span
-							className="dashicons dashicons-chart-bar"
-							aria-hidden="true"
-							style={ {
-								marginInlineEnd: '8px',
-								fontSize: '17px',
-								width: '17px',
-								height: '17px',
-							} }
-						/>
-						{ __( 'Analytics', 'itsmanzur-docs' ) } <small>PRO</small>
-					</Button>
 				</nav>
 
 				<main className="itsdz-main">
@@ -330,8 +353,12 @@ export function App() {
 					) }
 					{ view === 'sections' && <Sections /> }
 					{ view === 'glossary' && <Glossary /> }
+					{ view === 'reports' && (
+						<Reports project={ selectedProject } />
+					) }
 					{ view === 'settings' && (
 						<Settings
+							key={ selectedProject.id }
 							project={ selectedProject }
 							onRerunWizard={ async () => {
 								await completeOnboardingStep( { restart: true } );

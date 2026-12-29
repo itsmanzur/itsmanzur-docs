@@ -40,14 +40,15 @@ final class Migrator implements Service {
 	 * @return void
 	 */
 	public function maybe_migrate() {
-		if ( get_transient( self::CHECK_TRANSIENT ) ) {
+		// The stored version lets an update run its migration immediately.
+		if ( ITSDZ_DB_VERSION === get_transient( self::CHECK_TRANSIENT ) ) {
 			return;
 		}
 
 		$this->run();
 
 		if ( $this->is_current() ) {
-			set_transient( self::CHECK_TRANSIENT, '1', DAY_IN_SECONDS );
+			set_transient( self::CHECK_TRANSIENT, ITSDZ_DB_VERSION, DAY_IN_SECONDS );
 		}
 	}
 
@@ -66,6 +67,10 @@ final class Migrator implements Service {
 			$changes   = $migration->up();
 
 			$schema_complete = Migration_1_0_0::is_complete();
+		}
+
+		if ( $schema_complete && version_compare( $installed_version, Migration_1_1_0::VERSION, '<' ) ) {
+			( new Migration_1_1_0() )->up();
 		}
 
 		if ( $schema_complete && version_compare( $installed_version, ITSDZ_DB_VERSION, '<' ) ) {
