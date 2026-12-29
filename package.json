@@ -36,6 +36,7 @@
     "@wordpress/plugins": "^7.52.0",
     "@wordpress/scripts": "^30.18.0",
     "adm-zip": "^0.5.9",
+    "marked": "^18.4.4",
     "typescript": "5.5.4"
   },
   "overrides": {

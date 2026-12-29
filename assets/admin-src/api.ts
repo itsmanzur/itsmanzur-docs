@@ -1,6 +1,13 @@
 import apiFetch from '@wordpress/api-fetch';
 import { sortSections } from './sections';
-import type { Article, Project, Report, Section, SiteSettings } from './types';
+import type {
+	Article,
+	MigrationStatus,
+	Project,
+	Report,
+	Section,
+	SiteSettings,
+} from './types';
 
 apiFetch.use( apiFetch.createNonceMiddleware( window.itsdzAdmin.restNonce ) );
 apiFetch.use( apiFetch.createRootURLMiddleware( window.itsdzAdmin.restRoot ) );
@@ -144,6 +151,13 @@ export const api = {
 			path: '/itsdz/v1/import',
 			method: 'POST',
 			data: { kb_id: kbId, articles },
+		} ),
+	getMigration: () =>
+		apiFetch< MigrationStatus >( { path: '/itsdz/v1/migrate' } ),
+	runMigration: () =>
+		apiFetch< MigrationStatus >( {
+			path: '/itsdz/v1/migrate',
+			method: 'POST',
 		} ),
 	getSettings: () =>
 		apiFetch< SiteSettings >( {

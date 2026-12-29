@@ -96,6 +96,7 @@ final class Content_Validator {
 		$allowed_html['tbody']        = array( 'class' => true );
 		$allowed_html['tr']           = array( 'class' => true );
 		$allowed_html['th']           = array(
+			'align'   => true,
 			'class'   => true,
 			'colspan' => true,
 			'rowspan' => true,
@@ -103,6 +104,7 @@ final class Content_Validator {
 			'style'   => true,
 		);
 		$allowed_html['td']           = array(
+			'align'   => true,
 			'class'   => true,
 			'colspan' => true,
 			'rowspan' => true,

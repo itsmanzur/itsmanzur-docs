@@ -8,7 +8,9 @@
 namespace ItsDZ\Doczur\Frontend;
 
 use ItsDZ\Doczur\Core\Service;
+use ItsDZ\Doczur\Import\Docs_Migrator;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
+use ItsDZ\Doczur\Security\Article_Visibility;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -114,7 +116,7 @@ final class Rewrite_Manager implements Service {
 	}
 
 	/**
-	 * Permanently redirect links that still use an earlier slug base.
+	 * Permanently redirect links from an earlier slug base or a migrated plugin.
 	 *
 	 * Only requests WordPress could not resolve are considered, so a page that
 	 * now lives at the old address always wins.
@@ -127,6 +129,14 @@ final class Rewrite_Manager implements Service {
 		}
 
 		global $wp;
+
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$migrated    = Docs_Migrator::find_by_path( $request_uri );
+
+		if ( $migrated && 'publish' === get_post_status( $migrated ) && Article_Visibility::can_view( $migrated ) ) {
+			wp_safe_redirect( (string) get_permalink( $migrated ), 301 );
+			exit;
+		}
 
 		$path = self::current_path( (string) $wp->request );
 

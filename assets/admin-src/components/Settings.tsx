@@ -93,6 +93,9 @@ export function Settings( {
 	const [ showShare, setShowShare ] = useState(
 		asFlag( project.meta._itsdz_kb_show_share )
 	);
+	const [ published, setPublished ] = useState(
+		project.status === 'publish'
+	);
 	const [ access, setAccess ] = useState(
 		project.meta._itsdz_kb_access || 'public'
 	);
@@ -337,6 +340,7 @@ export function Settings( {
 			const saved = await api.updateProject( project.id, {
 				title: name,
 				content: intro,
+				status: published ? 'publish' : 'draft',
 				meta: {
 					_itsdz_kb_slug_base: slug || 'docs',
 					_itsdz_kb_brand_color: color,
@@ -674,6 +678,15 @@ export function Settings( {
 									{ __( 'Access', 'itsmanzur-docs' ) }
 								</h2>
 							</div>
+							<CheckboxControl
+								label={ __( 'Published', 'itsmanzur-docs' ) }
+								help={ __(
+									'Turn off to hide the whole project while you work on it.',
+									'itsmanzur-docs'
+								) }
+								checked={ published }
+								onChange={ setPublished }
+							/>
 							<AudienceField
 								value={ access }
 								roles={ siteSettings.reader_roles }

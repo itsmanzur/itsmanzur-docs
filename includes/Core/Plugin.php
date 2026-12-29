@@ -28,6 +28,7 @@ use ItsDZ\Doczur\REST\Analytics_Controller;
 use ItsDZ\Doczur\REST\Article_Controller;
 use ItsDZ\Doczur\REST\Feedback_Controller;
 use ItsDZ\Doczur\REST\KB_Controller;
+use ItsDZ\Doczur\REST\Migration_Controller;
 use ItsDZ\Doczur\REST\Onboarding_Controller;
 use ItsDZ\Doczur\REST\Sample_Data_Controller;
 use ItsDZ\Doczur\REST\Search_Controller;
@@ -132,6 +133,7 @@ final class Plugin {
 			new Article_Controller(),
 			new Search_Controller(),
 			new Feedback_Controller(),
+			new Migration_Controller(),
 			new Section_Controller(),
 			new Transfer_Controller(),
 			new Tracking_Controller(),

@@ -30,6 +30,49 @@ final class Section_Taxonomy implements Service {
 	const ORDER_META = '_itsdz_section_order';
 
 	/**
+	 * Find or create nested sections and return the innermost one.
+	 *
+	 * @param string[]          $path  Root-to-leaf names.
+	 * @param array<string,int> $cache Per-import term cache.
+	 * @return int|\WP_Error
+	 */
+	public static function ensure_path( $path, &$cache ) {
+		$parent = 0;
+
+		foreach ( $path as $name ) {
+			$cache_key = $parent . ':' . sanitize_title( $name );
+
+			if ( isset( $cache[ $cache_key ] ) ) {
+				$parent = $cache[ $cache_key ];
+				continue;
+			}
+
+			$existing = term_exists( wp_slash( $name ), self::TAXONOMY, $parent );
+
+			if ( $existing ) {
+				$term_id = is_array( $existing ) ? absint( $existing['term_id'] ) : absint( $existing );
+			} else {
+				$inserted = wp_insert_term( wp_slash( $name ), self::TAXONOMY, array( 'parent' => $parent ) );
+
+				if ( is_wp_error( $inserted ) ) {
+					$term_id = absint( $inserted->get_error_data( 'term_exists' ) );
+
+					if ( ! $term_id ) {
+						return $inserted;
+					}
+				} else {
+					$term_id = absint( $inserted['term_id'] );
+				}
+			}
+
+			$cache[ $cache_key ] = $term_id;
+			$parent              = $term_id;
+		}
+
+		return $parent;
+	}
+
+	/**
 	 * Compare two sections: chosen order first, then unordered ones by name.
 	 *
 	 * @param \WP_Term $left  First section.

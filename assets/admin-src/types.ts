@@ -115,6 +115,13 @@ export interface SiteSettings {
 	reader_roles: Record< string, string >;
 }
 
+export interface MigrationStatus {
+	/** Plugin the content comes from, or an empty string. */
+	source: string;
+	total: number;
+	remaining: number;
+}
+
 export interface HeaderLink {
 	label: string;
 	url: string;

@@ -2,11 +2,7 @@ import { Card, CardBody, Notice, Spinner } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { api } from '../../api';
-import {
-	bodyFromMarkdown,
-	markdownToHtml,
-	titleFromMarkdown,
-} from '../../markdownImport';
+import { articlesFromMarkdown } from '../../markdownImport';
 import type { Section } from '../../types';
 import { CompleteStep } from './CompleteStep';
 import { NavStyleStep } from './NavStyleStep';
@@ -244,10 +240,9 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 			const section = await ensureSection( sectionName.trim() );
 
 			if ( importSample ) {
-				const title = titleFromMarkdown(
-					SAMPLE_MARKDOWN,
-					__( 'Welcome to your docs', 'itsmanzur-docs' )
-				);
+				const [ { title, content } ] = articlesFromMarkdown( [
+					{ path: 'welcome.md', text: SAMPLE_MARKDOWN },
+				] );
 				const articles = await api.listArticles( id );
 				const already = articles.some(
 					( article ) =>
@@ -259,9 +254,7 @@ export default function OnboardingWizard( { onComplete, onSkip }: Props ) {
 					await api.createArticle( {
 						kb_id: id,
 						title,
-						content: markdownToHtml(
-							bodyFromMarkdown( SAMPLE_MARKDOWN )
-						),
+						content,
 						status: 'publish',
 						section_ids: [ section.id ],
 						menu_order: articles.length,
