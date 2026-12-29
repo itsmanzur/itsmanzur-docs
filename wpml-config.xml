@@ -1,0 +1,37 @@
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1">itsdz_kb</custom-type>
+		<custom-type translate="1">itsdz_doc</custom-type>
+	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1">itsdz_section</taxonomy>
+		<taxonomy translate="1">itsdz_tag</taxonomy>
+		<taxonomy translate="1">itsdz_glossary</taxonomy>
+		<taxonomy translate="0">itsdz_version</taxonomy>
+	</taxonomies>
+	<custom-fields>
+		<custom-field action="copy-once">_itsdz_kb_id</custom-field>
+		<custom-field action="ignore">_itsdz_reading_time</custom-field>
+		<custom-field action="copy-once">_itsdz_last_reviewed</custom-field>
+		<custom-field action="copy">_itsdz_owner</custom-field>
+		<custom-field action="copy">_itsdz_kb_access</custom-field>
+		<custom-field action="copy">_itsdz_kb_logo</custom-field>
+		<custom-field action="copy">_itsdz_kb_brand_color</custom-field>
+		<custom-field action="copy">_itsdz_kb_theme_mode</custom-field>
+		<custom-field action="copy">_itsdz_kb_template</custom-field>
+		<custom-field action="copy">_itsdz_kb_layout_mode</custom-field>
+		<custom-field action="copy">_itsdz_kb_nav_style</custom-field>
+		<custom-field action="copy">_itsdz_kb_show_toc</custom-field>
+		<custom-field action="copy">_itsdz_kb_show_feedback</custom-field>
+		<custom-field action="copy">_itsdz_kb_show_related</custom-field>
+		<custom-field action="copy">_itsdz_kb_show_print</custom-field>
+		<custom-field action="copy">_itsdz_kb_show_share</custom-field>
+		<custom-field action="copy">_itsdz_kb_custom_css</custom-field>
+		<custom-field action="copy">_itsdz_kb_active_version</custom-field>
+		<custom-field action="copy-once">_itsdz_kb_header_links</custom-field>
+	</custom-fields>
+	<custom-term-fields>
+		<custom-term-field action="copy">_itsdz_section_icon</custom-term-field>
+		<custom-term-field action="copy">_itsdz_section_order</custom-term-field>
+	</custom-term-fields>
+</wpml-config>

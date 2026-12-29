@@ -60,6 +60,10 @@ final class Tracking_Controller extends REST_Controller {
 						'required' => true,
 						'type'     => 'string',
 					),
+					'version'    => array(
+						'default' => 0,
+						'type'    => 'integer',
+					),
 					'article_id' => array(
 						'default' => 0,
 						'type'    => 'integer',
@@ -110,7 +114,7 @@ final class Tracking_Controller extends REST_Controller {
 
 		$kb_id   = absint( $request->get_param( 'kb_id' ) );
 		$query   = Search_Service::normalize_query( $request->get_param( 'q' ) );
-		$results = ( new Search_Service() )->search( $kb_id, $query, 20 );
+		$results = ( new Search_Service() )->search( $kb_id, $query, 20, $request->get_param( 'version' ) );
 
 		if ( is_wp_error( $results ) ) {
 			return $results;

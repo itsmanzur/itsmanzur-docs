@@ -239,10 +239,14 @@ final class Renderers {
 			return self::notice( __( 'Nirdeshio: select a knowledge base first.', 'itsmanzur-docs' ) );
 		}
 
-		if ( ! Documentation::get_kb( $kb_id ) ) {
+		$kb = Documentation::get_kb( $kb_id );
+
+		if ( ! $kb ) {
 			return self::notice( __( 'Nirdeshio: knowledge base not found or not published.', 'itsmanzur-docs' ) );
 		}
 
+		// The project may have been replaced by its translation.
+		$kb_id    = $kb->ID;
 		$articles = Documentation::get_articles( $kb_id );
 
 		if ( empty( $articles ) ) {

@@ -18,6 +18,7 @@ const contents = [
 	`${ SLUG }.php`,
 	'uninstall.php',
 	'readme.txt',
+	'wpml-config.xml',
 	'build',
 	'includes',
 	'languages',

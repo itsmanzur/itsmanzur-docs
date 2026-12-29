@@ -5,6 +5,7 @@ import {
 	CheckboxControl,
 	Spinner,
 	TextareaControl,
+	SelectControl,
 	TextControl,
 } from '@wordpress/components';
 import { useDispatch, useSelect } from '@wordpress/data';
@@ -93,6 +94,12 @@ export function Settings( {
 	const [ showShare, setShowShare ] = useState(
 		asFlag( project.meta._itsdz_kb_show_share )
 	);
+	const [ versions, setVersions ] = useState<
+		{ id: number; name: string }[]
+	>( [] );
+	const [ defaultVersion, setDefaultVersion ] = useState(
+		Number( project.meta._itsdz_kb_active_version ) || 0
+	);
 	const [ published, setPublished ] = useState(
 		project.status === 'publish'
 	);
@@ -161,6 +168,16 @@ export function Settings( {
 
 	useEffect( () => {
 		let cancelled = false;
+
+		api.listVersions()
+			.then( ( result ) => {
+				if ( ! cancelled ) {
+					setVersions( result );
+				}
+			} )
+			.catch( () => {
+				// Non-critical: the default version stays as saved.
+			} );
 
 		api.getSettings()
 			.then( ( result ) => {
@@ -355,6 +372,7 @@ export function Settings( {
 					_itsdz_kb_show_print: showPrint ? '1' : '0',
 					_itsdz_kb_show_share: showShare ? '1' : '0',
 					_itsdz_kb_access: access,
+					_itsdz_kb_active_version: defaultVersion,
 					_itsdz_kb_custom_css: customCss,
 					_itsdz_kb_header_links: JSON.stringify(
 						headerLinks.filter(
@@ -708,6 +726,29 @@ export function Settings( {
 							<span className="dashicons dashicons-visibility" aria-hidden="true" />
 							<h2>{ __( 'Article chrome', 'itsmanzur-docs' ) }</h2>
 						</div>
+						{ versions.length > 1 && (
+							<SelectControl
+								label={ __( 'Default version', 'itsmanzur-docs' ) }
+								help={ __(
+									'Visitors can switch when published articles use two or more versions. Articles without a version appear in all of them.',
+									'itsmanzur-docs'
+								) }
+								value={ String( defaultVersion ) }
+								options={ [
+									{
+										label: __( 'Newest', 'itsmanzur-docs' ),
+										value: '0',
+									},
+									...versions.map( ( version ) => ( {
+										label: version.name,
+										value: String( version.id ),
+									} ) ),
+								] }
+								onChange={ ( value ) =>
+									setDefaultVersion( Number( value ) )
+								}
+							/>
+						) }
 						<CheckboxControl
 							label={ __( 'Table of contents', 'itsmanzur-docs' ) }
 							checked={ showToc }

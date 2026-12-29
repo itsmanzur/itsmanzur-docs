@@ -35,7 +35,7 @@ if ( ! $itsdz_kb ) {
 	return;
 }
 
-$itsdz_all_articles = Documentation::get_articles( $itsdz_kb_id );
+$itsdz_all_articles = Documentation::get_articles( $itsdz_kb->ID );
 $itsdz_articles     = array_slice( $itsdz_all_articles, 0, $itsdz_limit );
 $itsdz_has_more     = count( $itsdz_all_articles ) > $itsdz_limit;
 

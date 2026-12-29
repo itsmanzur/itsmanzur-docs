@@ -8,6 +8,7 @@
 namespace ItsDZ\Doczur\REST;
 
 use ItsDZ\Doczur\Search\Search_Service;
+use ItsDZ\Doczur\Security\KB_Access;
 use ItsDZ\Doczur\Security\Rate_Limiter;
 
 defined( 'ABSPATH' ) || exit;
@@ -30,18 +31,22 @@ final class Search_Controller extends REST_Controller {
 				'callback'            => array( $this, 'search' ),
 				'permission_callback' => array( $this, 'allow_public' ),
 				'args'                => array(
-					'kb_id' => array(
+					'kb_id'   => array(
 						'required' => true,
 						'type'     => 'integer',
 					),
-					'q'     => array(
+					'q'       => array(
 						'required' => true,
 						'type'     => 'string',
 					),
-					'limit' => array(
+					'limit'   => array(
 						'default' => 10,
 						'maximum' => 20,
 						'minimum' => 1,
+						'type'    => 'integer',
+					),
+					'version' => array(
+						'default' => 0,
 						'type'    => 'integer',
 					),
 				),
@@ -66,7 +71,8 @@ final class Search_Controller extends REST_Controller {
 		$results = $service->search(
 			$request->get_param( 'kb_id' ),
 			$request->get_param( 'q' ),
-			$request->get_param( 'limit' )
+			$request->get_param( 'limit' ),
+			$request->get_param( 'version' )
 		);
 
 		if ( is_wp_error( $results ) ) {
@@ -80,7 +86,8 @@ final class Search_Controller extends REST_Controller {
 				'corrected' => $results ? $service->get_corrected_query() : '',
 			)
 		);
-		$response->header( 'Cache-Control', 'public, max-age=60, stale-while-revalidate=120' );
+		// Results of a restricted project must never reach a shared cache.
+		$response->header( 'Cache-Control', KB_Access::is_public( $request->get_param( 'kb_id' ) ) ? 'public, max-age=60, stale-while-revalidate=120' : 'private, no-store' );
 
 		return $response;
 	}

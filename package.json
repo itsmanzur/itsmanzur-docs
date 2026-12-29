@@ -6,6 +6,7 @@
     "itsmanzur-docs.php",
     "readme.txt",
     "uninstall.php",
+    "wpml-config.xml",
     "build/",
     "includes/",
     "templates/"

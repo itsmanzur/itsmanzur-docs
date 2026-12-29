@@ -6,6 +6,7 @@
  */
 
 use ItsDZ\Doczur\Frontend\Documentation;
+use ItsDZ\Doczur\Frontend\Version_Switcher;
 use ItsDZ\Doczur\Security\Capabilities;
 
 defined( 'ABSPATH' ) || exit;
@@ -78,6 +79,21 @@ require ITSDZ_PLUGIN_DIR . 'templates/partials/shell-start.php';
 		</nav>
 
 		<article class="itsdz-article">
+			<?php $itsdz_other_version = Version_Switcher::other_default(); ?>
+			<?php if ( $itsdz_other_version ) : ?>
+				<p class="itsdz-version-notice">
+					<?php esc_html_e( 'You are reading another version of this documentation.', 'itsmanzur-docs' ); ?>
+					<a href="<?php echo esc_url( Version_Switcher::url( $itsdz_kb, $itsdz_other_version ) ); ?>">
+						<?php
+						printf(
+							/* translators: %s: version name. */
+							esc_html__( 'Go to %s', 'itsmanzur-docs' ),
+							esc_html( $itsdz_other_version->name )
+						);
+						?>
+					</a>
+				</p>
+			<?php endif; ?>
 			<header class="itsdz-article-header">
 				<h1><?php echo esc_html( get_the_title( $itsdz_article ) ); ?></h1>
 				<div class="itsdz-article-meta">

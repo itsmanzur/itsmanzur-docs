@@ -8,6 +8,7 @@
 namespace ItsDZ\Doczur\Frontend;
 
 use ItsDZ\Doczur\Analytics\View_Tracker;
+use ItsDZ\Doczur\Integrations\Languages;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 use ItsDZ\Doczur\Security\KB_Access;
@@ -32,12 +33,30 @@ final class Documentation {
 	private static $articles = array();
 
 	/**
+	 * Version term ID to limit articles to, or 0 for all.
+	 *
+	 * @var int
+	 */
+	private static $version_id = 0;
+
+	/**
+	 * Limit articles to one version and those that belong to all versions.
+	 *
+	 * @param int $version_id Version term ID, or 0 for all.
+	 * @return void
+	 */
+	public static function use_version( $version_id ) {
+		self::$version_id = absint( $version_id );
+	}
+
+	/**
 	 * Resolve a published project the current visitor may read.
 	 *
 	 * @param int $kb_id Project ID.
 	 * @return \WP_Post|null
 	 */
 	public static function get_kb( $kb_id ) {
+		$kb_id = Languages::translate_kb( absint( $kb_id ) );
 		// get_post( 0 ) would return the current post.
 		$kb = $kb_id ? get_post( $kb_id ) : null;
 
@@ -55,12 +74,37 @@ final class Documentation {
 	}
 
 	/**
-	 * Get all public articles for a project in navigation order.
+	 * Get public articles of a project in navigation order.
 	 *
 	 * @param int $kb_id Project ID.
 	 * @return \WP_Post[]
 	 */
 	public static function get_articles( $kb_id ) {
+		$articles = self::get_all_articles( $kb_id );
+
+		if ( ! self::$version_id ) {
+			return $articles;
+		}
+
+		return array_values(
+			array_filter(
+				$articles,
+				static function ( $article ) {
+					$version = Version_Switcher::article_version( $article->ID );
+
+					return ! $version || $version->term_id === self::$version_id;
+				}
+			)
+		);
+	}
+
+	/**
+	 * Get public articles of a project in every version.
+	 *
+	 * @param int $kb_id Project ID.
+	 * @return \WP_Post[]
+	 */
+	public static function get_all_articles( $kb_id ) {
 		$kb_id = absint( $kb_id );
 
 		if ( ! isset( self::$articles[ $kb_id ] ) ) {
@@ -289,6 +333,8 @@ final class Documentation {
 	 * @return \WP_Post[]
 	 */
 	public static function get_published_kbs() {
+		$language = Languages::current();
+
 		return array_values(
 			array_filter(
 				get_posts(
@@ -298,8 +344,8 @@ final class Documentation {
 						'post_type'   => KB_Post_Type::POST_TYPE,
 					)
 				),
-				static function ( $kb ) {
-					return KB_Access::can_view( $kb->ID );
+				static function ( $kb ) use ( $language ) {
+					return KB_Access::can_view( $kb->ID ) && ( ! $language || in_array( Languages::of_post( $kb->ID ), array( '', $language ), true ) );
 				}
 			)
 		);

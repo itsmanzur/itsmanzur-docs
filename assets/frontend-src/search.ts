@@ -43,6 +43,7 @@ export function initSearch( root: HTMLElement ) {
 			report( root, 'search', {
 				kb_id: Number( root.dataset.kbId ),
 				q: settledQuery,
+				version: Number( root.dataset.version ?? 0 ),
 				article_id: articleId,
 			} );
 			settledQuery = '';
@@ -138,6 +139,7 @@ export function initSearch( root: HTMLElement ) {
 
 		try {
 			const url = new URL( `${ root.dataset.restUrl }search` );
+			url.searchParams.set( 'version', root.dataset.version ?? '0' );
 			url.searchParams.set( 'kb_id', root.dataset.kbId || '0' );
 			url.searchParams.set( 'q', query );
 			url.searchParams.set( 'limit', '10' );

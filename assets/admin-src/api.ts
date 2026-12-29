@@ -93,6 +93,10 @@ export const api = {
 
 		return sortSections( sections );
 	},
+	listVersions: () =>
+		apiFetch< { id: number; name: string }[] >( {
+			path: '/wp/v2/itsdz_version?per_page=100&orderby=name&order=desc',
+		} ),
 	reorderSections: ( ids: number[] ) =>
 		apiFetch< { updated: number } >( {
 			path: '/itsdz/v1/sections/reorder',

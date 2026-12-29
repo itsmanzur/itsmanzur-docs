@@ -21,6 +21,9 @@ use ItsDZ\Doczur\Frontend\Llms_Txt;
 use ItsDZ\Doczur\Frontend\Rewrite_Manager;
 use ItsDZ\Doczur\Frontend\Shortcode;
 use ItsDZ\Doczur\Frontend\Template_Loader;
+use ItsDZ\Doczur\Frontend\Version_Switcher;
+use ItsDZ\Doczur\Integrations\Elementor;
+use ItsDZ\Doczur\Integrations\Languages;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 use ItsDZ\Doczur\PostTypes\Meta_Fields;
@@ -147,6 +150,9 @@ final class Plugin {
 			new Editor_Panel_Assets(),
 			new Dashboard_Widget(),
 			new Template_Loader(),
+			new Version_Switcher(),
+			new Languages(),
+			new Elementor(),
 			new Shortcode(),
 			new Frontend_Assets(),
 			new Blocks(),

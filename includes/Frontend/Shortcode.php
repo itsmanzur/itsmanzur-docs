@@ -324,7 +324,7 @@ final class Shortcode implements Service {
 			return '<p class="itsdz-block-notice">' . esc_html__( 'Nirdeshio: knowledge base not found or not published.', 'itsmanzur-docs' ) . '</p>';
 		}
 
-		$all_articles = Documentation::get_articles( $kb_id );
+		$all_articles = Documentation::get_articles( $kb->ID );
 		$articles     = array_slice( $all_articles, 0, $limit );
 		$has_more     = count( $all_articles ) > $limit;
 

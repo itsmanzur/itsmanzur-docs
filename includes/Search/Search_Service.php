@@ -9,6 +9,7 @@ namespace ItsDZ\Doczur\Search;
 
 use ItsDZ\Doczur\Core\Migrations\Migration_1_0_0;
 use ItsDZ\Doczur\PostTypes\Article_Post_Type;
+use ItsDZ\Doczur\Taxonomies\Version_Taxonomy;
 use ItsDZ\Doczur\Utils\Cache;
 use ItsDZ\Doczur\Utils\Content_Validator;
 use ItsDZ\Doczur\Utils\Text;
@@ -35,15 +36,24 @@ final class Search_Service {
 	private $corrected_query = '';
 
 	/**
+	 * Articles left out because they belong to another version.
+	 *
+	 * @var int[]
+	 */
+	private $excluded_ids = array();
+
+	/**
 	 * Search one public documentation project.
 	 *
-	 * @param int    $kb_id Project ID.
-	 * @param string $query Raw search query.
-	 * @param int    $limit Result limit.
+	 * @param int    $kb_id   Project ID.
+	 * @param string $query   Raw search query.
+	 * @param int    $limit   Result limit.
+	 * @param int    $version Version term ID, or 0 for all versions.
 	 * @return array<int, array<string, mixed>>|\WP_Error
 	 */
-	public function search( $kb_id, $query, $limit = 10 ) {
+	public function search( $kb_id, $query, $limit = 10, $version = 0 ) {
 		$this->corrected_query = '';
+		$this->excluded_ids    = $this->other_version_ids( absint( $version ) );
 
 		$kb_id = absint( $kb_id );
 		$kb    = Content_Validator::get_kb( $kb_id, true );
@@ -64,7 +74,7 @@ final class Search_Service {
 
 		$limit      = min( 20, max( 1, absint( $limit ) ) );
 		$generation = Cache::generation( 'search', $kb_id );
-		$cache_key  = 'search:' . ITSDZ_VERSION . ':' . $kb_id . ':' . $generation . ':' . md5( mb_strtolower( $query ) . '|' . $limit );
+		$cache_key  = 'search:' . ITSDZ_VERSION . ':' . $kb_id . ':' . $generation . ':' . md5( mb_strtolower( $query ) . '|' . $limit . '|' . absint( $version ) );
 		$cached     = Cache::get( $cache_key );
 
 		if ( ! is_array( $cached ) || ! isset( $cached['rows'] ) ) {
@@ -226,7 +236,7 @@ final class Search_Service {
 			$wpdb->prepare(
 				"SELECT article_id, {$score} AS relevance
 				FROM %i
-				WHERE kb_id = %d AND MATCH(title, content_plain, keywords) AGAINST (%s IN BOOLEAN MODE)
+				WHERE kb_id = %d{$this->exclusion()} AND MATCH(title, content_plain, keywords) AGAINST (%s IN BOOLEAN MODE)
 				ORDER BY relevance DESC, weight DESC, MATCH(title, content_plain, keywords) AGAINST (%s IN BOOLEAN MODE) DESC, article_id DESC
 				LIMIT %d",
 				array_merge( $title, array( Migration_1_0_0::table_names()['search_index'], $kb_id, $expression, $expression, $limit ) )
@@ -266,13 +276,44 @@ final class Search_Service {
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT article_id, ( {$score} ) AS relevance FROM %i WHERE kb_id = %d{$where} ORDER BY relevance DESC, article_id DESC LIMIT %d",
+				"SELECT article_id, ( {$score} ) AS relevance FROM %i WHERE kb_id = %d{$this->exclusion()}{$where} ORDER BY relevance DESC, article_id DESC LIMIT %d",
 				array_merge( $title, array( Migration_1_0_0::table_names()['search_index'], $kb_id ), $found, array( $limit ) )
 			)
 		);
 		// phpcs:enable
 
 		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Articles that belong to a different version only.
+	 *
+	 * @param int $version Version term ID, or 0 for all versions.
+	 * @return int[]
+	 */
+	private function other_version_ids( $version ) {
+		if ( ! $version ) {
+			return array();
+		}
+
+		$others = get_terms(
+			array(
+				'exclude'  => array( $version ),
+				'fields'   => 'ids',
+				'taxonomy' => Version_Taxonomy::TAXONOMY,
+			)
+		);
+
+		return $others && ! is_wp_error( $others ) ? array_map( 'absint', get_objects_in_term( $others, Version_Taxonomy::TAXONOMY ) ) : array();
+	}
+
+	/**
+	 * SQL condition that leaves out articles of other versions.
+	 *
+	 * @return string
+	 */
+	private function exclusion() {
+		return $this->excluded_ids ? ' AND article_id NOT IN (' . implode( ',', $this->excluded_ids ) . ')' : '';
 	}
 
 	/**
