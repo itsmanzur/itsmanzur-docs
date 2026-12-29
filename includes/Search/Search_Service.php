@@ -91,6 +91,82 @@ final class Search_Service {
 	}
 
 	/**
+	 * Find the articles most likely to answer a question.
+	 *
+	 * Unlike a search, not every word has to appear. Words found in few articles
+	 * count for more, so "brand color" outweighs a word used everywhere.
+	 *
+	 * @param int    $kb_id    Readable project ID.
+	 * @param string $question Normalized question.
+	 * @param int    $limit    Result limit.
+	 * @param int    $version  Version term ID, or 0 for all versions.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function find_for_question( $kb_id, $question, $limit, $version = 0 ) {
+		global $wpdb;
+
+		$words = Text::question_words( $question );
+
+		if ( ! $words ) {
+			return array();
+		}
+
+		$this->excluded_ids = $this->other_version_ids( absint( $version ) );
+
+		$columns = '';
+		$values  = array();
+
+		foreach ( array_keys( $words ) as $index ) {
+			$like     = '%' . $wpdb->esc_like( $words[ $index ] ) . '%';
+			$columns .= ", ( ( title LIKE %s OR keywords LIKE %s ) * 2 + ( content_plain LIKE %s ) ) AS w{$index}";
+			array_push( $values, $like, $like, $like );
+		}
+
+		// Only literal placeholders are concatenated, never values.
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT article_id{$columns} FROM %i WHERE kb_id = %d{$this->exclusion()}",
+				array_merge( $values, array( Migration_1_0_0::table_names()['search_index'], absint( $kb_id ) ) )
+			)
+		);
+		// phpcs:enable
+
+		$rows   = is_array( $rows ) ? $rows : array();
+		$weight = array();
+
+		foreach ( array_keys( $words ) as $index ) {
+			$found            = count( array_filter( wp_list_pluck( $rows, "w{$index}" ) ) );
+			$weight[ $index ] = log( 1 + count( $rows ) / max( 1, $found ) );
+		}
+
+		foreach ( $rows as $row ) {
+			$row->relevance = 0;
+
+			foreach ( $weight as $index => $value ) {
+				$row->relevance += $value * (int) $row->{"w{$index}"};
+			}
+		}
+
+		$rows = array_filter(
+			$rows,
+			static function ( $row ) {
+				return $row->relevance > 0;
+			}
+		);
+
+		usort(
+			$rows,
+			static function ( $left, $right ) {
+				return array( $right->relevance, (int) $right->article_id ) <=> array( $left->relevance, (int) $left->article_id );
+			}
+		);
+
+		// A few spare rows make up for articles that are no longer readable.
+		return array_slice( $this->hydrate_public_results( array_slice( $rows, 0, $limit * 2 ), absint( $kb_id ) ), 0, $limit );
+	}
+
+	/**
 	 * Spelling the last search fell back to, or an empty string.
 	 *
 	 * @return string

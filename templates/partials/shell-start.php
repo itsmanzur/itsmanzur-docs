@@ -7,6 +7,7 @@
  * @var WP_Post $itsdz_kb Documentation project.
  */
 
+use ItsDZ\Doczur\AI\Answers;
 use ItsDZ\Doczur\Frontend\Documentation;
 use ItsDZ\Doczur\Frontend\Version_Switcher;
 use ItsDZ\Doczur\Security\KB_Access;
@@ -65,6 +66,9 @@ Version_Switcher::keep_in_links();
 	data-rest-url="<?php echo esc_url( rest_url( 'itsdz/v1/' ) ); ?>"
 	<?php if ( ! KB_Access::is_public( $itsdz_kb_id ) ) : ?>
 	data-rest-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
+	<?php endif; ?>
+	<?php if ( Answers::is_enabled( $itsdz_kb_id ) ) : ?>
+	data-ai-answers="1"
 	<?php endif; ?>
 	data-version="<?php echo esc_attr( (string) Version_Switcher::current_id() ); ?>"
 	data-theme="<?php echo esc_attr( $itsdz_theme_mode ); ?>"

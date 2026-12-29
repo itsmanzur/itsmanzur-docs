@@ -28,6 +28,7 @@ use ItsDZ\Doczur\PostTypes\Article_Post_Type;
 use ItsDZ\Doczur\PostTypes\KB_Post_Type;
 use ItsDZ\Doczur\PostTypes\Meta_Fields;
 use ItsDZ\Doczur\REST\Analytics_Controller;
+use ItsDZ\Doczur\REST\Answer_Controller;
 use ItsDZ\Doczur\REST\Article_Controller;
 use ItsDZ\Doczur\REST\Feedback_Controller;
 use ItsDZ\Doczur\REST\KB_Controller;
@@ -135,6 +136,7 @@ final class Plugin {
 			new KB_Controller(),
 			new Article_Controller(),
 			new Search_Controller(),
+			new Answer_Controller(),
 			new Feedback_Controller(),
 			new Migration_Controller(),
 			new Section_Controller(),

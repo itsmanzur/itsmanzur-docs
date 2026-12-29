@@ -16,6 +16,7 @@ import { api } from '../api';
 import { store } from '../store';
 import type { HeaderLink, Project, SiteSettings } from '../types';
 import { AudienceField, ManagerRoles } from './AccessSettings';
+import { AiAnswers } from './AiAnswers';
 import { getOnboardingStatus } from './onboarding/onboardingApi';
 
 function parseLinks( raw: string | undefined ): HeaderLink[] {
@@ -716,6 +717,27 @@ export function Settings( {
 									onSaved={ setSiteSettings }
 								/>
 							) }
+						</CardBody>
+					</Card>
+				) }
+
+				{ siteSettings?.can_manage_site && (
+					<Card className="itsdz-settings-card">
+						<CardBody>
+							<div className="itsdz-settings-card-header">
+								<span
+									className="dashicons dashicons-format-chat"
+									aria-hidden="true"
+								/>
+								<h2>
+									{ __( 'AI answers', 'itsmanzur-docs' ) }
+								</h2>
+							</div>
+							<AiAnswers
+								projectId={ project.id }
+								settings={ siteSettings }
+								onSaved={ setSiteSettings }
+							/>
 						</CardBody>
 					</Card>
 				) }

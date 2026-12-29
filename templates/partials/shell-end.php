@@ -35,6 +35,7 @@ defined( 'ABSPATH' ) || exit;
 				<button type="button" data-itsdz-search-close aria-label="<?php esc_attr_e( 'Close search', 'itsmanzur-docs' ); ?>">Esc</button>
 			</div>
 			<p class="itsdz-search-status" role="status" aria-live="polite" data-itsdz-search-status><?php esc_html_e( 'Type at least two characters to search.', 'itsmanzur-docs' ); ?></p>
+			<div class="itsdz-ask" data-itsdz-ask hidden></div>
 			<div
 				class="itsdz-search-results"
 				id="itsdz-search-results"

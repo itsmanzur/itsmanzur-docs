@@ -113,6 +113,19 @@ export interface SiteSettings {
 	}[];
 	/** Role names by slug. */
 	reader_roles: Record< string, string >;
+	ai: {
+		/** Whether this WordPress version has an AI client. */
+		supported: boolean;
+		/** Whether a provider that can write text is connected. */
+		ready: boolean;
+		connectors_url: string;
+		/** Project IDs with AI answers turned on. */
+		projects: number[];
+		daily_limit: number;
+		used_today: number;
+		model: string;
+		last_error: string;
+	};
 }
 
 export interface MigrationStatus {

@@ -171,6 +171,9 @@ export const api = {
 		delete_data_on_uninstall?: boolean;
 		show_powered_by?: boolean;
 		manager_roles?: string[];
+		ai_projects?: number[];
+		ai_daily_limit?: number;
+		ai_model?: string;
 	} ) =>
 		apiFetch< SiteSettings >( {
 			path: '/itsdz/v1/settings',

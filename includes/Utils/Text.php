@@ -31,6 +31,28 @@ final class Text {
 	}
 
 	/**
+	 * Words that carry a question's meaning, shortened so that "installing"
+	 * also finds "install".
+	 *
+	 * @param string $question Question.
+	 * @return string[] At most twelve lowercase words.
+	 */
+	public static function question_words( $question ) {
+		$common = array( 'a', 'about', 'an', 'and', 'any', 'are', 'as', 'at', 'be', 'by', 'can', 'could', 'do', 'does', 'for', 'from', 'get', 'how', 'i', 'if', 'in', 'is', 'it', 'its', 'me', 'my', 'need', 'not', 'of', 'on', 'or', 'our', 'should', 'so', 'that', 'the', 'their', 'there', 'this', 'to', 'use', 'want', 'was', 'we', 'what', 'when', 'where', 'which', 'who', 'why', 'will', 'with', 'would', 'you', 'your' );
+		$words  = array();
+
+		foreach ( self::words( mb_strtolower( $question ) ) as $word ) {
+			if ( in_array( $word, $common, true ) ) {
+				continue;
+			}
+
+			$words[] = preg_match( '/^[a-z]{6,}$/', $word ) ? (string) preg_replace( '/(?:ing|ed|es|s|e)$/', '', $word ) : $word;
+		}
+
+		return array_slice( array_values( array_unique( $words ) ), 0, 12 );
+	}
+
+	/**
 	 * Estimate reading time in whole minutes, at least one.
 	 *
 	 * Chinese and Japanese do not separate words with spaces, so two of their

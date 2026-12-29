@@ -1,4 +1,5 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { initAsk } from './ask';
 import { requestHeaders } from './request';
 import { report } from './tracking';
 
@@ -71,6 +72,12 @@ export function initSearch( root: HTMLElement ) {
 		return { open: () => undefined };
 	}
 
+	const ask = initAsk( root, () => {
+		// The question itself is logged by the server.
+		window.clearTimeout( settleTimer );
+		settledQuery = '';
+	} );
+
 	const closeButtons = root.querySelectorAll< HTMLElement >(
 		'[data-itsdz-search-close]'
 	);
@@ -124,6 +131,7 @@ export function initSearch( root: HTMLElement ) {
 
 	const search = async () => {
 		const query = input.value.trim();
+		ask?.offer( query );
 		if ( query.length < 2 ) {
 			status.textContent = __(
 				'Type at least two characters to search.',
