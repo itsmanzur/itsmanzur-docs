@@ -1,28 +1,18 @@
 <!doctype html><link rel=stylesheet href=base.css><style>
-body{width:1544px;height:500px;background:#3858e9;color:#fff}
+body{width:1544px;height:500px;background:#ffc933;color:#17203a}
 h1{position:absolute;left:84px;top:78px;font:800 92px/1 SG;letter-spacing:-3px}
-.s{position:absolute;left:88px;top:196px;font:500 35px/1.3 SG;width:520px;color:#e3e8ff}
-svg.o{position:absolute;inset:0}
-.c{position:absolute;background:#fff;color:#182033;border-radius:18px}
-#S{left:660px;top:56px;width:400px;height:500px;padding:22px}
-.i{height:62px;border:3px solid #3858e9;border-radius:12px;font:700 27px/56px SG;padding-left:58px;position:relative}
-.i svg{position:absolute;left:16px;top:14px;width:28px;height:28px}#car{display:inline-block;width:3px;height:30px;background:#ff5a3c;vertical-align:-5px;margin-left:3px}
-.r{height:80px;margin-top:12px;border-radius:12px;padding:14px 18px;font:700 23px/1.2 SG}.r i{display:block;height:9px;border-radius:5px;background:#dfe4ee;margin-top:13px;width:72%}
-.hot{background:#e3e9ff}
-#P{left:1130px;top:150px;width:520px;height:420px;border-radius:18px 0 0 0;padding:34px 36px}
-#P h2{font:800 38px/1.1 SG;letter-spacing:-1px}#P i{display:block;height:11px;border-radius:6px;background:#dfe4ee;margin-top:17px}
-#tip{background:#e6f8ec;border-radius:10px;height:62px;margin-top:22px;width:340px;font:700 21px/62px SG;padding-left:20px;color:#14713a}
-</style>
-<h1>Nirdeshio</h1><div class=s>A free help center and knowledge base for WordPress</div>
-<div class=c id=S><div class=i><svg viewBox="0 0 28 28" fill="none" stroke="#3858e9" stroke-width="4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M19 19l6 6"/></svg><span id=ty></span><span id=car></span></div>
-<div class=r>Invite your team<i></i></div><div class=r>Choose a role<i style="width:58%"></i></div><div class=r>Remove a member<i style="width:66%"></i></div></div>
-<div class=c id=P><h2>Invite your team</h2><i style="width:340px"></i><i style="width:360px"></i><i style="width:260px"></i><div id=tip>Share one private link</div><i style="width:350px"></i><i style="width:300px"></i></div>
-<svg class=o viewBox="0 0 1544 500" fill="none" stroke="#ff5a3c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path id="g" d="M1010 192H1070Q1096 192 1096 166V90Q1096 64 1122 64H1304Q1330 64 1330 90V120"/><g id=gh><path d="M1304 102L1330 128L1356 102"/></g></svg>
+.s{position:absolute;left:88px;top:196px;font:500 35px/1.3 SG;width:520px}
+#A{position:absolute;left:910px;top:150px;width:600px;height:400px;background:#17203a;border-radius:26px 26px 0 0;padding:44px 48px;color:#fff}
+#A h2{font:800 42px/1 SG;letter-spacing:-1px;margin-bottom:34px}#A svg{display:block;overflow:visible}
+.q{position:absolute;background:#fff;border-radius:26px;font:700 29px/1 SG;padding:24px 30px;white-space:nowrap}
+.q:after{content:"";position:absolute;width:30px;height:26px;background:#fff;bottom:-20px;left:34px;clip-path:polygon(0 0,100% 0,0 100%)}
+#q1{left:700px;top:52px}#q2{left:1130px;top:52px}#q3{left:648px;top:300px}
+</style><h1>Nirdeshio</h1><div class=s>A free help center and knowledge base for WordPress</div>
+<div id=A><h2>Invite your team</h2><svg width="504" height="260" fill="none" stroke-width="20" stroke-linecap="round"><path d="M10 14H480" stroke="#fff"/><path d="M10 60H430" stroke="#fff"/><path d="M10 106H494" stroke="#ff6b4a"/><path d="M10 152H390" stroke="#fff"/><path d="M10 198H460" stroke="#fff"/></svg></div>
+<div class=q id=q1>How do I add people?</div><div class=q id=q2>Who can edit?</div><div class=q id=q3>Is there a limit?</div>
 <script src=lib.js></script><script>
-const Q='invite';window.D=7;window.seek=t=>{
- let n=6,r=[1,1,1],hot=1,g=1,ga=0,h=1,P=1;
- if(t>=2){const out=io(p(t,2,2.4));P=1-out;g=1;ga=out;h=1-p(t,2.1,2.3);r=r.map(()=>1-out);n=Math.round(6*(1-out));
-  if(t>=2.6){n=Math.floor(p(t,2.7,3.5)*6+.001);r=[0,1,2].map(i=>eo(p(t,3.4+i*.12,3.75+i*.12)));hot=t>4.2?1:0;g=io(p(t,4.3,4.95));ga=0;h=t<4.85?0:back(p(t,4.85,5.15));P=eo(p(t,4.75,5.25))}}
- $('#ty').textContent=Q.slice(0,n);$('#car').style.opacity=t>=2.6&&t<4.2?1:0;
- $$('.r').forEach((e,i)=>at(e,r[i],0,(1-r[i])*18));$$('.r')[0].className='r'+(hot?' hot':'');
- at($('#P'),P,0,(1-P)*70);dash($('#g'),ga,g);$('#gh').style.opacity=h>0?1:0;$('#gh').style.transformOrigin='1330px 120px';$('#gh').style.transform=`scale(${h})`};seek(0)</script>
+window.D=7;window.seek=t=>{const L=$$('#A path');let q=[1,1,1],l=[1,1,1,1,1],hd=1;
+ if(t>=2){const o=io(p(t,2,2.4));q=q.map(()=>1-o);l=l.map(()=>1-o);hd=1-o;
+  if(t>=2.5){q=[0,1,2].map(i=>t<2.6+i*.45?0:back(p(t,2.6+i*.45,2.95+i*.45)));hd=eo(p(t,3.9,4.2));l=l.map((_,i)=>io(p(t,4.1+i*.2,4.55+i*.2)))}}
+ ['#q1','#q2','#q3'].forEach((s,i)=>{const e=$(s);e.style.transformOrigin='40px 100%';at(e,q[i]>0?1:0,0,0,Math.max(q[i],.01))});
+ $('#A h2').style.opacity=hd;L.forEach((e,i)=>dash(e,0,l[i]))};seek(0)</script>
